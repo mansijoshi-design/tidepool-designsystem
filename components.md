@@ -24,6 +24,11 @@ Props are lowercase and typed, and match the Figma properties one to one. See ea
 | Tab bar | 3 to 5 items (icon + label); current |
 | Tabs | 2 to 5 items; selected |
 | Empty state | title; message; one action |
+| List | leading avatar|icon|none; trailing value|chevron|none; interactive true|false |
+| Avatar | size small|default|large; tone neutral|violet|magenta|coral|olive|cobalt; content initials|icon|image |
+| Stat | size default|small; label; value; note; noteStatus default|success|danger |
+| Toast | status info|success|warning|danger; message; action |
+| Date field | status; state; label; value; helperText; min; max |
 | Divider | orientation horizontal|vertical |
 | Table cell / row / table / footer | type header|body; align start|end; state default|hover|selected|sorted; density compact|default|comfortable; selectable, showFooter |
 

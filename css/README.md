@@ -40,6 +40,11 @@ Every class starts with `tp-`. A component is a base class plus modifiers: `tp-b
   <div class="tp-dialog-head"><h2 class="tp-h2">Title</h2></div><div class="tp-dialog-body">...</div>
   <div class="tp-dialog-foot"><button class="tp-btn tp-danger">Delete</button></div></div></div>
 
+<ul class="tp-list"><li class="tp-list-item"><span class="tp-avatar tp-olive">GR</span><div class="tp-list-text"><span class="tp-list-title">Groceries</span><span class="tp-list-sub">Today</span></div><span class="tp-list-trailing tp-danger">−SAR 186</span></li></ul>
+<div class="tp-stat"><span class="tp-stat-label">Spent in October</span><span class="tp-stat-value">SAR 3,420</span></div>
+<div class="tp-toast" role="status"><svg class="tp-icon">...</svg><span class="tp-toast-text">Note deleted</span><button class="tp-btn tp-text tp-primary tp-sm">Undo</button></div>
+<div class="tp-control"><input type="date"></div>   <!-- Date field -->
+
 <header class="tp-topbar"> ... </header>   <nav class="tp-tabbar"> ... </nav>   <div class="tp-tabs"> ... </div>
 ```
 

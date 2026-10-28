@@ -88,3 +88,33 @@ button.tp-tag{cursor:pointer;min-height:32px}.tp-tag.tp-selected{background:var(
 .tp-empty{display:flex;flex-direction:column;align-items:center;gap:var(--space-4);text-align:center;padding:var(--space-8)}.tp-empty p{margin:0;max-width:280px;color:var(--foreground-subtle);font:400 16px/24px var(--font-sans)}
 /* Table */
 .tp-table{width:100%;border-collapse:collapse;font:400 14px/20px var(--font-sans)}.tp-table th{text-align:left;font-weight:600;background:var(--background-subtle);padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--border-default)}.tp-table td{padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--border-default)}.tp-table tbody tr:hover{background:var(--background-subtle)}.tp-table tr[aria-selected=true]{background:var(--background-primary-subtle)}
+
+/* List: <ul class="tp-list"><li class="tp-list-item"> [.tp-avatar] <div class="tp-list-text"><span class="tp-list-title">..</span><span class="tp-list-sub">..</span></div> [.tp-list-trailing] </li></ul>. Add .tp-interactive and use <a>/<button> for tappable rows. */
+.tp-list{list-style:none;margin:0;padding:0}
+.tp-list-item{display:flex;align-items:center;gap:var(--space-3);min-height:56px;padding:var(--space-3) 0;border-bottom:1px solid var(--border-default);color:var(--foreground-default)}
+.tp-list-item:last-child{border-bottom:0}.tp-list.tp-inset .tp-list-item{padding-left:var(--space-4);padding-right:var(--space-4)}
+.tp-list-text{flex:1;min-width:0;display:flex;flex-direction:column}.tp-list-title{font:600 14px/20px var(--font-sans)}.tp-list-sub{font:400 12px/16px var(--font-sans);color:var(--foreground-subtle)}
+.tp-list-trailing{flex:none;font:600 14px/20px var(--font-sans);color:var(--foreground-default);display:inline-flex;align-items:center;gap:var(--space-1)}
+.tp-list-item.tp-interactive{cursor:pointer;text-decoration:none;border-radius:var(--radius-md)}.tp-list-item.tp-interactive:hover{background:var(--background-subtle)}.tp-list-item.tp-interactive:active{background:var(--background-recessed)}
+.tp-list-trailing.tp-danger{color:var(--foreground-danger)}.tp-list-trailing.tp-success{color:var(--foreground-success)}
+
+/* Avatar: .tp-avatar + size .tp-sm (24) | default (40) | .tp-lg (56) + tone .tp-violet|.tp-magenta|.tp-coral|.tp-olive|.tp-cobalt (default neutral). Holds initials or a 20px icon. */
+.tp-avatar{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:var(--radius-pill);background:var(--background-neutral);color:var(--foreground-default);font:600 14px/20px var(--font-sans);overflow:hidden}
+.tp-avatar.tp-sm{width:24px;height:24px;font-size:12px;line-height:16px}.tp-avatar.tp-lg{width:56px;height:56px;font-size:18px;line-height:24px}
+.tp-avatar img{width:100%;height:100%;object-fit:cover}
+.tp-avatar.tp-violet{background:var(--tag-background-violet);color:var(--tag-foreground-violet)}.tp-avatar.tp-magenta{background:var(--tag-background-magenta);color:var(--tag-foreground-magenta)}.tp-avatar.tp-coral{background:var(--tag-background-coral);color:var(--tag-foreground-coral)}.tp-avatar.tp-olive{background:var(--tag-background-olive);color:var(--tag-foreground-olive)}.tp-avatar.tp-cobalt{background:var(--tag-background-cobalt);color:var(--tag-foreground-cobalt)}
+
+/* Stat: <div class="tp-stat"><span class="tp-stat-label">..</span><span class="tp-stat-value">..</span><span class="tp-stat-note">..</span></div> */
+.tp-stat{display:flex;flex-direction:column;gap:var(--space-1)}.tp-stat-label{font:400 12px/16px var(--font-sans);color:var(--foreground-subtle)}
+.tp-stat-value{font:600 36px/42px var(--font-sans);color:var(--foreground-default);font-variant-numeric:tabular-nums}.tp-stat.tp-sm .tp-stat-value{font-size:24px;line-height:32px}
+.tp-stat-note{font:400 12px/16px var(--font-sans);color:var(--foreground-subtle)}.tp-stat-note.tp-success{color:var(--foreground-success)}.tp-stat-note.tp-danger{color:var(--foreground-danger)}
+
+/* Toast: raised, floats at the bottom. <div class="tp-toast" role="status"><svg class="tp-icon">..</svg><span class="tp-toast-text">..</span><button class="tp-btn tp-text tp-primary tp-sm">Undo</button></div>. Wrap several in .tp-toast-region. */
+.tp-toast-region{position:fixed;left:var(--space-4);right:var(--space-4);bottom:var(--space-4);display:flex;flex-direction:column;gap:var(--space-2);align-items:center;pointer-events:none}
+.tp-toast{pointer-events:auto;display:flex;align-items:center;gap:var(--space-3);width:100%;max-width:420px;padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--background-raised);border:1px solid var(--border-default);box-shadow:var(--shadow-md);color:var(--foreground-default)}
+.tp-toast>.tp-icon{color:var(--foreground-primary)}.tp-toast.tp-success>.tp-icon{color:var(--foreground-success)}.tp-toast.tp-warning>.tp-icon{color:var(--foreground-warning)}.tp-toast.tp-danger>.tp-icon{color:var(--foreground-danger)}
+.tp-toast-text{flex:1}
+
+/* Date field: a Field whose control holds <input type="date"> and a calendar icon. Uses the device's native picker. */
+.tp-control input[type=date]{font-family:var(--font-sans);min-height:20px}
+.tp-control input[type=date]::-webkit-calendar-picker-indicator{opacity:.7;cursor:pointer}
