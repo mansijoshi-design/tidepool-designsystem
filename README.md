@@ -10,3 +10,7 @@ A calm, contrast-checked design system: teal-led, warm neutrals, soft corners. L
 - `examples/notes-app.html`: a mobile notes app built only from this system.
 
 Figma library: https://www.figma.com/design/crhbUByF4I9PtVyTpAL5yW/Tidepool-Design-System
+
+## Start here
+- Designing a screen: `docs/designing-with-tidepool.md`
+- Building one with Claude Code: `CLAUDE.md` and `AGENTS.md` load automatically.
