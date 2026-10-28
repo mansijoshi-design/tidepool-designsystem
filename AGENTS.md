@@ -14,7 +14,7 @@ Read this before writing UI. Tokens live in `tokens.light.dtcg.json` / `tokens.d
 
 ## Components
 - One component per job. Need a new look? Add a prop or variant to the existing component; never create a parallel one or write one-off CSS.
-- Components: Button, Icon button, Input, Textarea, Select, Combobox, Checkbox, Radio, Switch, Alert, Tag, Surface, Card, Dialog, Menu, Menu item, Tooltip, Divider, Table cell, Table row, Table, Table footer, Top bar, Tab bar, Tabs, Empty state, List, Avatar, Stat, Toast, Date field.
+- Components: Button, Icon button, Input, Textarea, Select, Combobox, Checkbox, Radio, Switch, Alert, Tag, Surface, Card, Dialog, Menu, Menu item, Tooltip, Divider, Table cell, Table row, Table, Table footer, Top bar, Tab bar, Tabs, Empty state, List, Avatar, Stat, Toast, Date field, Progress, Segmented control, Bar chart, Donut chart.
 - Props are lowercase and typed: `variant`, `color`, `size`, `state`, `status`, `shape`, `density`. Icon slots are always `leadingIcon` and `trailingIcon` (never start / end).
 - Figma property names match code props one to one. Full props per component: `components.md`.
 - Icons are Material icons from MUI (`@mui/icons-material`), filled, 24px glyphs shown at 20px, colored by a semantic foreground token. Never draw one-off icons.

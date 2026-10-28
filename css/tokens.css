@@ -4,3 +4,6 @@
 
 [data-theme=light]{color-scheme:light}
 [data-theme=dark]{color-scheme:dark}
+
+/* Motion tokens (theme independent) */
+:root,[data-theme]{--duration-fast:120ms;--duration-base:240ms;--duration-slow:480ms;--ease-out:cubic-bezier(.2,.8,.2,1);--ease-in-out:cubic-bezier(.65,0,.35,1)}
