@@ -1,0 +1,25 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-26T11:20:00Z"
+ },
+ "title": "Tidepool",
+ "namespace": "Tidepool",
+ "libraries": [],
+ "sections": {},
+ "groups": [],
+ "assetGroups": {},
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Mansi",
+  "at": "2026-10-26T12:10:00Z",
+  "via": "Claude chat",
+  "note": "Own palette, type, spacing, radius and 25 components with Light and Dark themes, inspired by Garden's structure"
+ }
+}

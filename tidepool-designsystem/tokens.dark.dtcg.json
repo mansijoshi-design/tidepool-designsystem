@@ -1,0 +1,207 @@
+{
+  "color": {
+    "semantic": {
+      "$type": "color",
+      "foreground-default": {
+        "$value": "{color.primitive.stone.300}",
+        "$description": "Default text and icons. Reads on every background token in both themes."
+      },
+      "foreground-subtle": {
+        "$value": "{color.primitive.stone.400}",
+        "$description": "Secondary text, helper text, placeholders. Use on `background-default`, `background-raised` and `background-subtle`; on `background-recessed` use `foreground-default`."
+      },
+      "foreground-disabled": {
+        "$value": "{color.primitive.stone.600}",
+        "$description": "Disabled text and icons. Exempt from contrast rules; pair with a non-color cue."
+      },
+      "foreground-primary": {
+        "$value": "{color.primitive.teal.500}",
+        "$description": "Links and interactive text. Use on `background-default`, `background-raised` and `background-subtle`."
+      },
+      "foreground-primary-hover": {
+        "$value": "{color.primitive.teal.400}",
+        "$description": "Hover state of `foreground-primary`."
+      },
+      "foreground-primary-active": {
+        "$value": "{color.primitive.teal.300}",
+        "$description": "Pressed state of `foreground-primary`."
+      },
+      "foreground-success": {
+        "$value": "{color.primitive.green.500}",
+        "$description": "Success text and icons. Use on `background-default`, `background-raised` and `background-subtle`; always with a word or icon."
+      },
+      "foreground-warning": {
+        "$value": "{color.primitive.amber.500}",
+        "$description": "Warning text and icons. Use on `background-default`, `background-raised` and `background-subtle`; always with a word or icon."
+      },
+      "foreground-danger": {
+        "$value": "{color.primitive.red.500}",
+        "$description": "Danger and validation-error text and icons. Use on `background-default`, `background-raised` and `background-subtle`; always with a word or icon."
+      },
+      "foreground-on-emphasis": {
+        "$value": "{color.primitive.stone.1200}",
+        "$description": "Text and icons on any filled `background-primary`, `background-success`, `background-warning` or `background-danger` surface (white in light, near-black in dark)."
+      },
+      "background-recessed": {
+        "$value": "{color.primitive.stone.1200}",
+        "$description": "Surfaces sitting below the main surface (wells, inset panels)."
+      },
+      "background-default": {
+        "$value": "{color.primitive.stone.1100}",
+        "$description": "Main page and panel background."
+      },
+      "background-subtle": {
+        "$value": "{color.primitive.stone.1000}",
+        "$description": "Surfaces on the main surface that need emphasis (neutral banners, table headers)."
+      },
+      "background-raised": {
+        "$value": "{color.primitive.stone.1000}",
+        "$description": "Floating surfaces: modals, menus, tooltip dialogs, notifications. Pair with a shadow token."
+      },
+      "background-primary": {
+        "$value": "{color.primitive.teal.600}",
+        "$description": "Filled primary buttons and selected states. Text on it: `foreground-on-emphasis`."
+      },
+      "background-primary-hover": {
+        "$value": "{color.primitive.teal.500}",
+        "$description": "Hover fill for `background-primary`."
+      },
+      "background-primary-active": {
+        "$value": "{color.primitive.teal.400}",
+        "$description": "Pressed fill for `background-primary`."
+      },
+      "background-primary-subtle": {
+        "$value": "{color.primitive.teal.1100}",
+        "$description": "Tinted primary surface (selected rows, info banners). Text on it: `foreground-default`."
+      },
+      "background-success": {
+        "$value": "{color.primitive.green.600}",
+        "$description": "Filled success surfaces. Text on it: `foreground-on-emphasis`."
+      },
+      "background-success-subtle": {
+        "$value": "{color.primitive.green.1100}",
+        "$description": "Tinted success surface. Text on it: `foreground-default`."
+      },
+      "background-warning": {
+        "$value": "{color.primitive.amber.600}",
+        "$description": "Filled warning surfaces. Text on it: `foreground-on-emphasis`."
+      },
+      "background-warning-subtle": {
+        "$value": "{color.primitive.amber.1100}",
+        "$description": "Tinted warning surface. Text on it: `foreground-default`."
+      },
+      "background-danger": {
+        "$value": "{color.primitive.red.600}",
+        "$description": "Filled danger surfaces and destructive buttons. Text on it: `foreground-on-emphasis`."
+      },
+      "background-danger-hover": {
+        "$value": "{color.primitive.red.500}",
+        "$description": "Hover fill for `background-danger`."
+      },
+      "background-danger-active": {
+        "$value": "{color.primitive.red.400}",
+        "$description": "Pressed fill for `background-danger`."
+      },
+      "background-danger-subtle": {
+        "$value": "{color.primitive.red.1100}",
+        "$description": "Tinted danger surface. Text on it: `foreground-default`."
+      },
+      "border-default": {
+        "$value": "{color.primitive.stone.900}",
+        "$description": "Dividers and decorative borders. Not for controls: use `border-emphasis`."
+      },
+      "border-emphasis": {
+        "$value": "{color.primitive.stone.500}",
+        "$description": "Borders of controls (inputs, checkboxes) that must reach 3:1."
+      },
+      "border-primary": {
+        "$value": "{color.primitive.teal.500}",
+        "$description": "Focus rings, selected borders, primary outlines. 3:1 on every background token."
+      },
+      "border-primary-subtle": {
+        "$value": "{color.primitive.teal.900}",
+        "$description": "Soft primary outline on `background-primary-subtle`."
+      },
+      "border-success": {
+        "$value": "{color.primitive.green.500}",
+        "$description": "Success validation border."
+      },
+      "border-warning": {
+        "$value": "{color.primitive.amber.500}",
+        "$description": "Warning validation border."
+      },
+      "border-danger": {
+        "$value": "{color.primitive.red.500}",
+        "$description": "Danger and error validation border."
+      },
+      "background-neutral": {
+        "$value": "{color.primitive.stone.1000}",
+        "$description": "Filled neutral buttons and chips. Text on it: `foreground-default`. Outline it with `border-default`."
+      },
+      "background-neutral-hover": {
+        "$value": "{color.primitive.stone.900}",
+        "$description": "Hover fill for `background-neutral`."
+      },
+      "background-neutral-active": {
+        "$value": "{color.primitive.stone.800}",
+        "$description": "Pressed fill for `background-neutral`."
+      },
+      "foreground-danger-hover": {
+        "$value": "{color.primitive.red.400}",
+        "$description": "Hover state of `foreground-danger` (outlined and text danger buttons)."
+      },
+      "foreground-danger-active": {
+        "$value": "{color.primitive.red.300}",
+        "$description": "Pressed state of `foreground-danger`."
+      },
+      "background-primary-subtle-active": {
+        "$value": "{color.primitive.teal.1000}",
+        "$description": "Pressed fill of outlined and text primary buttons. Text on it: `foreground-primary-active`."
+      },
+      "background-danger-subtle-active": {
+        "$value": "{color.primitive.red.1000}",
+        "$description": "Pressed fill of outlined and text danger buttons. Text on it: `foreground-danger-active`."
+      },
+      "tag-background-violet": {
+        "$value": "{color.primitive.violet.1000}",
+        "$description": "Fill of a violet tag or badge. Text on it: `tag-foreground-violet`."
+      },
+      "tag-foreground-violet": {
+        "$value": "{color.primitive.violet.300}",
+        "$description": "Text and icon of a violet tag on `tag-background-violet`. Always shown with a label."
+      },
+      "tag-background-magenta": {
+        "$value": "{color.primitive.magenta.1000}",
+        "$description": "Fill of a magenta tag or badge. Text on it: `tag-foreground-magenta`."
+      },
+      "tag-foreground-magenta": {
+        "$value": "{color.primitive.magenta.300}",
+        "$description": "Text and icon of a magenta tag on `tag-background-magenta`. Always shown with a label."
+      },
+      "tag-background-coral": {
+        "$value": "{color.primitive.coral.1000}",
+        "$description": "Fill of a coral tag or badge. Text on it: `tag-foreground-coral`."
+      },
+      "tag-foreground-coral": {
+        "$value": "{color.primitive.coral.300}",
+        "$description": "Text and icon of a coral tag on `tag-background-coral`. Always shown with a label."
+      },
+      "tag-background-olive": {
+        "$value": "{color.primitive.olive.1000}",
+        "$description": "Fill of a olive tag or badge. Text on it: `tag-foreground-olive`."
+      },
+      "tag-foreground-olive": {
+        "$value": "{color.primitive.olive.300}",
+        "$description": "Text and icon of a olive tag on `tag-background-olive`. Always shown with a label."
+      },
+      "tag-background-cobalt": {
+        "$value": "{color.primitive.cobalt.1000}",
+        "$description": "Fill of a cobalt tag or badge. Text on it: `tag-foreground-cobalt`."
+      },
+      "tag-foreground-cobalt": {
+        "$value": "{color.primitive.cobalt.300}",
+        "$description": "Text and icon of a cobalt tag on `tag-background-cobalt`. Always shown with a label."
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+# Tidepool CSS
+
+Two files make a screen. Link both, then wrap the app.
+
+```html
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fraunces:wght@600&display=swap">
+<body data-theme="light"><div class="tp-app"> ... </div></body>
+```
+
+Tokens exist only inside an element with `data-theme="light"` or `"dark"` (put it on `<body>` or `<html>`). Switch themes by changing that attribute.
+
+## Class pattern
+Every class starts with `tp-`. A component is a base class plus modifiers: `tp-btn tp-primary tp-lg`. Modifier names match the prop values in `components.md`.
+
+## Snippets
+```html
+<button class="tp-btn tp-primary">Save note</button>
+<button class="tp-btn tp-outlined tp-danger">Delete</button>
+<button class="tp-icon-btn" aria-label="Back"><svg class="tp-icon tp-icon-24">...</svg></button>
+
+<div class="tp-field">
+  <label class="tp-label" for="t">Title</label>
+  <div class="tp-control"><svg class="tp-icon">...</svg><input id="t"></div>
+  <span class="tp-help">Helper text</span>
+</div>
+<div class="tp-field tp-danger">...</div>      <!-- error state -->
+<div class="tp-control tp-textarea"><textarea></textarea></div>
+
+<label class="tp-choice"><input type="checkbox" class="tp-check"> Label</label>
+<label class="tp-choice"><input type="radio" class="tp-radio" name="a"> Label</label>
+<label class="tp-choice"><input type="checkbox" class="tp-switch" role="switch"> Label</label>
+
+<div class="tp-alert tp-success"><svg class="tp-icon">...</svg><div><span class="tp-alert-title">Saved</span>Message</div></div>
+<span class="tp-tag tp-violet">Work</span>   <button class="tp-tag tp-selected">All</button>
+
+<article class="tp-card"> ... </article>   <!-- .tp-raised .tp-subtle .tp-compact .tp-comfortable -->
+<div class="tp-scrim tp-sheet"><div class="tp-dialog" role="alertdialog">
+  <div class="tp-dialog-head"><h2 class="tp-h2">Title</h2></div><div class="tp-dialog-body">...</div>
+  <div class="tp-dialog-foot"><button class="tp-btn tp-danger">Delete</button></div></div></div>
+
+<header class="tp-topbar"> ... </header>   <nav class="tp-tabbar"> ... </nav>   <div class="tp-tabs"> ... </div>
+```
+
+## Rules
+- Do not write one-off CSS for a component. If something is missing, say so; it needs a new prop or variant, not new styles.
+- Layout (page padding, stacks, grids) can use `space-*` tokens in your own CSS; use `space-4` gutters on mobile.
+- Icons are Material icons (24px glyphs, `tp-icon` shows them at 20px).

@@ -1,0 +1,11 @@
+Surfaces express depth through background tokens and shadows. The consumer provides the content. Components: Surface, Card, Dialog, Menu (with Menu item), Tooltip, Divider.
+
+- Surface `elevation`: recessed `background-recessed`; default `background-default` + `border-default`; subtle `background-subtle`; raised sm / md / lg `background-raised` + `border-default` + `shadow-sm|md|lg`, all `radius-lg`.
+- Card `variant` outlined | raised | subtle, `padding` compact (`space-3`) | default (`space-4`) | comfortable (`space-6`); optional media and actions (Button instances). Raised uses `shadow-sm`.
+- Dialog `size` small 400 | medium 560 | large 720; `status` default | danger. `shadow-lg` with a backdrop; header, body, footer with one primary action. Trap focus, close on Escape, return focus.
+- Menu: `background-raised`, `shadow-md`, `radius-lg`. Menu item `color` default | danger, `state` default | hover | selected | disabled; optional leading and trailing icons.
+- Tooltip: `background-raised`, `shadow-sm`, optional title and leading / trailing icons. Shown on focus as well as hover; never the only source of information.
+- Divider: 1px `border-default`, horizontal or vertical.
+- Never add a shadow to a non-floating surface. Never nest a raised card inside a raised card.
+
+- Tooltip placement: `top`, `bottom`, `left` or `right`; a 12 × 6px arrow sits on the opposite side of the bubble and shares its fill and `border-default`. Shadow tokens follow the active theme (`shadow-sm|md|lg`).
