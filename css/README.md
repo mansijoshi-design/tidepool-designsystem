@@ -48,6 +48,15 @@ Every class starts with `tp-`. A component is a base class plus modifiers: `tp-b
 <header class="tp-topbar"> ... </header>   <nav class="tp-tabbar"> ... </nav>   <div class="tp-tabs"> ... </div>
 ```
 
+Motion, progress and charts (see `components/Motion`, `Progress`, `SegmentedControl`, `Charts`):
+```html
+<div class="tp-stagger"> <article class="tp-card tp-hero">..</article> <article class="tp-card">..</article> </div>
+<div class="tp-progress tp-warning" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Dining" style="--value:90"><span></span></div>
+<div class="tp-segmented" role="radiogroup" aria-label="Type"><button role="radio" aria-checked="true">Expense</button><button role="radio" aria-checked="false">Income</button></div>
+<div class="tp-bars" role="img" aria-label=".."><div class="tp-bar tp-selected" style="--value:62"><span class="tp-bar-value">SAR 620</span><span class="tp-bar-fill"></span><span class="tp-bar-label">Mon</span></div></div>
+<div class="tp-donut"><svg viewBox="0 0 36 36" role="img" aria-label=".."><circle class="tp-donut-track" cx="18" cy="18" r="15.9155"/><circle class="tp-donut-seg tp-olive" cx="18" cy="18" r="15.9155" pathLength="100" style="--len:40;--off:0"/></svg><div class="tp-donut-center">..</div></div>
+```
+
 ## Rules
 - Do not write one-off CSS for a component. If something is missing, say so; it needs a new prop or variant, not new styles.
 - Layout (page padding, stacks, grids) can use `space-*` tokens in your own CSS; use `space-4` gutters on mobile.

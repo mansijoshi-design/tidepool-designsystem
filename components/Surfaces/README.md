@@ -9,3 +9,9 @@ Surfaces express depth through background tokens and shadows. The consumer provi
 - Never add a shadow to a non-floating surface. Never nest a raised card inside a raised card.
 
 - Tooltip placement: `top`, `bottom`, `left` or `right`; a 12 × 6px arrow sits on the opposite side of the bubble and shares its fill and `border-default`. Shadow tokens follow the active theme (`shadow-sm|md|lg`).
+
+## Card states (added)
+- `tp-selectable`: a Card that holds a Radio or Checkbox. The chosen card gets a primary border and tint. Use it for option lists.
+- `tp-tinted`: a primary-tinted Card for a tip or a key idea.
+- `tp-success` / `tp-danger`: result states for a Card (a quiz answer, say). Always add a word and an icon.
+- `tp-hero`: the one emphasized Card on a screen. Progress, Donut and Stat inside it adjust automatically.
