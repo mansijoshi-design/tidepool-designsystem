@@ -168,3 +168,50 @@ button.tp-tag{cursor:pointer;min-height:32px}.tp-tag.tp-selected{background:var(
 .tp-donut-seg{stroke-dasharray:calc(var(--len)*var(--tp-p) - .6) 100;stroke-dashoffset:calc(var(--off)*-1);animation:tp-sweep var(--duration-slow) var(--ease-out) both}
 .tp-donut-seg.tp-violet{stroke:var(--tag-foreground-violet)}.tp-donut-seg.tp-magenta{stroke:var(--tag-foreground-magenta)}.tp-donut-seg.tp-coral{stroke:var(--tag-foreground-coral)}.tp-donut-seg.tp-olive{stroke:var(--tag-foreground-olive)}.tp-donut-seg.tp-cobalt{stroke:var(--tag-foreground-cobalt)}
 .tp-donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+
+/* ===== Mobile frame and page rhythm =====
+   <div class="tp-app tp-mobile"> adds the phone safe areas (top inset, home-indicator space under the Tab bar and Action bar).
+   .tp-page    : the scrolling content area. Gutters space-4, sections space-6 apart.
+   .tp-section : one group of content, space-3 between its parts. .tp-section-head: heading row with an optional action at the right.
+   .tp-actionbar : the bottom area for the screen's one primary Button (and an optional text Button). */
+.tp-app.tp-mobile{box-sizing:border-box;padding-top:var(--space-12)}
+.tp-mobile .tp-tabbar{padding-bottom:var(--space-8)}
+.tp-page{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:var(--space-6);padding:var(--space-2) var(--space-4) var(--space-6)}
+.tp-section{display:flex;flex-direction:column;gap:var(--space-3)}
+.tp-section-head{display:flex;align-items:center;justify-content:space-between;min-height:var(--space-8)}
+.tp-actionbar{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-3) var(--space-4) var(--space-4);background:var(--background-default)}
+.tp-mobile>.tp-actionbar:last-child{padding-bottom:var(--space-8)}
+.tp-surface-tinted{background:var(--background-primary-subtle)}
+
+/* Card states: .tp-selectable (a card holding a Radio or Checkbox; shows the chosen one), .tp-tinted, .tp-success, .tp-danger.
+   A status card always carries a word and an icon as well. */
+.tp-card.tp-selectable{cursor:pointer;transition:border-color var(--duration-base) var(--ease-out),background-color var(--duration-base) var(--ease-out)}
+.tp-card.tp-selectable:hover{border-color:var(--border-primary)}
+.tp-card.tp-selectable:has(input:checked){border-color:var(--border-primary);background:var(--background-primary-subtle);outline:1px solid var(--border-primary)}
+.tp-card.tp-tinted{background:var(--background-primary-subtle);border-color:var(--border-primary-subtle)}
+.tp-card.tp-success{background:var(--background-success-subtle);border-color:var(--border-success)}
+.tp-card.tp-danger{background:var(--background-danger-subtle);border-color:var(--border-danger)}
+
+/* Hero card: progress and ring stay readable on the primary background */
+.tp-hero .tp-progress{background:var(--background-primary-active)}.tp-hero .tp-progress>span{background:var(--foreground-on-emphasis)}
+.tp-hero .tp-donut-track{stroke:var(--background-primary-active)}.tp-hero .tp-donut-seg{stroke:var(--foreground-on-emphasis)}
+[data-theme=dark] .tp-hero .tp-progress,[data-theme=dark] .tp-hero .tp-donut-track{background:var(--border-primary-subtle);stroke:var(--border-primary-subtle)}
+[data-theme=dark] .tp-hero .tp-progress>span{background:var(--foreground-default)}[data-theme=dark] .tp-hero .tp-donut-seg{stroke:var(--foreground-default)}
+.tp-donut-seg.tp-primary{stroke:var(--background-primary)}
+.tp-donut.tp-sm{width:calc(var(--space-12)*2.5);height:calc(var(--space-12)*2.5)}
+.tp-donut-center .tp-h2{font-variant-numeric:tabular-nums}
+.tp-hero .tp-donut-center{color:var(--foreground-on-emphasis)}
+
+/* Stat display: the one big number on a screen, in the display face */
+.tp-stat.tp-display .tp-stat-value{font-family:Fraunces,serif;font-variant-numeric:lining-nums tabular-nums}
+
+/* Days: <div class="tp-days" role="list" aria-label="This week"><div class="tp-day tp-done" role="listitem"><span class="tp-day-mark"><svg class="tp-icon">check</svg></span><span class="tp-day-label">Mon</span></div> ...</div>
+   States: tp-done (filled with a check), tp-today (outlined, label in bold), default (upcoming, neutral). */
+@keyframes tp-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.tp-days{display:flex;justify-content:space-between;gap:var(--space-1)}
+.tp-day{display:flex;flex-direction:column;align-items:center;gap:var(--space-1);font:400 12px/16px var(--font-sans);color:var(--foreground-subtle)}
+.tp-day-mark{width:var(--space-10);height:var(--space-10);border-radius:var(--radius-pill);display:grid;place-items:center;background:var(--background-neutral);color:var(--foreground-subtle);animation:tp-pop var(--duration-base) var(--ease-out) both}
+.tp-day:nth-child(2) .tp-day-mark{animation-delay:40ms}.tp-day:nth-child(3) .tp-day-mark{animation-delay:80ms}.tp-day:nth-child(4) .tp-day-mark{animation-delay:120ms}.tp-day:nth-child(5) .tp-day-mark{animation-delay:160ms}.tp-day:nth-child(6) .tp-day-mark{animation-delay:200ms}.tp-day:nth-child(7) .tp-day-mark{animation-delay:240ms}
+.tp-day.tp-done .tp-day-mark{background:var(--background-primary);color:var(--foreground-on-emphasis)}
+.tp-day.tp-today .tp-day-mark{background:none;border:2px solid var(--border-primary);color:var(--foreground-primary)}
+.tp-day.tp-today .tp-day-label{color:var(--foreground-default);font-weight:600}
