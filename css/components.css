@@ -1,7 +1,7 @@
 /* Tidepool components. Semantic tokens only. Load tokens.css first. */
 .tp-app{font:400 14px/20px var(--font-sans);background:var(--background-default);color:var(--foreground-default)}
 .tp-app *,.tp-app *::before,.tp-app *::after{box-sizing:border-box}
-.tp-h1{font:600 24px/32px var(--font-sans);margin:0}.tp-h2{font:600 18px/24px var(--font-sans);margin:0}.tp-display{font:600 36px/42px Fraunces,serif;margin:0}
+.tp-h1{font:600 24px/32px var(--font-sans);margin:0}.tp-h2{font:600 18px/24px var(--font-sans);margin:0}.tp-display{font:600 36px/42px var(--font-display);margin:0}
 .tp-body-lg{font:400 16px/24px var(--font-sans)}.tp-caption{font:400 12px/16px var(--font-sans);color:var(--foreground-subtle)}.tp-muted{color:var(--foreground-subtle)}
 .tp-icon{width:20px;height:20px;fill:currentColor;flex:none}.tp-icon-24{width:24px;height:24px}
 :where(.tp-app) :focus-visible{outline:2px solid var(--border-primary);outline-offset:2px}
@@ -203,7 +203,7 @@ button.tp-tag{cursor:pointer;min-height:32px}.tp-tag.tp-selected{background:var(
 .tp-hero .tp-donut-center{color:var(--foreground-on-emphasis)}
 
 /* Stat display: the one big number on a screen, in the display face */
-.tp-stat.tp-display .tp-stat-value{font-family:Fraunces,serif;font-variant-numeric:lining-nums tabular-nums}
+.tp-stat.tp-display .tp-stat-value{font-family:var(--font-display);font-variant-numeric:lining-nums tabular-nums}
 
 /* Days: <div class="tp-days" role="list" aria-label="This week"><div class="tp-day tp-done" role="listitem"><span class="tp-day-mark"><svg class="tp-icon">check</svg></span><span class="tp-day-label">Mon</span></div> ...</div>
    States: tp-done (filled with a check), tp-today (outlined, label in bold), default (upcoming, neutral). */

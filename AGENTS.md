@@ -20,6 +20,12 @@ Read this before writing UI. Tokens live in `tokens.light.dtcg.json` / `tokens.d
 - Icons are Material icons from MUI (`@mui/icons-material`), filled, 24px glyphs shown at 20px, colored by a semantic foreground token. Never draw one-off icons.
 - Button: one contained primary per view; labels start with a verb; danger only for the final confirming step of a destructive action.
 
+## Brands
+- A client brand is a token override in `brands/<client>/tokens.css`, applied with `data-brand="<client>"` next to `data-theme`. See `brands/README.md`.
+- Brands may change the primary colour family, one secondary tag/chart slot, `font-sans`, `font-display` and `radius-*`. Never edit components, status colours, spacing or neutrals for a brand.
+- Generate brand files with Tidepool Brand Studio so contrast is checked in both themes. Do not hand-pick shades.
+- Display text uses `var(--font-display)`; never name a font in a component.
+
 ## Desktop
 - Wrap web apps in `tp-app tp-desktop` > `tp-shell` (`tp-sidebar` + `tp-main`). Design at 1440px wide first; see `components/Desktop`.
 
