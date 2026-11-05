@@ -57,6 +57,9 @@ Motion, progress and charts (see `components/Motion`, `Progress`, `SegmentedCont
 <div class="tp-donut"><svg viewBox="0 0 36 36" role="img" aria-label=".."><circle class="tp-donut-track" cx="18" cy="18" r="15.9155"/><circle class="tp-donut-seg tp-olive" cx="18" cy="18" r="15.9155" pathLength="100" style="--len:40;--off:0"/></svg><div class="tp-donut-center">..</div></div>
 ```
 
+## Brands
+For a client brand, also link `brands/<client>/tokens.css` after `tokens.css` and set `data-brand="<client>"` on the same element as `data-theme`. See `brands/README.md`.
+
 ## Rules
 - Do not write one-off CSS for a component. If something is missing, say so; it needs a new prop or variant, not new styles.
 - Layout (page padding, stacks, grids) can use `space-*` tokens in your own CSS; use `space-4` gutters on mobile.

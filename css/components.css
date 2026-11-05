@@ -1,7 +1,7 @@
 /* Tidepool components. Semantic tokens only. Load tokens.css first. */
 .tp-app{font:400 14px/20px var(--font-sans);background:var(--background-default);color:var(--foreground-default)}
 .tp-app *,.tp-app *::before,.tp-app *::after{box-sizing:border-box}
-.tp-h1{font:600 24px/32px var(--font-sans);margin:0}.tp-h2{font:600 18px/24px var(--font-sans);margin:0}.tp-display{font:600 36px/42px Fraunces,serif;margin:0}
+.tp-h1{font:600 24px/32px var(--font-sans);margin:0}.tp-h2{font:600 18px/24px var(--font-sans);margin:0}.tp-display{font:600 36px/42px var(--font-display);margin:0}
 .tp-body-lg{font:400 16px/24px var(--font-sans)}.tp-caption{font:400 12px/16px var(--font-sans);color:var(--foreground-subtle)}.tp-muted{color:var(--foreground-subtle)}
 .tp-icon{width:20px;height:20px;fill:currentColor;flex:none}.tp-icon-24{width:24px;height:24px}
 :where(.tp-app) :focus-visible{outline:2px solid var(--border-primary);outline-offset:2px}
@@ -203,7 +203,7 @@ button.tp-tag{cursor:pointer;min-height:32px}.tp-tag.tp-selected{background:var(
 .tp-hero .tp-donut-center{color:var(--foreground-on-emphasis)}
 
 /* Stat display: the one big number on a screen, in the display face */
-.tp-stat.tp-display .tp-stat-value{font-family:Fraunces,serif;font-variant-numeric:lining-nums tabular-nums}
+.tp-stat.tp-display .tp-stat-value{font-family:var(--font-display);font-variant-numeric:lining-nums tabular-nums}
 
 /* Days: <div class="tp-days" role="list" aria-label="This week"><div class="tp-day tp-done" role="listitem"><span class="tp-day-mark"><svg class="tp-icon">check</svg></span><span class="tp-day-label">Mon</span></div> ...</div>
    States: tp-done (filled with a check), tp-today (outlined, label in bold), default (upcoming, neutral). */
@@ -215,3 +215,82 @@ button.tp-tag{cursor:pointer;min-height:32px}.tp-tag.tp-selected{background:var(
 .tp-day.tp-done .tp-day-mark{background:var(--background-primary);color:var(--foreground-on-emphasis)}
 .tp-day.tp-today .tp-day-mark{background:none;border:2px solid var(--border-primary);color:var(--foreground-primary)}
 .tp-day.tp-today .tp-day-label{color:var(--foreground-default);font-weight:600}
+
+/* ===== Desktop app layer =====
+   <div class="tp-app tp-desktop"><div class="tp-shell"><aside class="tp-sidebar">..</aside><div class="tp-main"><header class="tp-topbar">..</header><div class="tp-content">..</div></div></div></div>
+   Sidebar: .tp-brand, .tp-nav > a.tp-nav-item[aria-current=page] (+ .tp-nav-badge), .tp-nav-label. Page: .tp-pagehead (title + actions), .tp-toolbar, .tp-grid.tp-cols-2|3|4, .tp-breadcrumb. */
+.tp-app.tp-desktop{display:flex;flex-direction:column;overflow:hidden}
+.tp-shell{display:grid;grid-template-columns:calc(var(--space-12)*5) minmax(0,1fr);flex:1;min-height:0}
+.tp-sidebar{display:flex;flex-direction:column;gap:var(--space-6);padding:var(--space-4) var(--space-3);background:var(--background-subtle);border-right:1px solid var(--border-default);min-height:0;overflow-y:auto}
+.tp-brand{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-1) var(--space-2);font:600 18px/24px var(--font-sans);color:var(--foreground-default);text-decoration:none}
+.tp-brand-mark{display:grid;place-items:center;width:var(--space-8);height:var(--space-8);border-radius:var(--radius-md);background:var(--background-primary);color:var(--foreground-on-emphasis)}
+.tp-nav{display:flex;flex-direction:column;gap:var(--space-1);list-style:none;margin:0;padding:0}
+.tp-nav-label{padding:0 var(--space-3);font:600 12px/16px var(--font-sans);color:var(--foreground-subtle)}
+.tp-nav-item{display:flex;align-items:center;gap:var(--space-3);min-height:var(--space-10);padding:0 var(--space-3);border-radius:var(--radius-md);color:var(--foreground-default);text-decoration:none;font:400 14px/20px var(--font-sans);transition:background-color var(--duration-fast) var(--ease-out)}
+.tp-nav-item:hover{background:var(--background-neutral)}
+.tp-nav-item[aria-current=page]{background:var(--background-primary-subtle);color:var(--foreground-primary);font-weight:600}
+.tp-nav-badge{margin-left:auto;min-width:var(--space-5);padding:0 var(--space-2);border-radius:var(--radius-pill);background:var(--background-primary);color:var(--foreground-on-emphasis);font:600 12px/20px var(--font-sans);text-align:center}
+.tp-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.tp-content{flex:1;min-height:0;overflow-y:auto;padding:var(--space-6) var(--space-8) var(--space-8);display:flex;flex-direction:column;gap:var(--space-6)}
+.tp-pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4)}
+.tp-pagehead>div:first-child{display:flex;flex-direction:column;gap:var(--space-1)}
+.tp-toolbar{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}
+.tp-grid{display:grid;gap:var(--space-4)}.tp-grid.tp-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.tp-grid.tp-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.tp-grid.tp-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tp-breadcrumb{display:flex;align-items:center;gap:var(--space-2);list-style:none;margin:0;padding:0;font:400 14px/20px var(--font-sans);color:var(--foreground-subtle)}
+.tp-breadcrumb a{color:var(--foreground-primary);text-decoration:none}.tp-breadcrumb a:hover{text-decoration:underline}
+.tp-breadcrumb li+li::before{content:"/";margin-right:var(--space-2);color:var(--foreground-disabled)}
+
+/* Tag status variants (word or icon always inside): .tp-tag.tp-success|.tp-warning|.tp-danger|.tp-info */
+.tp-tag.tp-success{background:var(--background-success-subtle);color:var(--foreground-success)}
+.tp-tag.tp-warning{background:var(--background-warning-subtle);color:var(--foreground-warning)}
+.tp-tag.tp-danger{background:var(--background-danger-subtle);color:var(--foreground-danger)}
+.tp-tag.tp-info{background:var(--background-primary-subtle);color:var(--foreground-primary)}
+
+/* Table extras: .tp-table-wrap (rounded frame), .tp-table.tp-dense, rows .tp-unread (bold) and .tp-overdue (danger edge, with a visible word in the row), .tp-table-foot, td.tp-num */
+.tp-table-wrap{border:1px solid var(--border-default);border-radius:var(--radius-lg);overflow:hidden;background:var(--background-default)}
+.tp-table.tp-dense td,.tp-table.tp-dense th{padding-top:var(--space-2);padding-bottom:var(--space-2)}
+.tp-table th.tp-num,.tp-table td.tp-num{text-align:right}
+.tp-table tr.tp-unread td{font-weight:600}
+.tp-table tr.tp-overdue td:first-child{box-shadow:inset var(--space-1) 0 0 var(--border-danger)}
+.tp-table-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) var(--space-4);border-top:1px solid var(--border-default);background:var(--background-subtle);font:400 12px/16px var(--font-sans);color:var(--foreground-subtle)}
+
+/* Trend (with arrow icon and number): <span class="tp-trend tp-good"><svg class="tp-icon">arrow</svg>12%</span>. tp-good = improving, tp-bad = worsening; the arrow shows direction. */
+.tp-trend{display:inline-flex;align-items:center;gap:var(--space-1);font:600 12px/16px var(--font-sans)}.tp-trend .tp-icon{width:var(--space-4);height:var(--space-4)}
+.tp-trend.tp-good{color:var(--foreground-success)}.tp-trend.tp-bad{color:var(--foreground-danger)}
+
+/* Line chart and sparkline: <svg class="tp-spark" viewBox="0 0 100 32" preserveAspectRatio="none" role="img" aria-label=".."><path pathLength="1" d="M0 24 L20 18 .."/></svg>
+   <div class="tp-linechart"><svg viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label=".."><line class="tp-chart-grid" x1="0" x2="100" y1="10" y2="10"/><path class="tp-chart-area" d=".."/><path class="tp-chart-line tp-primary" pathLength="1" d=".."/><path class="tp-chart-line tp-cobalt tp-dashed" d=".."/></svg><div class="tp-chart-axis"><span>Mon</span>..</div></div>
+   Second series is dashed so it never relies on color alone. Legend: .tp-legend > .tp-legend-item > .tp-legend-dot[.tp-cobalt|.tp-coral|.tp-olive|.tp-violet|.tp-magenta]. */
+@keyframes tp-draw{to{stroke-dashoffset:0}}
+.tp-spark{width:calc(var(--space-12)*2);height:var(--space-8);display:block}
+.tp-spark path,.tp-chart-line{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.tp-spark path{stroke:var(--foreground-primary);stroke-dasharray:1;stroke-dashoffset:1;animation:tp-draw var(--duration-slow) var(--ease-out) forwards}
+.tp-linechart{display:flex;flex-direction:column;gap:var(--space-2)}
+.tp-linechart svg{width:100%;height:calc(var(--space-12)*4);display:block}
+.tp-chart-grid{stroke:var(--border-default);stroke-width:1;vector-effect:non-scaling-stroke}
+.tp-chart-area{fill:var(--background-primary-subtle);stroke:none}
+.tp-chart-line.tp-primary{stroke:var(--foreground-primary);stroke-dasharray:1;stroke-dashoffset:1;animation:tp-draw var(--duration-slow) var(--ease-out) forwards}
+.tp-chart-line.tp-cobalt{stroke:var(--tag-foreground-cobalt)}.tp-chart-line.tp-coral{stroke:var(--tag-foreground-coral)}.tp-chart-line.tp-olive{stroke:var(--tag-foreground-olive)}
+.tp-chart-line.tp-dashed{stroke-dasharray:var(--space-2) var(--space-1);stroke-dashoffset:0;animation:none}
+.tp-chart-axis{display:flex;justify-content:space-between;font:400 12px/16px var(--font-sans);color:var(--foreground-subtle)}
+.tp-legend{display:flex;flex-wrap:wrap;gap:var(--space-4)}
+.tp-legend-item{display:inline-flex;align-items:center;gap:var(--space-2);font:400 12px/16px var(--font-sans);color:var(--foreground-subtle)}
+.tp-legend-dot{width:var(--space-2);height:var(--space-2);border-radius:var(--radius-pill);background:var(--foreground-primary)}
+.tp-legend-dot.tp-cobalt{background:var(--tag-foreground-cobalt)}.tp-legend-dot.tp-coral{background:var(--tag-foreground-coral)}.tp-legend-dot.tp-olive{background:var(--tag-foreground-olive)}.tp-legend-dot.tp-violet{background:var(--tag-foreground-violet)}.tp-legend-dot.tp-magenta{background:var(--tag-foreground-magenta)}
+
+/* Heat map: <div class="tp-heat" role="img" aria-label="summary"><span class="tp-heat-label">Mon</span><span class="tp-heat-cell" style="--level:3"></span>..</div>  --level is data (0 to 4); 24 cells per row. */
+.tp-heat{display:grid;grid-template-columns:var(--space-8) repeat(24,minmax(0,1fr));gap:var(--space-1);align-items:center}
+.tp-heat-label{font:400 12px/16px var(--font-sans);color:var(--foreground-subtle)}
+.tp-heat-cell{aspect-ratio:1;border-radius:var(--radius-sm);background:color-mix(in srgb,var(--background-primary) calc(var(--level)*25%),var(--background-neutral))}
+
+/* Message thread: <div class="tp-message [tp-out|tp-note]"><span class="tp-avatar">..</span><div class="tp-bubble"><div class="tp-message-meta"><strong>Name</strong> 10:42</div>..text..</div></div>
+   Customer: default. Agent reply: tp-out. Internal note: tp-note (always shows the words "Internal note" and a lock icon). */
+.tp-message{display:flex;gap:var(--space-3);align-items:flex-start}.tp-message.tp-out{flex-direction:row-reverse}
+.tp-bubble{max-width:calc(var(--space-12)*11);display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-3) var(--space-4);border-radius:var(--radius-lg);background:var(--background-subtle);border:1px solid var(--border-default)}
+.tp-message.tp-out .tp-bubble{background:var(--background-primary-subtle);border-color:var(--border-primary-subtle)}
+.tp-message.tp-note .tp-bubble{background:var(--background-warning-subtle);border-color:var(--border-warning)}
+.tp-message-meta{display:flex;align-items:center;gap:var(--space-2);font:400 12px/16px var(--font-sans);color:var(--foreground-subtle)}.tp-message-meta strong{font-weight:600;color:var(--foreground-default)}
+
+/* Rating (stars plus the number): <span class="tp-rating"><svg class="tp-icon">star</svg>..<svg class="tp-icon tp-off">star</svg> 4.6</span> */
+.tp-rating{display:inline-flex;align-items:center;gap:var(--space-1);font:600 14px/20px var(--font-sans)}
+.tp-rating .tp-icon{width:var(--space-4);height:var(--space-4);color:var(--foreground-warning)}.tp-rating .tp-icon.tp-off{color:var(--border-emphasis)}
