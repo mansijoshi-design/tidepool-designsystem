@@ -1,0 +1,713 @@
+<title>Tidepool Brand Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fraunces:wght@600&display=swap">
+<style>
+/*TOKENS*/
+/*COMPONENTS*/
+/* Layout: sticky input rail on the left, live preview + checks + export on the right. */
+:root{--page-bg:#eae9e6;--page-fg:#36332f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page-bg:#0d0c0b;--page-fg:#dad8d5;color-scheme:dark}}
+:root[data-theme="dark"]{--page-bg:#0d0c0b;--page-fg:#dad8d5;color-scheme:dark}
+html,body{height:auto}
+body{background:var(--page-bg);color:var(--page-fg)}
+#studio{min-height:100vh;background:var(--background-recessed);padding-block:var(--space-8);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:var(--space-6)}
+.head{display:flex;flex-direction:column;gap:var(--space-1);max-width:calc(var(--space-12)*16);width:100%;margin:0 auto}
+.head p{margin:0;color:var(--foreground-subtle);max-width:62ch}
+.steps{display:flex;flex-direction:column;gap:var(--space-5);max-width:calc(var(--space-12)*16);width:100%;margin:0 auto}
+.b1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-6);align-items:start}
+.pvcol{position:sticky;top:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3);min-width:0}
+#panes{grid-template-columns:minmax(0,1fr)}
+@media (max-width:760px){.b1{grid-template-columns:minmax(0,1fr)}.pvcol{position:static}}
+.grid{display:grid;grid-template-columns:minmax(0,calc(var(--space-12)*7)) minmax(0,1fr);gap:var(--space-6);align-items:start}
+@media (max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+.rail{position:sticky;top:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+@media (max-width:960px){.rail{position:static}}
+.stack{display:flex;flex-direction:column;gap:var(--space-4)}
+.row{display:flex;gap:var(--space-3);align-items:center;flex-wrap:wrap}
+.row>*{min-width:0}
+.sec{display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-3);flex-wrap:wrap}
+.sec-head p{margin:0}
+.colorrow{display:flex;gap:var(--space-2);align-items:stretch}
+.colorrow input[type=color]{width:var(--space-12);height:auto;min-height:var(--space-10);border:1px solid var(--border-default);border-radius:var(--radius-md);background:var(--background-default);padding:var(--space-1);cursor:pointer}
+.colorrow .tp-control{flex:1}
+.presets{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.preset{display:inline-flex;align-items:center;gap:var(--space-2)}
+.dot{width:var(--space-3);height:var(--space-3);border-radius:var(--radius-pill);border:1px solid var(--border-emphasis);flex:none}
+.fontstatus{display:flex;gap:var(--space-1);align-items:center;color:var(--foreground-subtle)}
+.panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+@media (max-width:760px){.panes{grid-template-columns:minmax(0,1fr)}}
+.pane{border:1px solid var(--border-default);border-radius:var(--radius-lg);overflow:hidden;min-width:0}
+.pane-tag{display:flex;justify-content:space-between;align-items:center;padding:var(--space-2) var(--space-4);background:var(--background-subtle);border-bottom:1px solid var(--border-default)}
+.pv{padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-4);background:var(--background-default);color:var(--foreground-default)}
+.pv .tp-tabs{margin:0 calc(var(--space-5)*-1);padding:0 var(--space-5)}
+.pv .tp-donut{width:calc(var(--space-12)*1.5);height:calc(var(--space-12)*1.5)}
+.ramp{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--space-12)*2),1fr));gap:var(--space-2)}
+.sw{display:flex;flex-direction:column;gap:var(--space-1);min-width:0}
+.sw i{display:block;height:var(--space-10);border-radius:var(--radius-sm);border:1px solid var(--border-default)}
+.sw b{font-weight:600;font-size:.75rem;line-height:1.2;overflow-wrap:anywhere}
+.sw span{font-size:.75rem;color:var(--foreground-subtle);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.tbl{overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;min-width:520px}
+.tbl th{text-align:left;font-weight:600;color:var(--foreground-subtle);padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--border-default)}
+.tbl td{padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--border-default);vertical-align:middle}
+.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:var(--space-1);font-weight:600}
+.chip.ok{color:var(--foreground-success)}.chip.bad{color:var(--foreground-danger)}
+.notes:empty{display:none}
+.notes{display:flex;flex-direction:column;gap:var(--space-3);margin:0;padding:0;list-style:none}
+.code{margin:0;padding:var(--space-4);background:var(--background-subtle);border:1px solid var(--border-default);border-radius:var(--radius-md);overflow:auto;max-height:calc(var(--space-12)*8);font:.8125rem/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--foreground-default);white-space:pre}
+.code.wrapl{white-space:pre-wrap;overflow-wrap:anywhere}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+.codebar code{font:.8125rem ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--foreground-subtle);overflow-wrap:anywhere}
+.compare{display:flex;gap:var(--space-3);align-items:center;flex-wrap:wrap}
+.compare .sw2{display:flex;gap:var(--space-2);align-items:center}
+.compare .sw2 i{width:var(--space-8);height:var(--space-8);border-radius:var(--radius-sm);border:1px solid var(--border-emphasis)}
+.fields2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);align-items:start}
+@media (max-width:760px){.fields2{grid-template-columns:minmax(0,1fr)}}
+.more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:var(--space-2);color:var(--foreground-primary);font-weight:600}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::before{content:"";width:var(--space-2);height:var(--space-2);border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
+.more[open]>summary::before{transform:rotate(45deg)}
+.more[open]>summary{margin-bottom:var(--space-4)}
+.more>summary:focus-visible{outline:2px solid var(--border-primary);outline-offset:4px;border-radius:var(--radius-sm)}
+.adv>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:var(--space-2)}
+.adv>summary::-webkit-details-marker{display:none}
+.adv>summary::before{content:"";width:var(--space-2);height:var(--space-2);border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform var(--duration-fast) var(--ease-out)}
+.adv[open]>summary::before{transform:rotate(45deg)}
+.adv[open]>summary{margin-bottom:var(--space-4)}
+.adv>summary:focus-visible{outline:2px solid var(--border-primary);outline-offset:4px;border-radius:var(--radius-sm)}
+[hidden]{display:none!important}
+.stage{position:relative;width:100%;overflow:hidden;border:1px solid var(--border-default);border-radius:var(--radius-lg);background:var(--background-recessed);min-height:calc(var(--space-12)*4)}
+.frame{position:absolute;left:0;top:0;transform-origin:0 0;box-shadow:var(--shadow-md)}
+.frame iframe{border:0;display:block;width:100%;height:100%;background:var(--background-default)}
+.stage-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:var(--space-4)}
+#dsTabs{flex-wrap:nowrap}#dsTabs .tp-tab{white-space:nowrap}
+.visually{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div id="studio" class="tp-app" data-theme="light">
+<div class="wrap">
+  <header class="head">
+    <h1 class="tp-h1">Tidepool Brand Studio</h1>
+    <p>Set your colours and fonts, describe what you need, and get screens in your brand.</p>
+  </header>
+
+  <div class="steps">
+    <section class="tp-card tp-raised sec" aria-labelledby="in-h">
+      <div class="sec-head"><h2 class="tp-h2" id="in-h">1. Your brand</h2><div class="presets" id="presets" aria-label="Start from an example"></div></div>
+      <div class="b1">
+        <div class="stack">
+<div class="tp-field"><label class="tp-label" for="name">Client name</label><div class="tp-control"><input id="name" value="Northlight" autocomplete="off"></div><span class="tp-help" id="slugHelp">Folder: brands/northlight</span></div>
+
+          <div class="tp-field"><label class="tp-label" for="hex">Primary colour</label>
+            <div class="colorrow"><input type="color" id="picker" value="#2457f5" aria-label="Pick primary colour"><div class="tp-control"><input id="hex" value="#2457F5" maxlength="7" spellcheck="false" autocomplete="off"></div></div>
+            <span class="tp-help" id="hexHelp">The colour the client calls their brand colour.</span>
+          </div>
+
+          <div class="tp-field"><label class="tp-label" for="hex2">Secondary colour</label>
+            <div class="colorrow"><input type="color" id="picker2" value="#e8a317" aria-label="Pick secondary colour"><div class="tp-control"><input id="hex2" value="#E8A317" maxlength="7" spellcheck="false" autocomplete="off"></div></div>
+            <span class="tp-help">Used for tags, avatars and chart segments.</span>
+          </div>
+          <div class="tp-field"><label class="tp-label" for="slot">Replaces tag colour</label><div class="tp-control"><select id="slot"></select><svg class="tp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></div><span class="tp-help" id="slotHelp"></span></div>
+
+          <div class="tp-field"><label class="tp-label" for="fontSans">Body font</label><div class="tp-control"><input id="fontSans" value="Manrope" autocomplete="off" spellcheck="false"></div><span class="fontstatus tp-help" id="sansStatus">Any family on Google Fonts</span></div>
+
+          <div class="tp-field"><label class="tp-label" for="fontDisp">Display font (numbers and hero text)</label><div class="tp-control"><input id="fontDisp" value="Bricolage Grotesque" autocomplete="off" spellcheck="false"></div><span class="fontstatus tp-help" id="dispStatus">Leave empty to keep Fraunces</span></div>
+
+          <div class="stack" style="gap:var(--space-2)"><span class="tp-label" id="rad-l">Corners</span>
+            <div class="tp-segmented" role="radiogroup" aria-labelledby="rad-l" id="radius">
+              <button role="radio" aria-checked="false" data-v="sharp">Sharp</button>
+              <button role="radio" aria-checked="true" data-v="default">Default</button>
+              <button role="radio" aria-checked="false" data-v="round">Round</button>
+            </div></div>
+        </div>
+        <div class="pvcol">
+          <div class="sec-head"><span class="tp-label">Preview</span>
+            <div class="tp-segmented" role="radiogroup" aria-label="Preview theme" id="pvMode" style="flex:none"><button role="radio" aria-checked="true" data-v="light">Light</button><button role="radio" aria-checked="false" data-v="dark">Dark</button></div></div>
+          <div class="panes" id="panes"></div>
+        </div>
+      </div>
+      <div class="stack" style="gap:var(--space-3)">
+<div class="fontstatus" id="ckHead" style="color:var(--foreground-default)"></div>
+        <ul class="notes" id="notes"></ul>
+        <details class="more" id="ckMore">
+          <summary>Show all checks and colour details</summary>
+          <div class="stack">
+            <ul class="notes" id="notesMore"></ul>
+            <div class="compare" id="compare"></div>
+            <div class="tbl"><table><thead><tr><th>Pair</th><th>Needs</th><th>Light</th><th>Dark</th></tr></thead><tbody id="ckBody"></tbody></table></div>
+            <div class="stack" style="gap:var(--space-3)"><span class="tp-label">Generated tokens</span><div class="panes" id="ramps"></div></div>
+          </div>
+        </details>
+        <span id="ckSummary" hidden></span>
+      
+      </div>
+    </section>
+
+    <section class="tp-card tp-raised sec" aria-labelledby="br-h">
+        <div class="sec-head"><h2 class="tp-h2" id="br-h">2. What should we design?</h2><span class="tp-caption">A prompt or a PRD. Either works.</span></div>
+        <div class="tp-segmented" role="radiogroup" aria-label="Type of brief" id="briefMode">
+          <button role="radio" aria-checked="true" data-v="prompt">Write a prompt</button>
+          <button role="radio" aria-checked="false" data-v="prd">Paste or upload a PRD</button>
+        </div>
+        <div class="fields2">
+          <div class="tp-field"><label class="tp-label" for="product">Product name</label><div class="tp-control"><input id="product" placeholder="Harbor support desk" autocomplete="off"></div></div>
+          <div class="tp-field"><span class="tp-label" id="plat-l">Platform</span>
+            <div class="tp-segmented" role="radiogroup" aria-labelledby="plat-l" id="platform">
+              <button role="radio" aria-checked="true" data-v="desktop">Desktop</button>
+              <button role="radio" aria-checked="false" data-v="mobile">Mobile</button>
+              <button role="radio" aria-checked="false" data-v="both">Both</button>
+            </div></div>
+        </div>
+        <div class="tp-field" id="briefField"><label class="tp-label" for="brief" id="briefLabel">Describe what you need</label>
+          <div class="tp-control tp-textarea"><textarea id="brief" rows="9"></textarea></div>
+          <span class="tp-help" id="briefHelp">At least a few sentences: who uses it and what they need to do.</span></div>
+        <div class="row" id="upRow" hidden><label class="tp-btn tp-outlined tp-primary" for="upload" id="upLabel"><svg class="tp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96M14 13v4h-4v-4H7l5-5 5 5z"/></svg>Upload .md or .txt</label><input type="file" id="upload" accept=".md,.markdown,.txt,text/markdown,text/plain" class="visually"><span class="tp-caption" id="upName"></span></div>
+        <div class="tp-field"><label class="tp-label" for="screens">Screens you already know you need (optional)</label><div class="tp-control tp-textarea"><textarea id="screens" rows="3" placeholder="Sign in&#10;Dashboard&#10;Settings"></textarea></div><span class="tp-help">One per line.</span></div>
+        <div class="tp-field"><label class="tp-label" for="email">Your email</label><div class="tp-control"><input id="email" type="email" placeholder="name@company.com" autocomplete="email"></div><span class="tp-help">So your designer can reach you.</span></div>
+        <div class="row">
+          <button class="tp-btn tp-primary tp-lg" id="designBtn"><svg class="tp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5.6 10 7 8.6 4.5 10 2 7.5 3.4 5 2l1.4 2.5L5 7zm12 9.8L17 14l1.4 2.5L17 19l2.5-1.4L22 19l-1.4-2.5L22 14zM22 2l-2.5 1.4L17 2l1.4 2.5L17 7l2.5-1.4L22 7l-1.4-2.5zm-7.63 5.29a.996.996 0 0 0-1.41 0L1.29 18.96a.996.996 0 0 0 0 1.41l2.34 2.34c.39.39 1.02.39 1.41 0L16.7 11.05a.996.996 0 0 0 0-1.41z"/></svg><span>Design it</span></button>
+          <button class="tp-btn tp-outlined tp-primary tp-lg" id="copyReq"><svg class="tp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2m0 16H8V7h11z"/></svg><span>Copy request</span></button>
+        </div>
+        <div class="tp-caption" id="costNote">Claude designs on your own Claude usage. You are asked to allow it the first time.</div>
+        <div id="sendNote" class="tp-caption" role="status" aria-live="polite"></div>
+        <div id="myReq" class="stack" hidden></div>
+      </section>
+
+      <section class="tp-card tp-raised sec" id="designSec" aria-labelledby="ds-h" hidden>
+        <div class="sec-head"><h2 class="tp-h2" id="ds-h">3. Your design</h2>
+          <div class="row"><span class="tp-caption" id="dsStatus" role="status" aria-live="polite"></span><button class="tp-btn tp-outlined tp-sm" id="stopBtn" hidden>Stop</button></div></div>
+        <div class="row" style="justify-content:space-between;flex-wrap:nowrap">
+          <div class="tp-tabs" role="tablist" id="dsTabs" style="flex:1;min-width:0;overflow-x:auto"></div>
+          <div class="tp-segmented" role="radiogroup" aria-label="Preview theme" id="themeSeg" style="flex:none">
+            <button role="radio" aria-checked="true" data-v="light">Light</button>
+            <button role="radio" aria-checked="false" data-v="dark">Dark</button>
+          </div>
+        </div>
+        <div class="stage" id="stage"><div class="frame" id="frame"><iframe id="pv" title="Design preview" sandbox="allow-same-origin"></iframe></div><div class="tp-caption" id="pvNote" hidden style="padding:var(--space-3)">The preview could not draw this screen. Use Download to open it in your browser, or ask for a change to rebuild it.</div><div class="stage-empty tp-caption" id="stageEmpty">Your screens appear here as they are designed.</div></div>
+        <div class="tp-caption" id="libChip"></div>
+        <div class="stack" id="checks" style="gap:var(--space-1)"></div>
+        <div class="tp-field"><label class="tp-label" for="refine">Ask for a change to this screen</label><div class="tp-control tp-textarea"><textarea id="refine" rows="2" placeholder="Make the table denser and add a bulk action bar."></textarea></div></div>
+        <div class="row">
+          <button class="tp-btn tp-outlined tp-primary" id="refineBtn">Update this screen</button>
+          <button class="tp-btn tp-text tp-primary" id="undoBtn" hidden>Undo last change</button>
+          <button class="tp-btn tp-outlined tp-primary" id="dlBtn" hidden>Download this screen</button>
+          <button class="tp-btn tp-outlined tp-primary" id="sendBtn" hidden><span>Send to designer to refine</span></button>
+        </div>
+      </section>
+
+      <details class="tp-card tp-raised adv" id="adv">
+        <summary class="tp-h2" id="ex-h">Advanced: files for developers</summary>
+        <div class="stack">
+          <div class="tp-tabs" role="tablist" id="exTabs">
+            <button class="tp-tab" role="tab" aria-selected="true" data-t="css">tokens.css</button>
+            <button class="tp-tab" role="tab" aria-selected="false" data-t="request">Design request</button>
+            <button class="tp-tab" role="tab" aria-selected="false" data-t="setup">Setup</button>
+            <button class="tp-tab" role="tab" aria-selected="false" data-t="prompt">Prompt for Claude Code</button>
+            <button class="tp-tab" role="tab" aria-selected="false" data-t="json">Figma variables</button>
+          </div>
+          <div class="stack" id="exBody"></div>
+        </div>
+      </details>
+  </div>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+
+/* ---------- theme bridge: Tidepool tokens live under [data-theme] ---------- */
+var studio=$("studio"), mq=window.matchMedia("(prefers-color-scheme: dark)");
+function applyTheme(){
+  var root=document.documentElement.getAttribute("data-theme");
+  studio.setAttribute("data-theme", root==="dark"||root==="light"?root:(mq.matches?"dark":"light"));
+}
+applyTheme();
+try{mq.addEventListener("change",applyTheme)}catch(e){}
+try{new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})}catch(e){}
+
+/* ---------- colour maths (OKLCH) ---------- */
+function toLin(c){c/=255;return c<=0.04045?c/12.92:Math.pow((c+0.055)/1.055,2.4)}
+function toGam(c){c=c<=0.0031308?12.92*c:1.055*Math.pow(c,1/2.4)-0.055;return c}
+function parseHex(s){
+  s=String(s||"").trim().replace(/^#/,"");
+  if(/^[0-9a-f]{3}$/i.test(s)) s=s.split("").map(function(x){return x+x}).join("");
+  if(!/^[0-9a-f]{6}$/i.test(s)) return null;
+  return "#"+s.toLowerCase();
+}
+function rgbOf(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+function lum(h){var c=rgbOf(h).map(toLin);return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]}
+function contrast(a,b){var x=lum(a),y=lum(b);if(x<y){var t=x;x=y;y=t}return (x+0.05)/(y+0.05)}
+function toOklch(h){
+  var c=rgbOf(h).map(toLin),r=c[0],g=c[1],b=c[2];
+  var l=Math.cbrt(0.4122214708*r+0.5363325363*g+0.0514459929*b),
+      m=Math.cbrt(0.2119034982*r+0.6806995451*g+0.1073969566*b),
+      s=Math.cbrt(0.0883024619*r+0.2817188376*g+0.6299787005*b);
+  var L=0.2104542553*l+0.7936177850*m-0.0040720468*s,
+      A=1.9779984951*l-2.4285922050*m+0.4505937099*s,
+      B=0.0259040371*l+0.7827717662*m-0.8086757660*s;
+  var C=Math.sqrt(A*A+B*B),H=Math.atan2(B,A)*180/Math.PI;if(H<0)H+=360;
+  return {L:L,C:C,h:H};
+}
+function lchRgb(L,C,h){
+  var a=C*Math.cos(h*Math.PI/180),b=C*Math.sin(h*Math.PI/180);
+  var l=Math.pow(L+0.3963377774*a+0.2158037573*b,3),
+      m=Math.pow(L-0.1055613458*a-0.0638541728*b,3),
+      s=Math.pow(L-0.0894841775*a-1.2914855480*b,3);
+  return [4.0767416621*l-3.3077115913*m+0.2309699292*s,
+         -1.2684380046*l+2.6097574011*m-0.3413193965*s,
+         -0.0041960863*l-0.7034186147*m+1.7076147010*s];
+}
+function inGamut(v){return v.every(function(x){return x>=-0.0005&&x<=1.0005})}
+function hexOf(L,C,h){
+  L=Math.max(0,Math.min(1,L));var v=lchRgb(L,C,h),n=0;
+  while(!inGamut(v)&&n<200){C*=0.97;v=lchRgb(L,C,h);n++}
+  return "#"+v.map(function(x){x=Math.max(0,Math.min(1,x));return ("0"+Math.round(toGam(x)*255).toString(16)).slice(-2)}).join("");
+}
+var clampN=function(x,a,b){return Math.max(a,Math.min(b,x))};
+
+/* ---------- token generation ---------- */
+var N={lightBg:"#ffffff",lightOn:"#ffffff",darkBg:"#1b1a17",darkOn:"#0d0c0b"};
+function generate(brand){
+  var o=toOklch(brand),C=o.C,h=o.h,out={};
+  /* light */
+  var L=o.L,bg=hexOf(L,C,h);
+  while(contrast(bg,N.lightOn)<4.5&&L>0.2){L-=0.004;bg=hexOf(L,C,h)}
+  var adjL=L<o.L-0.002,bgL=L;
+  var sub=hexOf(0.968,clampN(C*0.3,0.01,0.035),h),
+      subA=hexOf(0.935,clampN(C*0.34,0.012,0.04),h),
+      bs=hexOf(0.875,clampN(C*0.5,0.02,0.07),h);
+  var fL=bgL,fg=bg;
+  while(contrast(fg,sub)<4.5&&fL>0.2){fL-=0.004;fg=hexOf(fL,C,h)}
+  out.light={
+    "foreground-primary":fg,
+    "foreground-primary-hover":hexOf(fL-0.07,C,h),
+    "foreground-primary-active":hexOf(fL-0.13,C,h),
+    "background-primary":bg,
+    "background-primary-hover":hexOf(bgL-0.07,C,h),
+    "background-primary-active":hexOf(bgL-0.13,C,h),
+    "background-primary-subtle":sub,
+    "background-primary-subtle-active":subA,
+    "border-primary":bg,
+    "border-primary-subtle":bs
+  };
+  /* dark */
+  var dL=clampN(o.L,0.62,0.78),dbg=hexOf(dL,C,h);
+  while(contrast(dbg,N.darkOn)<4.5&&dL<0.92){dL+=0.004;dbg=hexOf(dL,C,h)}
+  var dsub=hexOf(0.215,clampN(C*0.3,0.015,0.04),h),
+      dsubA=hexOf(0.26,clampN(C*0.34,0.018,0.045),h),
+      dbs=hexOf(0.33,clampN(C*0.5,0.03,0.07),h);
+  var dfL=Math.max(o.L,0.68),dfg=hexOf(dfL,C,h);
+  while((contrast(dfg,N.darkBg)<4.5||contrast(dfg,dsub)<4.5)&&dfL<0.92){dfL+=0.004;dfg=hexOf(dfL,C,h)}
+  out.dark={
+    "foreground-primary":dfg,
+    "foreground-primary-hover":hexOf(Math.min(dfL+0.07,0.95),C,h),
+    "foreground-primary-active":hexOf(Math.min(dfL+0.16,0.97),C,h),
+    "background-primary":dbg,
+    "background-primary-hover":hexOf(Math.min(dL+0.05,0.95),C,h),
+    "background-primary-active":hexOf(Math.min(dL+0.1,0.97),C,h),
+    "background-primary-subtle":dsub,
+    "background-primary-subtle-active":dsubA,
+    "border-primary":dfg,
+    "border-primary-subtle":dbs
+  };
+  out.adjusted=adjL;out.oklch=o;
+  return out;
+}
+
+/* ---------- secondary: replaces one tag/chart hue slot ---------- */
+var SLOTS={violet:"#502c8f",magenta:"#771f52",coral:"#78270e",olive:"#3b4816",cobalt:"#20399b"};
+var SLOTNAMES=Object.keys(SLOTS);
+function hueDist(a,b){return Math.abs(((a-b+540)%360)-180)}
+function nearestSlot(h){
+  var best=null,bd=999;
+  SLOTNAMES.forEach(function(k){var d=hueDist(h,toOklch(SLOTS[k]).h);if(d<bd){bd=d;best=k}});
+  return best;
+}
+function genSecondary(hex,slotPref){
+  var o=toOklch(hex),C=o.C,h=o.h;
+  var slot=slotPref==="auto"||!SLOTS[slotPref]?nearestSlot(h):slotPref;
+  var lbg=hexOf(0.935,clampN(C*0.3,0.02,0.05),h),lL=Math.min(o.L,0.42),lfg=hexOf(lL,Math.min(C,0.14),h);
+  while(contrast(lfg,lbg)<4.5&&lL>0.15){lL-=0.004;lfg=hexOf(lL,Math.min(C,0.14),h)}
+  var dbg=hexOf(0.24,clampN(C*0.35,0.025,0.06),h),dL=0.88,dfg=hexOf(dL,clampN(C*0.3,0.02,0.06),h);
+  while(contrast(dfg,dbg)<4.5&&dL<0.97){dL+=0.004;dfg=hexOf(dL,clampN(C*0.3,0.02,0.06),h)}
+  return {slot:slot,hue:h,C:C,light:{bg:lbg,fg:lfg},dark:{bg:dbg,fg:dfg}};
+}
+
+/* ---------- state ---------- */
+var RADII={sharp:["2px","4px","6px"],"default":["6px","10px","16px"],round:["10px","16px","24px"]};
+var PRESETS=[
+  {n:"Northlight",c:"#2457F5",x:"#E8A317",s:"Manrope",d:"Bricolage Grotesque"},
+  {n:"Saffron",c:"#E8A317",x:"#1F4FA0",s:"DM Sans",d:"Fraunces"},
+  {n:"Pine",c:"#1F7A4D",x:"#C2561E",s:"Figtree",d:"Fraunces"},
+  {n:"Cinnabar",c:"#D4263B",x:"#2B6F77",s:"Public Sans",d:"Instrument Serif"},
+  {n:"Plum",c:"#7A2E8E",x:"#D9A21B",s:"Outfit",d:"Outfit"},
+  {n:"Slate",c:"#5B6472",x:"#3F8F6B",s:"IBM Plex Sans",d:"IBM Plex Serif"}
+];
+var state={product:"",platform:"desktop",mode:"prompt",brief:"",screens:"",email:"",name:"Northlight",hex:"#2457f5",hex2:"#e8a317",slot:"auto",sans:"Manrope",disp:"Bricolage Grotesque",radius:"default",tab:"css"};
+var prevSlot=null,gen=null,styleEl=document.createElement("style");document.head.appendChild(styleEl);
+
+function slug(s){return (s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"client"}
+function stackOf(f,kind){
+  if(!f) return null;
+  return "'"+f.replace(/'/g,"")+"',"+(kind==="serif"?"Georgia,serif":"system-ui,sans-serif");
+}
+function tokenBlock(sel,mode){
+  var t=gen[mode],lines=[];
+  Object.keys(t).forEach(function(k){lines.push("  --"+k+":"+t[k]+";")});
+  if(gen.sec){lines.push("  --tag-background-"+gen.sec.slot+":"+gen.sec[mode].bg+";","  --tag-foreground-"+gen.sec.slot+":"+gen.sec[mode].fg+";")}
+  lines.push("  --font-sans:"+stackOf(state.sans)+";");
+  if(state.disp) lines.push("  --font-display:"+stackOf(state.disp)+";");
+  var r=RADII[state.radius];
+  lines.push("  --radius-sm:"+r[0]+";","  --radius-md:"+r[1]+";","  --radius-lg:"+r[2]+";");
+  return sel+"{\n"+lines.join("\n")+"\n}";
+}
+function brandCss(key){
+  return tokenBlock('[data-brand="'+key+'"][data-theme="light"]',"light")+"\n\n"+tokenBlock('[data-brand="'+key+'"][data-theme="dark"]',"dark");
+}
+
+/* ---------- fonts ---------- */
+var fontLinks={};
+function loadFont(fam,statusEl,optional){
+  fam=(fam||"").trim();
+  if(!fam){statusEl.innerHTML=optional?"Leave empty to keep Fraunces":"Enter a Google Fonts family";return}
+  var key=fam.toLowerCase();
+  var done=function(ok,msg){statusEl.innerHTML=(ok?ICON.ok:ICON.warn)+"<span>"+msg+"</span>"};
+  if(fontLinks[key]!==undefined){done(fontLinks[key],fontLinks[key]?"Loaded from Google Fonts":"Not found on Google Fonts. Using the fallback.");return}
+  statusEl.innerHTML="<span>Loading…</span>";
+  var fp=encodeURIComponent(fam).replace(/%20/g,"+");
+  function attach(url,retry){
+    var l=document.createElement("link");l.rel="stylesheet";l.href=url;
+    l.onload=function(){fontLinks[key]=true;done(true,"Loaded from Google Fonts");render()};
+    l.onerror=function(){
+      l.remove();
+      if(retry){attach("https://fonts.googleapis.com/css2?family="+fp+"&display=swap",false)}
+      else{fontLinks[key]=false;done(false,"Not found on Google Fonts. Using the fallback.")}
+    };
+    document.head.appendChild(l);
+  }
+  attach("https://fonts.googleapis.com/css2?family="+fp+":wght@400;600&display=swap",true);
+}
+var ICON={
+  ok:'<svg class="tp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8z"/></svg>',
+  bad:'<svg class="tp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2m5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12z"/></svg>',
+  warn:'<svg class="tp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21h22L12 2zm12-3h-2v-2h2zm0-4h-2v-4h2z"/></svg>',
+  info:'<svg class="tp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>',
+  err:'<svg class="tp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m1 15h-2v-2h2zm0-4h-2V7h2z"/></svg>'
+};
+
+/* ---------- preview ---------- */
+function previewHTML(id){
+  return '<div class="pv">'+
+  '<div class="stack" style="gap:var(--space-1)"><span class="tp-caption">Available balance</span><div class="tp-stat tp-display"><span class="tp-stat-value">SAR 12,480</span></div></div>'+
+  '<div class="row"><button class="tp-btn tp-primary">Pay now</button><button class="tp-btn tp-outlined tp-primary">View statement</button></div>'+
+  '<div class="tp-tabs" role="tablist"><button class="tp-tab" role="tab" aria-selected="true">Overview</button><button class="tp-tab" role="tab" aria-selected="false">Payments</button></div>'+
+  '<div class="tp-field"><label class="tp-label" for="pf-'+id+'">Policy number</label><div class="tp-control"><input id="pf-'+id+'" value="POL-2048-117"></div></div>'+
+  '<div class="row"><span class="tp-tag tp-selected">Motor</span><span class="tp-tag tp-SLOT">Health</span><span class="tp-tag tp-success">'+ICON.ok+'Active</span><span class="tp-avatar tp-SLOT">AR</span></div>'+
+  '<div class="tp-alert tp-danger">'+ICON.err+'<div><span class="tp-alert-title">Payment failed</span>Check the card and try again.</div></div>'+
+  '</div>';
+}
+function slotted(s){return s.replace(/tp-SLOT/g,"tp-"+(gen&&gen.sec?gen.sec.slot:"violet"))}
+var panesBound=false;
+var pvMode="light";
+function mountPanes(){
+  var p=$("panes");
+  p.innerHTML='<div class="pane"><div class="tp-app" data-theme="'+pvMode+'" data-brand="preview">'+slotted(previewHTML(pvMode))+'</div></div>';
+  if(panesBound) return;panesBound=true;
+  $("pvMode").addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;pvMode=b.dataset.v;
+    this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-checked",x===b?"true":"false")});mountPanes();
+  });
+  p.addEventListener("click",function(e){
+    var t=e.target.closest(".tp-tabs .tp-tab");
+    if(t){t.parentNode.querySelectorAll(".tp-tab").forEach(function(x){x.setAttribute("aria-selected",x===t?"true":"false")})}
+  });
+}
+
+/* ---------- render ---------- */
+var PAIRS=[
+  ["Button label on primary","foreground-on-emphasis","background-primary",4.5],
+  ["Primary text on page","foreground-primary","BG",4.5],
+  ["Primary text on tinted fill","foreground-primary","background-primary-subtle",4.5],
+  ["Focus ring and borders on page","border-primary","BG",3],
+  ["Secondary tag text on its fill","SEC-fg","SEC-bg",4.5],
+  ["Secondary chart segment on page","SEC-fg","BG",3]
+];
+function colorOf(mode,tok){
+  if(tok==="BG") return mode==="light"?N.lightBg:N.darkBg;
+  if(tok==="SEC-fg") return gen.sec[mode].fg;
+  if(tok==="SEC-bg") return gen.sec[mode].bg;
+  if(tok==="foreground-on-emphasis") return mode==="light"?N.lightOn:N.darkOn;
+  return gen[mode][tok];
+}
+function render(){
+  var h=parseHex(state.hex);
+  if(!h){$("hexHelp").textContent="Enter a hex colour like #2457F5.";$("hex").parentNode.parentNode.classList.add("tp-danger");return}
+  $("hex").parentNode.parentNode.classList.remove("tp-danger");
+  $("hexHelp").textContent="The colour the client calls their brand colour.";
+  var h2=parseHex(state.hex2);
+  $("hex2").parentNode.parentNode.classList.toggle("tp-danger",!h2);
+  if(!h2){return}
+  gen=generate(h);gen.sec=genSecondary(h2,state.slot);
+  if(prevSlot!==gen.sec.slot){prevSlot=gen.sec.slot;mountPanes()}
+  buildSlotSelect();
+  var key="preview",css=brandCss(key);
+  styleEl.textContent=css;
+  $("slugHelp").textContent="Folder: brands/"+slug(state.name);
+  var fs=stackOf(state.sans)||"";
+  /* preview font hooks */
+  styleEl.textContent+= "";
+
+  /* contrast table */
+  var rows=[],fails=0;
+  PAIRS.forEach(function(p){
+    var cells=["light","dark"].map(function(m){
+      var r=contrast(colorOf(m,p[1]),colorOf(m,p[2])),ok=r>=p[3]-0.0001;if(!ok)fails++;
+      return '<td class="n"><span class="chip '+(ok?"ok":"bad")+'">'+(ok?ICON.ok+"Pass":ICON.bad+"Fail")+'</span> '+r.toFixed(1)+':1</td>';
+    }).join("");
+    rows.push('<tr><td>'+p[0]+'</td><td class="n">'+p[3]+':1</td>'+cells+'</tr>');
+  });
+  $("ckBody").innerHTML=rows.join("");
+  $("ckSummary").textContent=fails?fails+" pairs below target":"All "+PAIRS.length*2+" pairs meet WCAG AA";
+
+  /* entered vs used */
+  var used=gen.light["background-primary"],rw=contrast(h,N.lightOn);
+  $("compare").innerHTML='<div class="sw2"><i style="background:'+h+'"></i><span><b>As entered</b><br><span class="tp-caption">White text on it: '+rw.toFixed(1)+':1</span></span></div>'+
+    '<span aria-hidden="true">→</span>'+
+    '<div class="sw2"><i style="background:'+used+'"></i><span><b>Used for buttons (light)</b><br><span class="tp-caption">'+(used===h||gen.adjusted===false?"Kept as entered":"Darkened to pass 4.5:1")+' · '+used+'</span></span></div>'+
+    '<div class="sw2"><i style="background:'+gen.dark["background-primary"]+'"></i><span><b>Used for buttons (dark)</b><br><span class="tp-caption">'+gen.dark["background-primary"]+'</span></span></div>';
+
+  /* ramps */
+  var order=["background-primary","background-primary-hover","background-primary-active","background-primary-subtle","background-primary-subtle-active","border-primary-subtle","foreground-primary","foreground-primary-hover","foreground-primary-active"];
+  $("ramps").innerHTML=["light","dark"].map(function(m){
+    return '<div class="stack" style="gap:var(--space-2)"><span class="tp-caption">'+(m==="light"?"Light":"Dark")+'</span><div class="ramp">'+order.map(function(k){
+      return '<div class="sw"><i style="background:'+gen[m][k]+'"></i><b>'+k.replace("background-","bg-").replace("foreground-","fg-").replace("border-","bd-")+'</b><span>'+gen[m][k]+'</span></div>';
+    }).join("")+
+    ['bg','fg'].map(function(k){var v=gen.sec[m][k];return '<div class="sw"><i style="background:'+v+'"></i><b>tag-'+(k==="bg"?"background":"foreground")+'-'+gen.sec.slot+'</b><span>'+v+'</span></div>'}).join("")+'</div></div>';
+  }).join("");
+
+  /* notes */
+  var n=[],o=gen.oklch;
+  if(o.C<0.03) n.push(["info","Very low chroma. The brand colour is close to grey, so selected states will look neutral. Confirm this is intended."]);
+  else{
+    var hues=[["Danger",29],["Success",155],["Warning",65]];
+    hues.forEach(function(x){
+      var d=Math.abs(((o.h-x[1]+540)%360)-180);
+      if(d<18) n.push(["warn","The brand hue is close to Tidepool's "+x[0]+" colour. Alerts and status tags always pair colour with an icon and a word, but check you are happy with primary buttons that look like "+x[0].toLowerCase()+" actions."]);
+    });
+  }
+  var sc=gen.sec;
+  var pd=hueDist(sc.hue,o.h);
+  if(sc.C>=0.03&&o.C>=0.03&&pd<25) n.push(["warn","The secondary colour is close to the primary hue. Tags and chart segments will be hard to tell apart from buttons and selected states. Pick a secondary with a clearly different hue."]);
+  n.push(["info","The secondary colour is used for tags, avatars and chart segments, in place of Tidepool's "+sc.slot+". The other four tag colours are unchanged."]);
+  if(sc.C<0.03) n.push(["info","The secondary colour is close to grey. Tags in this colour will read as neutral."]);
+  if(gen.adjusted) n.push(["info","The brand colour fails 4.5:1 with white button labels. It was darkened for filled buttons, links and focus rings. Check the preview and make sure you are happy with it."]);
+  else n.push(["ok","The brand colour works as entered for filled buttons in light mode."]);
+  if(state.sans&&fontLinks[state.sans.toLowerCase()]===false) n.push(["warn","Body font \""+state.sans+"\" was not found on Google Fonts. If it is a licensed font, send the web font files and a licence that allows embedding with your request."]);
+  n.push(["info","Check that the fonts cover every language and script your product uses, and that long labels still fit in tables and the sidebar."]);
+  n.push(["info","Secondary hues, status colours, spacing and the 44px touch targets stay fixed for every brand."]);
+  function noteHtml(x){
+    var ic=x[0]==="ok"?ICON.ok:x[0]==="warn"?ICON.warn:ICON.info;
+    var lab=x[0]==="ok"?"Good":x[0]==="warn"?"Check":"Note";
+    return '<li class="tp-alert '+(x[0]==="ok"?"tp-success":x[0]==="warn"?"tp-warning":"")+'">'+ic+'<div><span class="tp-alert-title">'+lab+'</span>'+x[1]+'</div></li>';
+  }
+  var warns=n.filter(function(x){return x[0]==="warn"}),rest=n.filter(function(x){return x[0]!=="warn"});
+  $("notes").innerHTML=warns.map(noteHtml).join("");
+  $("notesMore").innerHTML=rest.map(noteHtml).join("");
+  var pairsOk=!$("ckSummary").textContent.match(/below/);
+  var head=pairsOk?ICON.ok+'<span>Your colours pass accessibility checks in light and dark.</span>':ICON.warn+'<span>'+$("ckSummary").textContent+'. See details below.</span>';
+  if(warns.length)head+='<span class="tp-caption">&nbsp;·&nbsp;'+warns.length+(warns.length===1?' thing':' things')+' to check</span>';
+  $("ckHead").innerHTML=head;
+
+  renderExport();
+}
+
+function buildSlotSelect(){
+  var sel=$("slot"),auto=nearestSlot(gen.sec.hue),cur=state.slot;
+  var opts=[["auto","Closest hue ("+auto+")"]].concat(SLOTNAMES.map(function(k){return [k,k]}));
+  sel.innerHTML=opts.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===cur?" selected":"")+'>'+o[1].charAt(0).toUpperCase()+o[1].slice(1)+'</option>'}).join("");
+  $("slotHelp").textContent="Class stays tp-"+gen.sec.slot+" in code.";
+}
+function fontLink(){
+  var fams=[];
+  [state.sans,state.disp].forEach(function(f){if(f&&fams.indexOf(f)<0)fams.push(f)});
+  if(!fams.length) return "";
+  return '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'+fams.map(function(f){return "family="+encodeURIComponent(f).replace(/%20/g,"+")+":wght@400;600"}).join("&")+'&display=swap">';
+}
+var PLAT={desktop:"Desktop (design at 1440px wide)",mobile:"Mobile (design at 390px wide)",both:"Desktop (1440px) and mobile (390px)"};
+function requestText(k,css){
+  var scr=(state.screens||"").split(/\n/).map(function(s){return s.trim()}).filter(Boolean);
+  return 'Design the UI for "'+(state.product.trim()||"my product")+'" with the Tidepool design system and the "'+k+'" brand.\n\n'+
+  'Platform: '+PLAT[state.platform]+'\n'+
+  'Screens: '+(scr.length?scr.join(", "):"choose the screens the brief needs")+'\n\n'+
+  'Brief ('+(state.mode==="prd"?"PRD":"prompt")+'):\n---\n'+(state.brief.trim()||"(empty)")+'\n---\n\n'+
+  'Rules:\n- Build every screen from css/tokens.css, css/components.css and brands/'+k+'/tokens.css with the tp-* classes. Set data-brand="'+k+'" next to data-theme.\n'+
+  '- No one-off CSS and no raw hex. If the library lacks something, say so instead of inventing it.\n'+
+  '- Design for light and dark. One primary button per view. Status never relies on colour alone.\n\n'+
+  'brands/'+k+'/tokens.css:\n'+css+'\n';
+}
+function exportData(){
+  var k=slug(state.name),css="/* Tidepool brand: "+state.name+". Generated by Tidepool Brand Studio.\n   Load after css/tokens.css. Set data-brand=\""+k+"\" on the same element as data-theme. */\n"+brandCss(k);
+  var setup='<!-- 1. Fonts -->\n'+fontLink()+'\n\n<!-- 2. Library, then the brand file -->\n<link rel="stylesheet" href="css/tokens.css">\n<link rel="stylesheet" href="css/components.css">\n<link rel="stylesheet" href="brands/'+k+'/tokens.css">\n\n<!-- 3. Switch the brand on -->\n<body data-theme="light" data-brand="'+k+'">\n  <div class="tp-app"> ... </div>\n</body>';
+  var prompt='Add the Tidepool brand "'+state.name+'".\n\n1. Create brands/'+k+'/tokens.css with exactly this content:\n\n'+css+'\n\n2. Link it after css/tokens.css and css/components.css, and set data-brand="'+k+'" next to data-theme on <body>.\n3. Add this font link to the page head:\n'+fontLink()+'\n4. Do not edit css/components.css or any component. If a screen needs something the brand file cannot express, say so in the PR description.\n5. Build one screen in light and dark, run a contrast check, and open a pull request.';
+  var json={"$description":"Tidepool brand override for "+state.name+". Import as a Brand mode on the primary, font and radius variables.","light":{},"dark":{}};
+  ["light","dark"].forEach(function(m){
+    Object.keys(gen[m]).forEach(function(t){json[m][t]={"$type":"color","$value":gen[m][t]}});
+  });
+  ["light","dark"].forEach(function(m){
+    json[m]["tag-background-"+gen.sec.slot]={"$type":"color","$value":gen.sec[m].bg};
+    json[m]["tag-foreground-"+gen.sec.slot]={"$type":"color","$value":gen.sec[m].fg};
+  });
+  var r=RADII[state.radius];
+  json.fontFamily={"font-sans":{"$type":"fontFamily","$value":state.sans}};
+  if(state.disp) json.fontFamily["font-display"]={"$type":"fontFamily","$value":state.disp};
+  json.radius={"radius-sm":{"$type":"dimension","$value":r[0]},"radius-md":{"$type":"dimension","$value":r[1]},"radius-lg":{"$type":"dimension","$value":r[2]}};
+  return {css:css,request:requestText(k,css),setup:setup,prompt:prompt,json:JSON.stringify(json,null,2),slug:k};
+}
+var CURRENT="";
+function renderExport(){
+  var d=exportData(),t=state.tab,body=d[t];
+  CURRENT=body;
+  var label={css:"brands/"+d.slug+"/tokens.css",setup:"How to use it",prompt:"Paste into Claude Code",request:"Brief plus brand, ready to paste",json:"brands/"+d.slug+"/tokens.dtcg.json"}[t];
+  $("exBody").innerHTML='<div class="codebar"><code>'+label+'</code><button class="tp-btn tp-outlined tp-primary tp-sm" id="copyBtn"><svg class="tp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2m0 16H8V7h11z"/></svg><span>Copy</span></button></div><pre class="code'+(t==="prompt"||t==="request"?" wrapl":"")+'" id="codeBox" tabindex="0"></pre>';
+  $("codeBox").textContent=body;
+  $("copyBtn").addEventListener("click",copyIt);
+}
+function copyIt(){
+  var btn=$("copyBtn"),lab=btn.querySelector("span");
+  function ok(){lab.textContent="Copied";setTimeout(function(){lab.textContent="Copy"},1600)}
+  function fallback(){
+    var r=document.createRange();r.selectNodeContents($("codeBox"));
+    var s=window.getSelection();s.removeAllRanges();s.addRange(r);lab.textContent="Selected. Press copy";
+  }
+  try{navigator.clipboard.writeText(CURRENT).then(ok,fallback)}catch(e){fallback()}
+}
+
+/* ---------- wiring ---------- */
+function syncInputs(){
+  $("name").value=state.name;$("hex").value=state.hex.toUpperCase();$("hex2").value=state.hex2.toUpperCase();var p2=parseHex(state.hex2);if(p2)$("picker2").value=p2;
+  var p=parseHex(state.hex);if(p)$("picker").value=p;
+  $("fontSans").value=state.sans;$("fontDisp").value=state.disp;
+  document.querySelectorAll("#radius button").forEach(function(b){b.setAttribute("aria-checked",b.dataset.v===state.radius?"true":"false")});
+}
+function fontsAndRender(){loadFont(state.sans,$("sansStatus"),false);loadFont(state.disp,$("dispStatus"),true);render()}
+$("presets").innerHTML=PRESETS.map(function(p,i){return '<button class="tp-btn tp-outlined tp-sm preset" data-i="'+i+'"><span class="dot" style="background:'+p.c+'"></span>'+p.n+'</button>'}).join("");
+$("presets").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  var p=PRESETS[+b.dataset.i];state.name=p.n;state.hex=p.c.toLowerCase();state.hex2=p.x.toLowerCase();state.slot="auto";state.sans=p.s;state.disp=p.d;syncInputs();fontsAndRender();
+});
+$("name").addEventListener("input",function(){state.name=this.value;render()});
+$("hex").addEventListener("input",function(){state.hex=this.value;var p=parseHex(this.value);if(p)$("picker").value=p;render()});
+$("picker").addEventListener("input",function(){state.hex=this.value;$("hex").value=this.value.toUpperCase();render()});
+$("hex2").addEventListener("input",function(){state.hex2=this.value;var p=parseHex(this.value);if(p)$("picker2").value=p;render()});
+$("picker2").addEventListener("input",function(){state.hex2=this.value;$("hex2").value=this.value.toUpperCase();render()});
+$("slot").addEventListener("change",function(){state.slot=this.value;render()});
+$("fontSans").addEventListener("input",function(){state.sans=this.value;render()});
+$("fontSans").addEventListener("change",fontsAndRender);
+$("fontDisp").addEventListener("input",function(){state.disp=this.value;render()});
+$("fontDisp").addEventListener("change",fontsAndRender);
+$("radius").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;state.radius=b.dataset.v;syncInputs();render()});
+$("exTabs").addEventListener("click",function(e){
+  var b=e.target.closest(".tp-tab");if(!b)return;state.tab=b.dataset.t;
+  $("exTabs").querySelectorAll(".tp-tab").forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false")});renderExport();
+});
+
+
+/* ---------- step 2: the brief ---------- */
+var MAXBRIEF=60000,MINBRIEF=40,dbApi=null,userApi=null,myUid=null,canSend=true,unsubReq=null;
+function setSeg(id,val){document.querySelectorAll("#"+id+" button").forEach(function(b){b.setAttribute("aria-checked",b.dataset.v===val?"true":"false")})}
+function applyMode(){
+  var prd=state.mode==="prd";
+  $("briefLabel").textContent=prd?"Your PRD":"Describe what you need";
+  $("brief").placeholder=prd?"Paste your PRD here, or upload a .md or .txt file.":"A support inbox where agents filter tickets by status, open one, reply with saved answers, and assign it to a teammate.";
+  $("upRow").hidden=!prd;
+  $("briefHelp").textContent=prd?"Up to 60,000 characters. Everything you paste is sent with your request.":"At least a few sentences: who uses it and what they need to do.";
+  setSeg("briefMode",state.mode);
+}
+function refreshReq(){if(state.tab==="request")renderExport()}
+$("briefMode").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;state.mode=b.dataset.v;applyMode();refreshReq()});
+$("platform").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;state.platform=b.dataset.v;setSeg("platform",b.dataset.v);refreshReq()});
+$("product").addEventListener("input",function(){state.product=this.value;refreshReq()});
+$("brief").addEventListener("input",function(){state.brief=this.value;if(state.brief.trim().length>=MINBRIEF&&$("briefField").classList.contains("tp-danger")){$("briefField").classList.remove("tp-danger");applyMode()}refreshReq()});
+$("screens").addEventListener("input",function(){state.screens=this.value;refreshReq()});
+$("email").addEventListener("input",function(){state.email=this.value});
+$("upload").addEventListener("change",function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  if(f.size>200*1024){$("upName").textContent="That file is over 200 KB. Paste the key sections instead.";this.value="";return}
+  var r=new FileReader();
+  r.onload=function(){
+    var txt=String(r.result||"").slice(0,MAXBRIEF);
+    $("brief").value=txt;state.brief=txt;$("upName").textContent=f.name+" ("+txt.length.toLocaleString()+" characters)";refreshReq();
+  };
+  r.onerror=function(){$("upName").textContent="Could not read that file. Try pasting its text."};
+  r.readAsText(f);
+});
+function briefOk(){
+  if(state.brief.trim().length>=MINBRIEF) return true;
+  $("briefField").classList.add("tp-danger");
+  $("briefHelp").textContent="Add a little more detail. At least "+MINBRIEF+" characters.";
+  $("brief").focus();return false;
+}
+function note(msg){$("sendNote").textContent=msg}
+function copyReq(){
+  if(!briefOk()) return;
+  var d=exportData(),txt=d.request,lab=$("copyReq").querySelector("span");
+  function ok(){lab.textContent="Copied";note("Request copied. Send it to your designer.");setTimeout(function(){lab.textContent="Copy request"},1800)}
+  function fb(){
+    state.tab="request";$("adv").open=true;
+    $("exTabs").querySelectorAll(".tp-tab").forEach(function(x){x.setAttribute("aria-selected",x.dataset.t==="request"?"true":"false")});
+    renderExport();var r=document.createRange();r.selectNodeContents($("codeBox"));var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+    note("Select and copy the request under Advanced.");
+  }
+  try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}
+}
+$("copyReq").addEventListener("click",copyReq);
+
+var STATUS={
+  "new":["Received",ICON.info,""],
+  "designing":["In design",ICON.info,""],
+  "delivered":["Ready",ICON.ok,"tp-success"]
+};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function showReq(data){
+  var box=$("myReq");
+  if(!data||!data.latest){box.hidden=true;box.innerHTML="";return}
+  var l=data.latest,s=STATUS[l.status]||STATUS["new"];
+  var link=l.deliveryUrl&&/^https:\/\/claude\.ai\//.test(l.deliveryUrl)?'<a class="tp-btn tp-primary" href="'+esc(l.deliveryUrl)+'" target="_blank" rel="noopener">Open your design</a>':"";
+  box.hidden=false;
+  box.innerHTML='<div class="tp-alert '+s[2]+'">'+s[1]+'<div><span class="tp-alert-title">Your request: '+esc(l.product||"Untitled")+' · '+s[0]+'</span>'+
+    (l.status==="delivered"?"Your designer has finished. "+(l.deliveryNote?esc(l.deliveryNote):""):"We build it in your brand with the Tidepool design system. This page updates when it is ready.")+'</div></div>'+(link?'<div class="row">'+link+'</div>':"");
+}
+async function sendReq(){
+  if(!briefOk()) return;
+  var btn=$("sendBtn"),lab=btn.querySelector("span");
+  if(!dbApi||!myUid){note("Sending is not available for your account. Use Copy request and send it to your designer.");return}
+  btn.disabled=true;lab.textContent="Sending…";
+  try{
+    var d=exportData(),doc=dbApi.doc("requests/"+myUid),snap=await doc.get(),prev=snap.exists?(snap.data()||{}):{};
+    var hist=(prev.history||[]).concat(prev.latest?[prev.latest]:[]).slice(-9);
+    var latest={id:Math.random().toString(36).slice(2,10),createdAt:new Date().toISOString(),status:"new",
+      product:state.product.trim().slice(0,120),platform:state.platform,mode:state.mode,
+      screens:state.screens.slice(0,2000),brief:state.brief.slice(0,MAXBRIEF),email:state.email.trim().slice(0,200),
+      brand:{name:state.name.slice(0,120),slug:d.slug,primary:state.hex,secondary:state.hex2,slot:gen.sec.slot,sans:state.sans,display:state.disp,radius:state.radius,css:d.css}};
+    await doc.set({clientName:state.name.slice(0,120),updatedAt:latest.createdAt,latest:latest,history:hist});
+    note("Sent. Your designer will pick it up.");
+  }catch(e){
+    note(e&&e.code==="invalid_argument"?"Your account cannot send requests here. Use Copy request and send it to your designer.":"Could not send. Try again, or use Copy request.");
+  }
+  btn.disabled=false;lab.textContent="Send to designer";
+}
+$("sendBtn").addEventListener("click",sendReq);
+
+applyMode();
+mountPanes();syncInputs();fontsAndRender();
+initCaps();
+/* font application: preview panes read --font-sans from the generated brand block */
+})();
+</script>
