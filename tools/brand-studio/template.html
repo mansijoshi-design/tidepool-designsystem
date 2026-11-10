@@ -98,6 +98,16 @@ body{background:var(--page-bg);color:var(--page-fg)}
   <div class="steps">
     <section class="tp-card tp-raised sec" aria-labelledby="in-h">
       <div class="sec-head"><h2 class="tp-h2" id="in-h">1. Your brand</h2><div class="presets" id="presets" aria-label="Start from an example"></div></div>
+      <details class="more" id="impBox">
+        <summary>Already have a design system? Check it first</summary>
+        <div class="stack">
+          <p class="tp-caption">Upload your CSS or tokens file, or paste your CSS. We check it and fill in your brand colour, font and corners. It stays in your browser.</p>
+          <div class="row"><label class="tp-btn tp-outlined tp-primary" for="impFile">Choose a file</label><input type="file" id="impFile" accept=".css,.json,.txt" hidden><span class="tp-caption" id="impName"></span></div>
+          <div class="tp-field"><label class="tp-label" for="impText">Or paste it here</label><div class="tp-control tp-textarea"><textarea id="impText" rows="5" spellcheck="false" placeholder=":root{ --brand:#1a73e8; }"></textarea></div></div>
+          <div class="row"><button class="tp-btn tp-primary" id="impBtn">Check my design system</button></div>
+          <div id="impOut" role="status" aria-live="polite"></div>
+        </div>
+      </details>
       <div class="b1">
         <div class="stack">
 <div class="tp-field"><label class="tp-label" for="name">Client name</label><div class="tp-control"><input id="name" value="Northlight" autocomplete="off"></div><span class="tp-help" id="slugHelp">Folder: brands/northlight</span></div>
