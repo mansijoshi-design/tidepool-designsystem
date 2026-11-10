@@ -1100,15 +1100,26 @@ function analyse(text,isJson){
     var ctx=k==="color"?"fg":k.indexOf("background")===0?"bg":k.indexOf("border")===0?"bd":null;if(!ctx)return;if(ctx==="bg"&&r.sel.indexOf(":hover")>=0)ctx="hover";if(ctx==="bg"&&r.sel.indexOf(":active")>=0)ctx="active";
     matches(COLOR_RE,resolve(r.d[k])).forEach(function(l){var p=parseColor(l);if(p){bump(p,ctx);if(btn&&ctx==="bg")bump(p,"button")}})})});
   Object.keys(light).forEach(function(k){matches(COLOR_RE,light[k]).forEach(function(l){var p=parseColor(l);if(p){var key=p.join(",");(varBy.get(key)||varBy.set(key,[]).get(key)).push(k)}})});
-  var primary=null,why="";
-  varBy.forEach(function(vs,key){if(primary)return;var p=key.split(",").map(Number),hit=vs.filter(function(k){return/brand|primary/.test(k)});if(hit.length&&hueClass(p).cls!=="neutral"){primary=p;why="variable named "+hit.sort()[0]}});
-  if(!primary){var best=0;use.forEach(function(o){var b=o.c.button||0;if(b>best&&hueClass(o.rgb).cls!=="neutral"){best=b;primary=o.rgb;why="most-used button fill"}})}
+  var cands=[];
+  function addCand(rgb,score,reason){var key=rgb.join(",");for(var i=0;i<cands.length;i++)if(dE(cands[i].rgb,rgb)<0.02){if(score>cands[i].score){cands[i].score=score;cands[i].reason=reason}return}cands.push({rgb:rgb,score:score,reason:reason})}
+  varBy.forEach(function(vs,key){var p=key.split(",").map(Number),hc=hueClass(p);if(hc.cls==="neutral")return;
+    vs.forEach(function(k){var w=k.slice(2).toLowerCase().split(/[-_]/),sc=0;
+      if(w.some(function(x){return x==="primary"||x==="brand"}))sc+=3;else if(w.some(function(x){return x==="accent"||x==="main"}))sc+=1;else return;
+      if(w.some(function(x){return/^(hover|active|focus|disabled|light|lighter|dark|darker|subtle|tint|shade|on|text|contrast|border|outline|container|fixed|variant)$/.test(x)}))sc-=4;
+      var num=w.filter(function(x){return/^\d+$/.test(x)}).map(Number)[0];if(num!==undefined){if(num>=400&&num<=600)sc+=0;else sc-=3}
+      if(hc.L>0.92||hc.L<0.2)sc-=3;
+      var u=use.get(key);if(u&&u.c.button)sc+=1;if(u&&u.c.bg)sc+=1;
+      addCand(p,sc,"variable named "+k)})});
+  use.forEach(function(o){var b=o.c.button||0;if(b&&hueClass(o.rgb).cls!=="neutral")addCand(o.rgb,b,"most-used button fill")});
+  cands.sort(function(a,b){return b.score-a.score});
+  var primary=cands.length?cands[0].rgb:null,why=cands.length?cands[0].reason:"";
+  var candList=cands.slice(0,4).map(function(c){return{hex:hexs(c.rgb),reason:c.reason}});
   var secondary=null,sbest=0;
   if(primary){var ph=hueClass(primary).h;use.forEach(function(o){var hc=hueClass(o.rgb);if(hc.cls==="primary"&&hueDiff(hc.h,ph)>40){var n=Object.keys(o.c).reduce(function(a,k){return a+o.c[k]},0);if(n>sbest){sbest=n;secondary=o.rgb}}})}
   var r3=rdK.filter(function(n){return n<999}),mdR=r3.length?r3[Math.floor(r3.length/2)]:null;
   var first=fam?fam.split(",")[0].trim().replace(/^['"]|['"]$/g,""):null;
   if(first&&/^(arial|helvetica|sans-serif|system-ui|inherit|-apple-system|segoe ui|roboto)$/i.test(first))first=null;
-  var brand={primary:primary?hexs(primary):null,primarySource:why,secondary:secondary?hexs(secondary):null,font:first,radius:mdR===null?null:mdR<=6?"sharp":mdR>=12?"round":"default",radiusPx:mdR};
+  var brand={primary:primary?hexs(primary):null,primarySource:why,candidates:candList,secondary:secondary?hexs(secondary):null,font:first,radius:mdR===null?null:mdR<=6?"sharp":mdR>=12?"round":"default",radiusPx:mdR};
   /* ---- mapping: tables for the report ---- */
   var colours=[];var ph2=primary?hueClass(primary).h:null,SLOTS={violet:300,magenta:350,cobalt:262,coral:45,olive:115};
   use.forEach(function(o){var hc=hueClass(o.rgb),cls=hc.cls;if(primary&&dE(o.rgb,primary)<0.015)cls="primary";else if(cls==="primary"&&primary&&hueDiff(hc.h,ph2)>40)cls="other";
@@ -1149,9 +1160,11 @@ function impRun(text,isJson){
   out.innerHTML='<div class="stack" style="gap:var(--space-3)">'+
    (r.covered<4?'<div class="row"><span class="tp-tag">'+ICON.info+'<span>Partial check</span></span><span>There is too little in this file for a full score.</span></div>':'<div class="row"><span class="tp-tag '+tag+'">'+(r.score>=80?ICON.ok:ICON.warn)+'<span>'+r.score+' out of 100</span></span><span>Your design system '+impEsc(r.band)+'.</span></div>')+
    (r.covered<r.total?'<div class="tp-caption">This file only covers '+r.covered+' of '+r.total+' areas, so the score is based on less.</div>':'')+(r.issues.length?'<ul class="notes">'+r.issues.slice(0,4).map(function(i){return'<li class="tp-alert tp-warning">'+ICON.warn+'<div><span class="tp-alert-title">'+impEsc(i.area)+'</span>'+impEsc(i.text)+'.</div></li>'}).join("")+'</ul>':'<div class="tp-caption">No major problems found.</div>')+
+   (b.candidates&&b.candidates.length>1?'<div class="stack" style="gap:var(--space-2)"><span class="tp-label">Is this your brand colour? If not, pick the right one.</span><div class="presets" id="impCands">'+b.candidates.map(function(c,i){return'<button class="tp-btn tp-outlined tp-sm preset" data-hex="'+c.hex+'" title="'+impEsc(c.reason)+'" aria-pressed="'+(i===0?'true':'false')+'"><span class="dot" style="background:'+c.hex+'"></span>'+c.hex.toUpperCase()+'</button>'}).join('')+'</div></div>':'')+
    '<div class="fontstatus">'+ICON.info+'<span>'+(set.length?'We filled in your '+impEsc(set.join(", "))+' below. Please check they are right.':'We could not find a brand colour, so nothing was filled in.')+'</span></div>'+
    '<div class="row"><button class="tp-btn tp-outlined tp-primary" id="impDl" hidden>Download full report</button><button class="tp-btn tp-outlined tp-primary" id="impCopy">Copy full report</button></div>'+
    '<div class="tp-caption">The report shows how each of your colours, spacing values and components maps to the design system. Everything is checked in your browser; nothing is uploaded.</div></div>';
+  if($("impCands"))$("impCands").addEventListener("click",function(e){var bt=e.target.closest("button");if(!bt)return;state.hex=bt.dataset.hex;this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===bt?"true":"false")});syncInputs();render()});
   $("impDl").hidden=!dlApi;
   $("impDl").addEventListener("click",async function(){try{await dlApi.save({filename:"design-system-report.md",data:lastReport})}catch(e){}});
   $("impCopy").addEventListener("click",function(){var b=this;function ok(){b.textContent="Copied"}try{navigator.clipboard.writeText(lastReport).then(ok,function(){fallback()})}catch(e){fallback()}
