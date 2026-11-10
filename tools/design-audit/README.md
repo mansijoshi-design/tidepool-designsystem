@@ -32,3 +32,17 @@ Every finding is tagged **MEASURED** (counted from the file) or **SUGGESTED** (a
 
 ## Next
 Mapping (their tokens to Tidepool's names) and generating the repaired, branded token set come after this step.
+
+## Mapping (`map.py`)
+    python3 tools/design-audit/map.py client.css --md mapping.md --json mapping.json --brand brand-inputs.json
+
+Proposes, for each client colour (per use: text, fill, border, hover), spacing value, radius, font size, shadow and component, the Tidepool token or component it should become, with a confidence (high, medium or low) and a note. It also extracts the **brand inputs** (primary, secondary, font, corner radii) to enter in the Brand Studio, which derives the hover, active and subtle shades and checks contrast in Light and Dark.
+
+Rules it applies:
+- White text on a fill becomes `foreground-on-emphasis`; pale tints become `*-subtle` of their hue.
+- Red, green and amber hues map to danger, success and warning; a second cool hue becomes a tag and chart slot, never a button.
+- A warning colour used as a button fill is flagged (Tidepool allows one primary button).
+- Spacing snaps to the 4px scale, radii to sm, md and lg, font sizes to 12, 14, 18 and 24, shadows by blur to sm, md and lg.
+- Several button or card classes doing the same job collapse into one component with variants.
+
+Limits: mappings are SUGGESTED and a designer confirms them. Colours are judged by hue and lightness, so brand colours near a status hue (for example an orange brand) can map to the wrong role. Only the light theme is mapped, and a client's own dark rules are skipped.

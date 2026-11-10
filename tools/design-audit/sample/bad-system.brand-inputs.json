@@ -1,0 +1,13 @@
+{
+  "primary": "#1a73e8",
+  "primary_source": "variable named --brand",
+  "secondary": null,
+  "font_sans": null,
+  "font_note": "Client body font is Arial, Helvetica, sans-serif",
+  "radius": {
+    "sm": 2.0,
+    "md": 6.0,
+    "lg": 12.0
+  },
+  "note": "Enter these in the Brand Studio; it derives hover, active and subtle shades and checks contrast in Light and Dark."
+}
