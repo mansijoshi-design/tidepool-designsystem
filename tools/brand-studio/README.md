@@ -5,7 +5,7 @@ A single-page tool where a client enters brand guidelines (primary and secondary
 ## Files
 - `template.html`: page HTML, CSS and the brand and brief steps (steps 1 and 2).
 - `step3.js`: design step: screen planning, prompts, HTML sanitiser, preview, refine and undo, contrast and consistency checks.
-- `import.js`, `import-ui.js`: "Already have a design system?" step. A browser port of `tools/design-audit` (audit and mapping): reads a pasted or uploaded CSS or tokens JSON, shows a score and top issues, prefills brand colour, second colour, font and corners, and offers the full mapping report. Runs locally; nothing is uploaded. Keep in step with `tools/design-audit/audit.py` and `map.py`.
+- `import.js`, `import-ui.js`: "Already have a design system?" step. A browser port of `tools/design-audit` (audit and mapping): reads a pasted or uploaded CSS or tokens JSON, shows a score and top issues, prefills brand colour, second colour, font and corners, and offers the full mapping report and a compatibility CSS (the client's own variable names pointed at Tidepool tokens, declared on `[data-theme]` so Light and Dark follow). The compatibility CSS is browser-only for now; `map.py` does not produce it. It covers variables only: colours written straight into rules still need replacing from the report. Runs locally; nothing is uploaded. Keep in step with `tools/design-audit/audit.py` and `map.py`.
 - `ref/`: example desktop and mobile screens and Material icon paths used as prompt exemplars.
 - `build.py`: bundles everything, plus `css/tokens.css`, `css/components.css` and the component READMEs, into one `index.html`.
 - `index.html`: the built page (generated; do not edit by hand).

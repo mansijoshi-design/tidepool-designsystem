@@ -26,7 +26,7 @@ function parseCss(text){text=text.replace(/\/\*[\s\S]*?\*\//g,"");var stack=[],b
 function jsonToCss(text){var data=JSON.parse(text),flat={};(function walk(o,p){if(o&&typeof o==="object"){if("$value"in o||"value"in o){var v="$value"in o?o.$value:o.value;if(typeof v==="string"||typeof v==="number")flat[p.join("-")]=String(v)}else Object.keys(o).forEach(function(k){walk(o[k],p.concat([k]))})}else if(typeof o==="string"||typeof o==="number")flat[p.join("-")]=String(o)})(data,[]);
   return":root{"+Object.keys(flat).map(function(k){return"--"+k.replace(/[^a-zA-Z0-9_-]/g,"-")+":"+flat[k]}).join(";")+"}"}
 function matches(re,s){return(s.match(re)||[])}
-function nearest(n,o){return o.reduce(function(a,b){return Math.abs(b-n)<Math.abs(a-n)?b:a})}
+function nearest(n,o){return o.reduce(function(a,b){return Math.abs(b-n)<=Math.abs(a-n)?b:a})}
 function load(text,isJson){var css=isJson?jsonToCss(text):text,rules=parseCss(css),light={};
   rules.forEach(function(r){if(/(^|,)\s*(:root|html|body|\*)\s*(,|$)/.test(r.sel)&&!r.at.some(function(a){return a.indexOf("prefers-color-scheme")>=0}))Object.keys(r.d).forEach(function(k){if(k.indexOf("--")===0&&!(k in light))light[k]=r.d[k]})});
   function resolve(v,n){n=n||0;if(n>6)return v;return v.replace(VAR_RE,function(m,name,fb){return name in light?resolve(light[name],n+1):(fb||m)})}
@@ -109,14 +109,35 @@ function analyse(text,isJson){
     if(cls==="primary"&&primary&&dE(o.rgb,primary)<0.015)conf="high";else if(/^(danger|success|warning)$/.test(cls)&&hc.C>0.1)conf="high";else if(cls==="neutral"&&hc.L>0.94&&!note)conf="high";
     if(cls==="warning"&&o.c.button){note="warning colour used as a button fill";conf="low"}
     colours.push({color:hexs(o.rgb),vars:varBy.get(o.rgb.join(","))||[],uses:o.c,tokens:toks,confidence:conf,note:note})});
+  /* ---- compatibility layer: client variable names -> Tidepool tokens ---- */
+  var byKey={};colours.forEach(function(c){byKey[parseColor(c.color).join(",")]=c});
+  var aliases=[];
+  Object.keys(light).forEach(function(name){var v=resolve(light[name]).trim(),lv=name.toLowerCase();
+    var cm=matches(COLOR_RE,v);
+    if(cm.length===1&&cm[0].toLowerCase()===v.toLowerCase()){var p=parseColor(v);if(!p)return;var c=byKey[p.join(",")],tok,conf,note="";
+      if(c){var ctxs=Object.keys(c.uses).filter(function(k){return k!=="button"}),dom=ctxs.sort(function(a,b){return c.uses[b]-c.uses[a]})[0];tok=c.tokens[dom];conf=c.confidence;note=c.note;if(ctxs.length>1&&c.tokens[ctxs[0]]!==c.tokens[ctxs[1]]){note=(note?note+"; ":"")+"also used as "+ctxs[1]+" ("+c.tokens[ctxs[1]]+")";conf="low"}}
+      else{var hc=hueClass(p),cl=hc.cls;if(primary&&dE(p,primary)<0.015)cl="primary";else if(cl==="primary"&&primary&&hueDiff(hc.h,ph2)>40)cl="other";
+        if(cl==="neutral")tok=hc.L>0.985?"background-default":hc.L>0.94?"background-subtle":hc.L>0.85?"background-recessed":hc.L>0.45?"foreground-subtle":"foreground-default";
+        else if(cl==="other")tok="tag-background-"+Object.keys(SLOTS).reduce(function(a,b){return hueDiff(SLOTS[b],hc.h)<hueDiff(SLOTS[a],hc.h)?b:a});
+        else tok="background-"+cl+(hc.L>0.9?"-subtle":"");conf="low";note="not used in any rule; guessed from hue and lightness"}
+      aliases.push({name:name,token:tok,confidence:conf,note:note,kind:"colour"})}
+    else if(/^-?\d+(\.\d+)?px$/.test(v)&&/pad|space|gap|margin|gutter/.test(lv)){var n=parseFloat(v),t=nearest(n,SPACE);aliases.push({name:name,token:"space-"+(t/4),confidence:n===t?"high":"medium",note:n===t?"":n+"px becomes "+t+"px",kind:"spacing"})}
+    else if(/^\d+(\.\d+)?px$/.test(v)&&/radius|round|corner/.test(lv)){var rn=parseFloat(v);aliases.push({name:name,token:"radius-"+Object.keys(RADII).reduce(function(a,b){return Math.abs(RADII[b]-rn)<Math.abs(RADII[a]-rn)?b:a}),confidence:"medium",note:"",kind:"radius"})}
+    else if(/shadow|elevation/.test(lv)&&/\d/.test(v)){var pr=v.replace(/(rgba?|hsla?)\([^)]*\)|#[0-9a-fA-F]{3,8}/g,"").replace("inset","").split(/\s+/).filter(Boolean).filter(function(q){return/^-?\d*\.?\d+(px)?$/.test(q)}).map(parseFloat),bl=pr.length>2?pr[2]:0;aliases.push({name:name,token:bl<=4?"shadow-sm":bl<=14?"shadow-md":"shadow-lg",confidence:"medium",note:"",kind:"shadow"})}});
+  var aliasCss=buildAliasCss(aliases);
   var bandN=Math.round(ts/tw),band=bandN>=80?"is in good shape":bandN>=55?"is fair, with gaps":"needs work";
   var issues=Object.keys(cats).filter(function(k){return!cats[k].na&&cats[k].score<70}).sort(function(a,b){return cats[a].score-cats[b].score}).map(function(k){return{area:k,score:cats[k].score,text:cats[k].measured[0]}});
-  var nChecked=Object.keys(cats).filter(function(k){return!cats[k].na}).length;var out={covered:nChecked,total:Object.keys(cats).length,score:bandN,band:band,cats:cats,issues:issues,brand:brand,colours:colours,spacingOff:off,missing:missing};
+  var nChecked=Object.keys(cats).filter(function(k){return!cats[k].na}).length;var out={aliases:aliases,aliasCss:aliasCss,covered:nChecked,total:Object.keys(cats).length,score:bandN,band:band,cats:cats,issues:issues,brand:brand,colours:colours,spacingOff:off,missing:missing};
   out.md=report(out,spK,fsK,rdK,shK,sh);return out}
+function buildAliasCss(al){
+  if(!al.length)return"";var L=["/* Compatibility layer. Your old variable names now point at Tidepool tokens, so existing code picks up the repaired system.","   Load after css/tokens.css and your brand file. Declared on [data-theme] so Light and Dark follow the tokens.","   Lines marked CHECK are guesses; confirm them with your designer before shipping.","   Only variables are covered. Colours written directly into rules (like #fff) still need replacing: see the report. */",":root,[data-theme]{"];
+  al.forEach(function(a){L.push("  "+a.name+": var(--"+a.token+");"+(a.confidence==="low"?" /* CHECK: "+(a.note||"low confidence")+" */":a.note?" /* "+a.note+" */":""))});
+  L.push("}");return L.join("\n")+"\n"}
 function report(o,spK,fsK,rdK,shK,sh){var L=["# Design system report","","Health score: **"+o.score+" / 100** ("+o.band+")","","All mappings are suggestions. A designer confirms them.","","| Area | Score | What we found |","|---|---|---|"];
   Object.keys(o.cats).forEach(function(k){L.push("| "+k+" | "+o.cats[k].score+" | "+o.cats[k].measured.join(". ")+" |")});
   var b=o.brand;L.push("","## Brand settings found","- Primary colour: "+(b.primary?b.primary+" ("+b.primarySource+")":"not found"),"- Secondary colour: "+(b.secondary||"none found"),"- Font: "+(b.font||"no distinctive font found"),"- Corners: "+(b.radius?b.radius+" (middle radius "+b.radiusPx+"px)":"not found"),"","## Colours and what they become","","| Colour | Used as | Becomes | Confidence | Note |","|---|---|---|---|---|");
   o.colours.forEach(function(c){L.push("| "+c.color+(c.vars.length?" "+c.vars.join(", "):"")+" | "+Object.keys(c.uses).filter(function(k){return k!=="button"}).map(function(k){return k+" x"+c.uses[k]}).join(", ")+" | "+Object.keys(c.tokens).map(function(k){return k+": "+c.tokens[k]}).join("; ")+" | "+c.confidence+" | "+c.note+" |")});
   L.push("","## Spacing","","Snap to the 4px scale: "+spK.map(function(n){var t=nearest(n,SPACE);return n+"px to space-"+(t/4)}).join(", "),"","## Corners","",rdK.map(function(n){return n+"px to "+(n>=999?"radius-pill":"radius-"+Object.keys(RADII).reduce(function(a,c){return Math.abs(RADII[c]-n)<Math.abs(RADII[a]-n)?c:a}))}).join(", "),"","## Font sizes","",fsK.map(function(n){return n+"px to "+nearest(n,TYPE)+"px"}).join(", "),"","## Shadows","",shK.map(function(s){var parts=s.replace(/(rgba?|hsla?)\([^)]*\)|#[0-9a-fA-F]{3,8}/g,"").replace("inset","").split(/\s+/).filter(Boolean),nums=parts.filter(function(p){return/^-?\d*\.?\d+(px)?$/.test(p)}).map(parseFloat),bl=nums.length>2?nums[2]:0;return s+" to "+(bl<=4?"shadow-sm":bl<=14?"shadow-md":"shadow-lg")}).join("; "),"","## Add from Tidepool (not in your system)","",o.missing.join(", ")||"nothing");
+  if(o.aliasCss)L.push("","## Compatibility CSS","","```css",o.aliasCss.trim(),"```");
   return L.join("\n")+"\n"}
 return{analyse:analyse}})();
