@@ -404,12 +404,12 @@ body{background:var(--page-bg);color:var(--page-fg)}
     <section class="tp-card tp-raised sec" aria-labelledby="in-h">
       <div class="sec-head"><h2 class="tp-h2" id="in-h">1. Your brand</h2><div class="presets" id="presets" aria-label="Start from an example"></div></div>
       <details class="more" id="impBox">
-        <summary>Already have a design system? Check it first</summary>
+        <summary>Already have a design system? Start from it</summary>
         <div class="stack">
-          <p class="tp-caption">Upload your CSS or tokens file, or paste your CSS. We check it and fill in your brand colour, font and corners. It stays in your browser.</p>
+          <p class="tp-caption">Upload your CSS or tokens file, or paste your CSS. We read it and fill in your brand colour, font and corners for you. It stays in your browser.</p>
           <div class="row"><label class="tp-btn tp-outlined tp-primary" for="impFile">Choose a file</label><input type="file" id="impFile" accept=".css,.json,.txt" hidden><span class="tp-caption" id="impName"></span></div>
           <div class="tp-field"><label class="tp-label" for="impText">Or paste it here</label><div class="tp-control tp-textarea"><textarea id="impText" rows="5" spellcheck="false" placeholder=":root{ --brand:#1a73e8; }"></textarea></div></div>
-          <div class="row"><button class="tp-btn tp-primary" id="impBtn">Check my design system</button></div>
+          <div class="row"><button class="tp-btn tp-primary" id="impBtn">Read my design system</button></div>
           <div id="impOut" role="status" aria-live="polite"></div>
         </div>
       </details>
@@ -1180,12 +1180,13 @@ function impRun(text,isJson){
   if(set.length){syncInputs();fontsAndRender()}
   var tag=r.score>=80?"tp-success":r.score>=55?"tp-warning":"tp-danger";
   out.innerHTML='<div class="stack" style="gap:var(--space-3)">'+
+   '<div class="fontstatus">'+ICON.info+'<span>'+(set.length?'We filled in your '+impEsc(set.join(", "))+' below. Please check they are right.':'We could not find a brand colour, so nothing was filled in.')+'</span></div>'+
+   (b.candidates&&b.candidates.length>1?'<details class="more"'+(b.sure?'':' open')+'><summary>'+(b.sure?'Not your brand colour? Show other options':'We could not tell for sure. Pick your brand colour')+'</summary><div class="stack" style="gap:var(--space-2)"><span class="tp-label">Is this your brand colour? If not, pick the right one.</span><div class="presets" id="impCands">'+b.candidates.map(function(c,i){return'<button class="tp-btn tp-outlined tp-sm preset" data-hex="'+c.hex+'" title="'+impEsc(c.reason)+'" aria-pressed="'+(i===0?'true':'false')+'"><span class="dot" style="background:'+c.hex+'"></span>'+c.hex.toUpperCase()+'</button>'}).join('')+'</div></div></details>':'')+
+   '<details class="more"><summary>For your designer: health check and files</summary><div class="stack" style="gap:var(--space-3)">'+
    (r.covered<4?'<div class="row"><span class="tp-tag">'+ICON.info+'<span>Partial check</span></span><span>There is too little in this file for a full score.</span></div>':'<div class="row"><span class="tp-tag '+tag+'">'+(r.score>=80?ICON.ok:ICON.warn)+'<span>'+r.score+' out of 100</span></span><span>Your design system '+impEsc(r.band)+'.</span></div>')+
    (r.covered<r.total?'<div class="tp-caption">This file only covers '+r.covered+' of '+r.total+' areas, so the score is based on less.</div>':'')+(r.issues.length?'<ul class="notes">'+r.issues.slice(0,4).map(function(i){return'<li class="tp-alert tp-warning">'+ICON.warn+'<div><span class="tp-alert-title">'+impEsc(i.area)+'</span>'+impEsc(i.text)+'.</div></li>'}).join("")+'</ul>':'<div class="tp-caption">No major problems found.</div>')+
-   (b.candidates&&b.candidates.length>1?'<details class="more"'+(b.sure?'':' open')+'><summary>'+(b.sure?'Not your brand colour? Show other options':'We could not tell for sure. Pick your brand colour')+'</summary><div class="stack" style="gap:var(--space-2)"><span class="tp-label">Is this your brand colour? If not, pick the right one.</span><div class="presets" id="impCands">'+b.candidates.map(function(c,i){return'<button class="tp-btn tp-outlined tp-sm preset" data-hex="'+c.hex+'" title="'+impEsc(c.reason)+'" aria-pressed="'+(i===0?'true':'false')+'"><span class="dot" style="background:'+c.hex+'"></span>'+c.hex.toUpperCase()+'</button>'}).join('')+'</div></div></details>':'')+
-   '<div class="fontstatus">'+ICON.info+'<span>'+(set.length?'We filled in your '+impEsc(set.join(", "))+' below. Please check they are right.':'We could not find a brand colour, so nothing was filled in.')+'</span></div>'+
    '<div class="row"><button class="tp-btn tp-outlined tp-primary" id="impDl" hidden>Download full report</button><button class="tp-btn tp-outlined tp-primary" id="impCopy">Copy full report</button><button class="tp-btn tp-outlined tp-primary" id="impCssDl" hidden>Download compatibility CSS</button><button class="tp-btn tp-outlined tp-primary" id="impCssCopy"'+(r.aliasCss?'':' hidden')+'>Copy compatibility CSS</button></div>'+
-   '<div class="tp-caption">The report shows how each of your colours, spacing values and components maps to the design system. The compatibility CSS lets your existing code use the repaired system without renaming anything. Everything is checked in your browser; nothing is uploaded.</div></div>';
+   '<div class="tp-caption">The report shows how each of your colours, spacing values and components maps to the design system. The compatibility CSS lets your existing code use the repaired system without renaming anything. Everything is checked in your browser; nothing is uploaded.</div></div></details></div>';
   if($("impCands"))$("impCands").addEventListener("click",function(e){var bt=e.target.closest("button");if(!bt)return;state.hex=bt.dataset.hex;this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===bt?"true":"false")});syncInputs();render()});
   $("impCssDl").hidden=!(dlApi&&r.aliasCss);
   $("impCssDl").addEventListener("click",async function(){try{await dlApi.save({filename:"tidepool-compat.css",data:r.aliasCss})}catch(e){}});
