@@ -12,7 +12,7 @@ def js(s): return json.dumps(s).replace("</", "<\\/")
 
 tok = rd(ROOT, "css", "tokens.css"); comp = rd(ROOT, "css", "components.css")
 ref = "\n".join([rd(ROOT, "css", "README.md"), rd(ROOT, "components", "Desktop", "README.md"), rd(ROOT, "components", "Mobile", "README.md")])
-step3 = (rd(HERE, "step3.js").replace("/*IMPORT*/", rd(HERE, "import.js") + "\n" + rd(HERE, "import-ui.js"))
+step3 = (rd(HERE, "step3.js").replace("/*IMPORT*/", rd(HERE, "import.js") + "\n" + rd(HERE, "import-md.js") + "\n" + rd(HERE, "import-ui.js"))
   .replace("/*REF*/", js(ref))
   .replace("/*EXD*/", js(rd(HERE, "ref", "ex_desktop.html")))
   .replace("/*EXM*/", js(rd(HERE, "ref", "ex_mobile.html")))
