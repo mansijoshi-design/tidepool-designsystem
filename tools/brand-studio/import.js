@@ -82,7 +82,7 @@ function analyse(text,isJson){
   function addCand(rgb,score,reason){var key=rgb.join(",");for(var i=0;i<cands.length;i++)if(dE(cands[i].rgb,rgb)<0.02){if(score>cands[i].score){cands[i].score=score;cands[i].reason=reason}return}cands.push({rgb:rgb,score:score,reason:reason})}
   varBy.forEach(function(vs,key){var p=key.split(",").map(Number),hc=hueClass(p);if(hc.cls==="neutral")return;
     vs.forEach(function(k){var w=k.slice(2).toLowerCase().split(/[-_]/),sc=0;
-      if(w.some(function(x){return x==="primary"||x==="brand"}))sc+=3;else if(w.some(function(x){return x==="accent"||x==="main"}))sc+=1;else return;
+      if(w.indexOf("primary")>=0)sc+=4;else if(w.indexOf("brand")>=0)sc+=3;else if(w.some(function(x){return x==="accent"||x==="main"}))sc+=1;else return;
       if(w.some(function(x){return/^(hover|active|focus|disabled|light|lighter|dark|darker|subtle|tint|shade|on|text|contrast|border|outline|container|fixed|variant)$/.test(x)}))sc-=4;
       var num=w.filter(function(x){return/^\d+$/.test(x)}).map(Number)[0];if(num!==undefined){if(num>=400&&num<=600)sc+=0;else sc-=3}
       if(hc.L>0.92||hc.L<0.2)sc-=3;
@@ -91,13 +91,14 @@ function analyse(text,isJson){
   use.forEach(function(o){var b=o.c.button||0;if(b&&hueClass(o.rgb).cls!=="neutral")addCand(o.rgb,b,"most-used button fill")});
   cands.sort(function(a,b){return b.score-a.score});
   var primary=cands.length?cands[0].rgb:null,why=cands.length?cands[0].reason:"";
+  var sure=cands.length>0&&cands[0].reason.indexOf("variable named")===0&&cands[0].score>=4&&(cands.length<2||cands[0].score-cands[1].score>=3);
   var candList=cands.slice(0,4).map(function(c){return{hex:hexs(c.rgb),reason:c.reason}});
   var secondary=null,sbest=0;
   if(primary){var ph=hueClass(primary).h;use.forEach(function(o){var hc=hueClass(o.rgb);if(hc.cls==="primary"&&hueDiff(hc.h,ph)>40){var n=Object.keys(o.c).reduce(function(a,k){return a+o.c[k]},0);if(n>sbest){sbest=n;secondary=o.rgb}}})}
   var r3=rdK.filter(function(n){return n<999}),mdR=r3.length?r3[Math.floor(r3.length/2)]:null;
   var first=fam?fam.split(",")[0].trim().replace(/^['"]|['"]$/g,""):null;
   if(first&&/^(arial|helvetica|sans-serif|system-ui|inherit|-apple-system|segoe ui|roboto)$/i.test(first))first=null;
-  var brand={primary:primary?hexs(primary):null,primarySource:why,candidates:candList,secondary:secondary?hexs(secondary):null,font:first,radius:mdR===null?null:mdR<=6?"sharp":mdR>=12?"round":"default",radiusPx:mdR};
+  var brand={primary:primary?hexs(primary):null,primarySource:why,candidates:candList,sure:sure,secondary:secondary?hexs(secondary):null,font:first,radius:mdR===null?null:mdR<=6?"sharp":mdR>=12?"round":"default",radiusPx:mdR};
   /* ---- mapping: tables for the report ---- */
   var colours=[];var ph2=primary?hueClass(primary).h:null,SLOTS={violet:300,magenta:350,cobalt:262,coral:45,olive:115};
   use.forEach(function(o){var hc=hueClass(o.rgb),cls=hc.cls;if(primary&&dE(o.rgb,primary)<0.015)cls="primary";else if(cls==="primary"&&primary&&hueDiff(hc.h,ph2)>40)cls="other";
