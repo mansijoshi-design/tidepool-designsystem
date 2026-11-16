@@ -34,6 +34,44 @@ function parse(text){
   return m}
 function find(m,name){for(var i=0;i<m.colours.length;i++)if(m.colours[i].name===name)return m.colours[i].hex;return null}
 function ratio(a,b){var x=U.parseColor(a),y=U.parseColor(b);return x&&y?U.contrast(x,y):null}
+
+/* ---- agent-friendly component manifest ---- */
+var TPCLASS={"Button":"tp-btn","Input":"tp-field","Select":"tp-field","Tag":"tp-tag","Checkbox":"tp-choice tp-check","Radio":"tp-choice tp-radio","Switch":"tp-choice tp-switch","Alert":"tp-alert","Tabs":"tp-tabs","Segmented control":"tp-segmented","Progress":"tp-progress","Avatar":"tp-avatar","Top bar":"tp-topbar","Tab bar":"tp-tabbar","Card":"tp-card"};
+function kebab(x){return String(x).replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
+function camel(x){var p=kebab(x).split("-").filter(Boolean);return p.map(function(w,i){return i?w.charAt(0).toUpperCase()+w.slice(1):w}).join("")}
+var BADVAL=/^(variant\d*|type\d+|group \d+|property \d+|v\d+|d\d+|\d+)$/i,VALFIX={"mouse enter":"hover","mouseenter":"hover"};
+function normVal(v){var k=v.trim().toLowerCase();return VALFIX[k]||kebab(v)}
+function baseOf(name){var n=name.trim(),form=null,mm=n.match(/\s*[-–]\s*(desktop|mobile)\s*$/i)||n.match(/^(desktop|mobile)\s*[-–]\s*/i);
+  if(mm){form=mm[1].toLowerCase();n=n.replace(mm[0],"")}
+  n=n.replace(/^cards?\s*\/\s*/i,"card-").replace(/\s*\/\s*/g,"-").replace(/\.$/,"");return{base:kebab(n),form:form}}
+function manifest(m,slug){
+  slug=slug||"client";var by={},order=[];
+  var all=m.components.map(function(c){return{name:c.name,props:c.props}}).concat((m.staticComponents||[]).map(function(n){return{name:n,props:[]}}));
+  all.forEach(function(c){var b=baseOf(c.name),key=b.base;if(!key)return;var e=by[key];
+    if(!e){e={name:slug+"-"+key,source:[],props:{},formSeen:{},cls:classify(c.name),review:[],count:0};by[key]=e;order.push(key)}
+    e.count++;if(e.source.indexOf(c.name.trim())<0)e.source.push(c.name.trim());if(b.form)e.formSeen[b.form]=1;
+    var nMain=c.props.filter(function(p){return p.type==="variant"&&/^(type|property \d+|variant)$/i.test(p.prop)}).length;
+    c.props.forEach(function(p){var pn,isMain=/^(type|property \d+|variant)$/i.test(p.prop);
+      if(p.type==="instance swap")pn=/leading/i.test(p.prop)?"leadingIcon":/trailing/i.test(p.prop)?"trailingIcon":"icon";
+      else if(/^show /i.test(p.prop))pn=camel(p.prop);
+      else if(isMain)pn="variant";
+      else pn=camel(p.prop==="--"?"label":p.prop);
+      if(!pn)return;
+      var q=e.props[pn]||(e.props[pn]={type:p.type==="variant"?"variant":p.type==="instance swap"?"icon":p.type,values:[],def:null,from:[]});
+      if(q.from.indexOf(p.prop)<0)q.from.push(p.prop);
+      if(p.type==="variant"){p.values.forEach(function(v){if(BADVAL.test(v.trim())){if(e.review.indexOf(v.trim())<0)e.review.push(v.trim())}else{var nv=normVal(v);if(q.values.indexOf(nv)<0)q.values.push(nv)}});
+        if(q.def===null&&p.def&&!BADVAL.test(p.def.trim()))q.def=normVal(p.def)}})});
+  var out=[];
+  order.forEach(function(k){var e=by[k],c=e.cls,status;
+    var forms=Object.keys(e.formSeen);if(forms.length){var f=e.props.form||(e.props.form={type:"variant",values:[],def:null,from:["name"]});forms.forEach(function(x){if(f.values.indexOf(x)<0)f.values.push(x)})}
+    Object.keys(e.props).forEach(function(pn){var q=e.props[pn];if(q.type==="variant"&&!q.values.length)delete e.props[pn]});
+    if(c.kind==="doc")status="excluded";else if(c.kind==="asset")status="asset";else if(c.kind==="gap")status="gap";else if(c.kind==="map")status=TPCLASS[c.to]?"mapped":"mapped-no-class";else if(c.kind==="card")status="composed";else status="review";
+    if(e.review.length&&(status==="mapped"||status==="composed"||status==="mapped-no-class"))status="review";
+    var mixed=Object.keys(e.props).filter(function(pn){return e.props[pn].type==="variant"&&e.props[pn].from.length>1&&e.count>1});
+    out.push({name:e.name,status:status,mixedVariants:mixed,tidepool:c.kind==="map"?c.to:c.kind==="card"?"Card":null,tidepoolClass:c.kind==="map"?(TPCLASS[c.to]||null):c.kind==="card"?"tp-card":null,props:e.props,sourceNames:e.source,mergedFrom:e.count,reviewValues:e.review,
+      note:e.review.length?"Variant values with no meaning in the source ("+e.review.join(", ")+") were left out. A designer names them, then this becomes usable.":mixed.length?"Merged from "+e.count+" duplicate definitions; the variant list may mix different concerns (for example size and state). Split it before relying on it.":c.kind==="gap"?"No Tidepool equivalent. Add a Tidepool variant before generating with it.":c.kind==="card"?"Compose from tp-card, tp-list and tp-tag.":c.kind==="doc"?"Documentation artefact. Not generated.":c.kind==="asset"?"Asset or product graphic. Not generated from tokens.":c.kind==="other"?"Needs a designer to decide what this is.":(c.kind==="map"&&!TPCLASS[c.to]?"Tidepool has this component but css/README.md lists no class for it yet.":"")})});
+  var cnt={};out.forEach(function(x){cnt[x.status]=(cnt[x.status]||0)+1});
+  return{client:slug,note:"Use only components with status mapped or composed. review, gap and mapped-no-class need a designer first. Props are lowercase camelCase; a variant prop lists its allowed values.",counts:cnt,components:out}}
 /* ---- mapping rules ---- */
 var STATUS={error:"danger",success:"success",warning:"warning",info:null};
 function mapColour(n){
@@ -112,6 +150,7 @@ function analyse(text){
   rows.forEach(function(r){L.push("| `"+r.name+"` | "+r.hex+" | "+(r.tok?"`"+r.tok+"`":"no Tidepool token")+" | "+(r.note||"")+" |")});
   L.push("","## 4. Scales","","Spacing: "+m.spacing.filter(function(s){return s.px>0}).map(function(s){var t=U.nearest(s.px,SPACE);return s.name+" "+s.px+"px "+(s.px>48?"has no Tidepool step":"= space-"+(t/4))}).join("; "),"","Corners: "+m.radius.map(function(r){return r.name+" "+r.px+"px = "+(r.px>=9999?"radius-pill":"radius-"+Object.keys(RADII).reduce(function(a,b){return Math.abs(RADII[b]-r.px)<Math.abs(RADII[a]-r.px)?b:a}))}).join("; "),"","Shadows: "+m.shadows.map(function(s){return s.level+" (blur "+s.blur+"px) = "+(s.blur<=4?"shadow-sm":s.blur<=14?"shadow-md":"shadow-lg")}).join("; "),"","## 5. Components","","| Your component | Becomes |","|---|---|");
   ["map","card","gap","doc","asset","other"].forEach(function(k){kinds[k].forEach(function(c){L.push("| "+c.name+" | "+c.to+" |")})});
-  var out={kind:"md",title:m.title,score:score,band:band,cats:cats,issues:issues,brand:brand,covered:4,total:4,md:L.join("\n")+"\n",aliasCss:compat,stats:{tokens:m.colours.length,components:comps.length,dupes:dupNames.length,bad:bad.length,mapped:rows.filter(function(r){return r.tok}).length,unmapped:rows.filter(function(r){return!r.tok}).length,gaps:kinds.gap.map(function(x){return x.name})},model:m};
+  var slug=kebab((m.title||"client").split(/\s*[—–:-]\s*/)[0].replace(/\b(saudi|portal|redesign|design|system|documentation)\b/gi,"")).replace(/-/g,"")||"client";var man=manifest(m,slug);
+  var out={kind:"md",manifest:man,manifestJson:JSON.stringify(man,null,1),title:m.title,score:score,band:band,cats:cats,issues:issues,brand:brand,covered:4,total:4,md:L.join("\n")+"\n",aliasCss:compat,stats:{tokens:m.colours.length,components:comps.length,dupes:dupNames.length,bad:bad.length,mapped:rows.filter(function(r){return r.tok}).length,unmapped:rows.filter(function(r){return!r.tok}).length,gaps:kinds.gap.map(function(x){return x.name})},model:m};
   return out}
-return{analyse:analyse,parse:parse}})();
+return{analyse:analyse,parse:parse,manifest:manifest}})();
