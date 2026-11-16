@@ -1360,7 +1360,7 @@ function impRun(text,isJson){
   try{if(isMd){r=TPMd.analyse(text);r.colours=r.model.colours;fix={css:"",stats:{}}}else{TPImport.setTokens(TPCSS);fix=TPImport.repair(text,isJson);r=fix.analysis}}catch(e){out.innerHTML='<div class="tp-alert tp-danger">'+ICON.err+'<div><span class="tp-alert-title">We could not read that file</span>Use a CSS file, a tokens JSON file or a markdown design-system file.</div></div>';return}
   if(!r.colours.length&&!r.brand.primary){out.innerHTML='<div class="tp-alert tp-warning">'+ICON.warn+'<div><span class="tp-alert-title">No colours found</span>Check that the file has colours in it, or paste the CSS instead.</div></div>';return}
   var after=null;try{if(!isMd)after=TPImport.analyse(TPCSS+'\n'+fix.css,false).score}catch(e){}
-  lastReport=r.md;var b=r.brand,set=[];
+  lastReport=r.md;state.manifest=isMd?r.manifest:null;var b=r.brand,set=[];
   if(b.primary){state.hex=b.primary;set.push((b.sure?"brand colour ":"likely brand colour ")+b.primary.toUpperCase()+(b.sure?" ("+b.primarySource.replace("variable named ","from ")+")":""))}
   if(b.secondary){state.hex2=b.secondary;set.push("second colour "+b.secondary.toUpperCase())}
   if(b.font){state.sans=b.font;set.push("font "+b.font)}
@@ -1472,6 +1472,10 @@ function shellHint(d){
   }
   return "";
 }
+function usableComps(){var m=state.manifest;return m?m.components.filter(function(c){return c.status==="mapped"||c.status==="composed"}):[]}
+function manifestPrompt(){var u=usableComps();if(!u.length)return "";
+  return ["","CLIENT COMPONENTS (the client's own design system, repaired onto Tidepool). Build with these:","- For each element that is one of these components, give it the attribute data-component=\"<name>\" and build it from its Tidepool classes. Set a variant prop with a data attribute, for example data-variant=\"hover\".","- Use ONLY components named here. Any other thing must be built from plain ALLOWED CLASSES with no data-component. Never write a data-component name that is not in this list.","- The HARD RULES above still apply: only ALLOWED CLASSES, no colours, no one-off CSS.","name | classes | variants"].concat(u.map(function(c){var v=Object.keys(c.props).filter(function(k){return c.props[k].type==="variant"}).map(function(k){return k+"="+c.props[k].values.join("/")}).join("; ");return c.name+" | "+c.tidepoolClass+" | "+(v||"-")})).join("\n")}
+function badComponents(html){var ok={};usableComps().forEach(function(c){ok[c.name]=1});var bad=[],re=/data-component="([^"]*)"/g,m;if(!state.manifest)return bad;while((m=re.exec(html))){if(!ok[m[1]]&&bad.indexOf(m[1])<0)bad.push(m[1])}return bad}
 function screenPrompt(spec,extra){
   var desk=spec.platform!=="mobile";
   var names=designs.map(function(d){return d.title}).join(", ");
@@ -1487,7 +1491,7 @@ function screenPrompt(spec,extra){
     "- Write real, specific, believable content for this product: names, numbers, dates. No lorem ipsum.",
     "- Desktop screens use the tp-shell layout from the example. Mobile screens use tp-page, tp-section, tp-actionbar and a tp-tabbar of 3 to 5 items.",
     "- Use semantic classes only so the screen works in light and dark.",
-    "","LIBRARY GUIDE:",REF,"","ALLOWED CLASSES:",ALLOWED_LIST,"","ICONS (name: path data):",ICONS,"",
+    "","LIBRARY GUIDE:",REF,"","ALLOWED CLASSES:",ALLOWED_LIST,manifestPrompt(),"","ICONS (name: path data):",ICONS,"",
     "EXAMPLE SCREEN ("+(desk?"desktop":"mobile")+"):",desk?EXD:EXM,"",
     "PRODUCT: "+(state.product.trim()||"unnamed product"),"BRIEF:",state.brief.trim().slice(0,40000),"",
     "SCREENS IN THIS SET: "+names,
@@ -1511,7 +1515,7 @@ async function planScreens(signal){
 
 function applyResult(d,text,truncated){
   var c=cleanHtml(text,d.platform);
-  d.html=c.html;d.unknown=c.unknown;d.removed=c.removed;d.h=c.h;d.w=c.w;d.truncated=!!truncated;d.status=c.html.trim()?"done":"failed";
+  d.html=c.html;d.badComp=badComponents(c.html);d.unknown=c.unknown;d.removed=c.removed;d.h=c.h;d.w=c.w;d.truncated=!!truncated;d.status=c.html.trim()?"done":"failed";
 }
 
 function fontHead(){return '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fraunces:wght@600&display=swap">'+fontLink()}
@@ -1546,6 +1550,7 @@ function renderPreview(){
   var chip=$("libChip");
   if(!d||!d.html){chip.innerHTML="";$("checks").innerHTML="";return}
   var msgs=[];
+  if(state.manifest)msgs.push((d.badComp&&d.badComp.length)?ICON.warn+'<span>'+d.badComp.length+(d.badComp.length===1?' component is':' components are')+' not in the client library: '+esc(d.badComp.slice(0,4).join(", "))+'.</span>':ICON.ok+'<span>Uses only the client\'s components.</span>');
   msgs.push(d.unknown.length?ICON.info+'<span>'+d.unknown.length+(d.unknown.length===1?' class was':' classes were')+' not in Tidepool and removed: '+esc(d.unknown.slice(0,6).join(", "))+'.</span>':ICON.ok+'<span>Built only from Tidepool classes.</span>');
   if(d.removed) msgs.push(ICON.info+'<span>'+d.removed+(d.removed===1?' off-system style or unsafe item was':' off-system styles or unsafe items were')+' removed.</span>');
   if(d.truncated) msgs.push(ICON.warn+'<span>The answer was cut off, so this screen may be incomplete. Ask for a change to finish it.</span>');
