@@ -7,7 +7,7 @@ function impRun(text,isJson){
   try{if(isMd){r=TPMd.analyse(text);r.colours=r.model.colours;fix={css:"",stats:{}}}else{TPImport.setTokens(TPCSS);fix=TPImport.repair(text,isJson);r=fix.analysis}}catch(e){out.innerHTML='<div class="tp-alert tp-danger">'+ICON.err+'<div><span class="tp-alert-title">We could not read that file</span>Use a CSS file, a tokens JSON file or a markdown design-system file.</div></div>';return}
   if(!r.colours.length&&!r.brand.primary){out.innerHTML='<div class="tp-alert tp-warning">'+ICON.warn+'<div><span class="tp-alert-title">No colours found</span>Check that the file has colours in it, or paste the CSS instead.</div></div>';return}
   var after=null;try{if(!isMd)after=TPImport.analyse(TPCSS+'\n'+fix.css,false).score}catch(e){}
-  lastReport=r.md;var b=r.brand,set=[];
+  lastReport=r.md;state.manifest=isMd?r.manifest:null;var b=r.brand,set=[];
   if(b.primary){state.hex=b.primary;set.push((b.sure?"brand colour ":"likely brand colour ")+b.primary.toUpperCase()+(b.sure?" ("+b.primarySource.replace("variable named ","from ")+")":""))}
   if(b.secondary){state.hex2=b.secondary;set.push("second colour "+b.secondary.toUpperCase())}
   if(b.font){state.sans=b.font;set.push("font "+b.font)}
