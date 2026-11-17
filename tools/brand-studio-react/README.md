@@ -7,6 +7,7 @@ npm install
 npm run dev      # local
 npm test         # reader and repair, against the MyGIG sample
 npm run build    # dist/index.html, one self-contained file
+npm run pack     # build, then dist/artifact.html: page content only, for the Artifact tool
 ```
 
 ## Status
@@ -15,8 +16,8 @@ npm run build    # dist/index.html, one self-contained file
 | Markdown design-system reader, repair, manifest | Moved as-is from `../brand-studio` (`src/lib/tpMd.js`, `tpImport.js`), tested (`src/test`) |
 | Import step, downloads, screenshot look-reading | Done (`src/components/Import.tsx`) |
 | Sample screen from repaired tokens (neutral layer) | Done (`src/components/Preview.tsx`, `src/lib/neutral.css`) |
-| Brand form (colour, font, corners, presets) | Not ported |
-| Design step (prompt or PRD, generate screens, refine, undo, checks) | Not ported |
+| Brand read from the file (colour, font, corners) | Used through the repaired tokens. The old brand form and presets (for clients with no design system) are not ported |
+| Design step: prompt or PRD, plan and generate screens, refine, undo, download, checks | Done (`src/components/Design.tsx`, `src/lib/prompt.ts`, `sanitize.ts`, `checks.ts`), tested with a stand-in for Claude; not yet run against the real model |
 | CSS and tokens-JSON import | Not ported (original Studio only) |
 | Bullet-style markdown (colours as lists) | Not supported in either version. Needs a real example file |
 
