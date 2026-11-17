@@ -7,7 +7,7 @@ function impRun(text,isJson){
   try{if(isMd){r=TPMd.analyse(text);r.colours=r.model.colours;fix={css:"",stats:{}}}else{TPImport.setTokens(TPCSS);fix=TPImport.repair(text,isJson);r=fix.analysis}}catch(e){out.innerHTML='<div class="tp-alert tp-danger">'+ICON.err+'<div><span class="tp-alert-title">We could not read that file</span>Use a CSS file, a tokens JSON file or a markdown design-system file.</div></div>';return}
   if(!r.colours.length&&!r.brand.primary){out.innerHTML='<div class="tp-alert tp-warning">'+ICON.warn+'<div><span class="tp-alert-title">No colours found</span>Check that the file has colours in it, or paste the CSS instead.</div></div>';return}
   var after=null;try{if(!isMd)after=TPImport.analyse(TPCSS+'\n'+fix.css,false).score}catch(e){}
-  lastReport=r.md;state.manifest=isMd?r.manifest:null;var b=r.brand,set=[];
+  lastReport=r.md;state.manifest=isMd?r.manifest:null;if(isMd){state.dsBridge=r.bridge;state.dsCss=r.bridge(state.traits||{}).css}else{state.dsBridge=null;state.dsCss=null;state.traits=null}var b=r.brand,set=[];
   if(b.primary){state.hex=b.primary;set.push((b.sure?"brand colour ":"likely brand colour ")+b.primary.toUpperCase()+(b.sure?" ("+b.primarySource.replace("variable named ","from ")+")":""))}
   if(b.secondary){state.hex2=b.secondary;set.push("second colour "+b.secondary.toUpperCase())}
   if(b.font){state.sans=b.font;set.push("font "+b.font)}
@@ -42,3 +42,19 @@ function impRun(text,isJson){
 $("impFile").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;$("impName").textContent=f.name;
   var rd=new FileReader();rd.onload=function(){$("impText").value=String(rd.result).slice(0,2000000);impRun(String(rd.result),/\.json$/i.test(f.name))};rd.readAsText(f)});
 $("impBtn").addEventListener("click",function(){var t=$("impText").value.trim();if(!t){$("impOut").innerHTML='<div class="tp-alert tp-warning">'+ICON.warn+'<div><span class="tp-alert-title">Nothing to check</span>Upload a file or paste your CSS first.</div></div>';return}impRun(t,t[0]==="{"&&/^\{[\s\S]*\}$/.test(t))});
+
+var shotFiles=[];
+$("impShots").addEventListener("change",function(){shotFiles=Array.prototype.slice.call(this.files||[]).filter(function(f){return /^image\//.test(f.type)}).slice(0,3);$("impShotsName").textContent=shotFiles.length?shotFiles.map(function(f){return f.name}).join(", "):"Used to match how your tabs, cards, buttons and navigation look.";$("impShotsBtn").hidden=!shotFiles.length});
+$("impShotsBtn").addEventListener("click",async function(){
+  var out=$("impShotsOut");
+  if(!state.dsCss){out.innerHTML='<div class="tp-alert tp-warning">'+ICON.warn+'<div><span class="tp-alert-title">Read your design system first</span>Upload your markdown design system, then read the screenshots.</div></div>';return}
+  if(!sampleApi){out.innerHTML='<div class="tp-alert tp-warning">'+ICON.warn+'<div><span class="tp-alert-title">Not available here</span>Reading screenshots needs Claude, which this view does not have.</div></div>';return}
+  var btn=this;btn.disabled=true;out.innerHTML='<div class="fontstatus">'+ICON.info+'<span>Reading your screenshots...</span></div>';
+  try{var lim=sampleApi.limits?await sampleApi.limits():{};if(!lim.images)throw {code:"no_images"};
+    var res=await sampleApi.json('These screenshots show a product\'s current UI. Describe only how its components look, as JSON with exactly these keys and one of the listed values each: {"tabs":"underline|pill|segmented","card":"outline|shadow|flat","button":"rounded|pill|square","tag":"rounded|pill","nav":"light|tinted|dark","table":"lines|zebra|open"}. tabs: how tab or filter strips look (underline = text with a line under the active one, pill = filled rounded active tab, segmented = tabs inside a grey track). card: outline = border, shadow = soft shadow, flat = tinted fill. button: corner shape. tag: status badge shape. nav: sidebar (light = white, tinted = grey, dark = filled with colour). table: lines = row dividers, zebra = alternating rows, open = header line only. If a part is not visible, choose the most likely value. Reply with only the JSON.',{images:shotFiles,cache:false});
+    var t={};Object.keys(TRAITS).forEach(function(k){if(res&&TRAITS[k].indexOf(res[k])>=0)t[k]=res[k]});
+    state.traits=t;state.dsCss=state.dsBridge(t).css;
+    out.innerHTML='<div class="fontstatus">'+ICON.ok+'<span>Matched from your screenshots: '+Object.keys(t).map(function(k){return k+" "+t[k]}).join(", ")+'.</span></div>';
+    if(typeof renderPreview==="function"&&designs&&designs.length)renderPreview()}
+  catch(e){out.innerHTML='<div class="tp-alert tp-warning">'+ICON.warn+'<div><span class="tp-alert-title">We could not read the screenshots</span>'+(e&&e.code==="not_granted"?"Access to Claude was declined.":e&&e.code==="no_images"?"Image reading is not turned on for this page yet.":"Try fewer or smaller images.")+' The default look is used.</div></div>'}
+  btn.disabled=false});

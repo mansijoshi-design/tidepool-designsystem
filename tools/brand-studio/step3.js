@@ -3,6 +3,13 @@
 var REF=/*REF*/, EXD=/*EXD*/, EXM=/*EXM*/, ICONS=/*ICONS*/, TPCSS=/*TPCSS*/;
 var ALLOWED=(function(){var s={},m=TPCSS.match(/\.tp-[a-z0-9-]+/g)||[];m.forEach(function(x){s[x.slice(1)]=1});return s})();
 var ALLOWED_LIST=Object.keys(ALLOWED).sort().join(" ");
+var NEUTRAL=/*NEUTRAL*/, DSREF=/*DSREF*/, EXDD=/*EXDD*/, EXMD=/*EXMD*/;
+var ALLOWED_DS=(function(){var s={},m=NEUTRAL.match(/\.ds-[a-z0-9-]+/g)||[];m.forEach(function(x){s[x.slice(1)]=1});return s})();
+var ALLOWED_DS_LIST=Object.keys(ALLOWED_DS).sort().join(" ");
+function dsOn(){return !!(state.manifest&&state.dsCss)}
+function allowedMap(){return dsOn()?ALLOWED_DS:ALLOWED}
+var TRAITS={tabs:["underline","pill","segmented"],card:["outline","shadow","flat"],button:["rounded","pill","square"],tag:["rounded","pill"],nav:["light","tinted","dark"],table:["lines","zebra","open"]};
+function traitAttrs(){var t=state.traits||{},o="";Object.keys(TRAITS).forEach(function(k){o+=' data-'+k+'="'+(TRAITS[k].indexOf(t[k])>=0?t[k]:TRAITS[k][0])+'"'});return o}
 var designs=[],active=-1,pvTheme="light",running=false,ctl=null,sampleApi=null,dlApi=null;
 
 function slugify(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"screen"}
@@ -21,6 +28,7 @@ function errCopy(e){
 
 /* keep only Tidepool: strip unsafe markup, unknown classes and off-system styles */
 function cleanHtml(raw,plat){
+  var P=dsOn()?"ds":"tp";
   var t=String(raw||"").replace(/^\s*```(?:html)?\s*/i,"").replace(/```\s*$/,"").trim();
   var i=t.indexOf("<");if(i<0) return {html:"",unknown:[],removed:0,h:0,w:0};
   t=t.slice(i);
@@ -45,19 +53,19 @@ function cleanHtml(raw,plat){
         el.setAttribute("style",keep.join(";"));
       }
       if(n==="class"){
-        var ok=[];v.split(/\s+/).filter(Boolean).forEach(function(c){if(ALLOWED[c])ok.push(c);else unknown[c]=1});
+        var ok=[];v.split(/\s+/).filter(Boolean).forEach(function(c){if(allowedMap()[c])ok.push(c);else unknown[c]=1});
         el.setAttribute("class",ok.join(" "));
       }
     });
   });
   var root=body.firstElementChild;
-  if(!root||!root.classList.contains("tp-app")){
-    var w=doc.createElement("div");w.className="tp-app";
+  if(!root||!root.classList.contains(P+"-app")){
+    var w=doc.createElement("div");w.className=P+"-app";
     while(body.firstChild)w.appendChild(body.firstChild);
     body.appendChild(w);root=w;
   }
   var mobile=plat==="mobile";
-  root.classList.remove("tp-mobile","tp-desktop");root.classList.add(mobile?"tp-mobile":"tp-desktop");
+  root.classList.remove("tp-mobile","tp-desktop","ds-mobile","ds-desktop");root.classList.add(P+(mobile?"-mobile":"-desktop"));
   var hm=(root.getAttribute("style")||"").match(/height:\s*(\d+)px/),hh=hm?parseInt(hm[1],10):900;
   var W=mobile?390:1440,H=mobile?844:Math.max(640,Math.min(1800,hh));
   root.style.setProperty("width",W+"px");root.style.setProperty("height",H+"px");
@@ -77,10 +85,12 @@ function shellHint(d){
 }
 function usableComps(){var m=state.manifest;return m?m.components.filter(function(c){return c.status==="mapped"||c.status==="composed"}):[]}
 function manifestPrompt(){var u=usableComps();if(!u.length)return "";
-  return ["","CLIENT COMPONENTS (the client's own design system, repaired onto Tidepool). Build with these:","- For each element that is one of these components, give it the attribute data-component=\"<name>\" and build it from its Tidepool classes. Set a variant prop with a data attribute, for example data-variant=\"hover\".","- Use ONLY components named here. Any other thing must be built from plain ALLOWED CLASSES with no data-component. Never write a data-component name that is not in this list.","- The HARD RULES above still apply: only ALLOWED CLASSES, no colours, no one-off CSS.","name | classes | variants"].concat(u.map(function(c){var v=Object.keys(c.props).filter(function(k){return c.props[k].type==="variant"}).map(function(k){return k+"="+c.props[k].values.join("/")}).join("; ");return c.name+" | "+c.tidepoolClass+" | "+(v||"-")})).join("\n")}
+  return ["","CLIENT COMPONENTS (the client's own design system, repaired onto Tidepool). Build with these:","- For each element that is one of these components, give it the attribute data-component=\"<name>\" and build it from its Tidepool classes. Set a variant prop with a data attribute, for example data-variant=\"hover\".","- Use ONLY components named here. Any other thing must be built from plain ALLOWED CLASSES with no data-component. Never write a data-component name that is not in this list.","- The HARD RULES above still apply: only ALLOWED CLASSES, no colours, no one-off CSS.","name | classes | variants"].concat(u.map(function(c){var v=Object.keys(c.props).filter(function(k){return c.props[k].type==="variant"}).map(function(k){return k+"="+c.props[k].values.join("/")}).join("; ");return c.name+" | "+(dsOn()?c.tidepoolClass.replace(/tp-/g,"ds-"):c.tidepoolClass)+" | "+(v||"-")})).join("\n")}
 function badComponents(html){var ok={};usableComps().forEach(function(c){ok[c.name]=1});var bad=[],re=/data-component="([^"]*)"/g,m;if(!state.manifest)return bad;while((m=re.exec(html))){if(!ok[m[1]]&&bad.indexOf(m[1])<0)bad.push(m[1])}return bad}
-function screenPrompt(spec,extra){
-  var desk=spec.platform!=="mobile";
+function screenPrompt(spec,extra){var ds=dsOn(),sp=screenPrompt0(spec,extra);
+  return ds?sp.replace(/\btp-/g,"ds-").replace(/var\(--space-/g,"var(--ds-space-").replace("with the Tidepool design system","with the client's own design system (a neutral component layer driven by their repaired tokens)").replace("Tidepool","the client design system"):sp}
+function screenPrompt0(spec,extra){
+  var desk=spec.platform!=="mobile",ds=dsOn();
   var names=designs.map(function(d){return d.title}).join(", ");
   return [
     "You are a senior product designer building ONE screen with the Tidepool design system.",
@@ -94,8 +104,8 @@ function screenPrompt(spec,extra){
     "- Write real, specific, believable content for this product: names, numbers, dates. No lorem ipsum.",
     "- Desktop screens use the tp-shell layout from the example. Mobile screens use tp-page, tp-section, tp-actionbar and a tp-tabbar of 3 to 5 items.",
     "- Use semantic classes only so the screen works in light and dark.",
-    "","LIBRARY GUIDE:",REF,"","ALLOWED CLASSES:",ALLOWED_LIST,manifestPrompt(),"","ICONS (name: path data):",ICONS,"",
-    "EXAMPLE SCREEN ("+(desk?"desktop":"mobile")+"):",desk?EXD:EXM,"",
+    "","LIBRARY GUIDE:",ds?DSREF:REF,"","ALLOWED CLASSES:",ds?ALLOWED_DS_LIST:ALLOWED_LIST,manifestPrompt(),"","ICONS (name: path data):",ICONS,"",
+    "EXAMPLE SCREEN ("+(desk?"desktop":"mobile")+"):",ds?(desk?EXDD:EXMD):(desk?EXD:EXM),"",
     "PRODUCT: "+(state.product.trim()||"unnamed product"),"BRIEF:",state.brief.trim().slice(0,40000),"",
     "SCREENS IN THIS SET: "+names,
     "BUILD THIS SCREEN: "+spec.title+(spec.purpose?" - "+spec.purpose:""),
@@ -124,6 +134,7 @@ function applyResult(d,text,truncated){
 function fontHead(){return '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fraunces:wght@600&display=swap">'+fontLink()}
 function fullDoc(html,theme,key){
   key=key||"preview";
+  if(dsOn())return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+fontLink()+'<style>'+NEUTRAL+'\n'+state.dsCss+'\nbody{margin:0;background:var(--ds-bg-canvas,#fff)}</style></head><body data-theme="light"'+traitAttrs()+'>'+html+'</body></html>';
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+fontHead()+'<style>'+TPCSS+'\n'+brandCss(key)+'\nbody{margin:0}</style></head><body data-theme="'+theme+'" data-brand="'+key+'">'+html+'</body></html>';
 }
 
@@ -167,9 +178,9 @@ function lbl(el){return (el.textContent||"").replace(/\d+/g,"").replace(/\s+/g,"
 function shellOf(html){
   var doc=new DOMParser().parseFromString("<body>"+html+"</body>","text/html");
   var q=function(sel){return Array.prototype.map.call(doc.querySelectorAll(sel),lbl).filter(Boolean)};
-  var b=doc.querySelector(".tp-brand");
-  return {brand:b?lbl(b):"",nav:q(".tp-nav-item"),tabs:q(".tp-tab-item"),
-    primaries:doc.querySelectorAll(".tp-btn.tp-primary:not(.tp-outlined):not(.tp-text)").length};
+  var b=doc.querySelector(".tp-brand,.ds-brand");
+  return {brand:b?lbl(b):"",nav:q(".tp-nav-item,.ds-nav-item"),tabs:q(".tp-tab-item,.ds-tabbar a"),
+    primaries:doc.querySelectorAll(".tp-btn.tp-primary:not(.tp-outlined):not(.tp-text),.ds-btn.ds-primary:not(.ds-outlined):not(.ds-ghost)").length};
 }
 function rgbParse(s){var m=String(s).match(/rgba?\(([^)]+)\)/);if(!m)return null;var p=m[1].split(/[\s,\/]+/).filter(Boolean).map(Number);return {r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1}}
 function lumC(c){function f(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)}return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b)}
