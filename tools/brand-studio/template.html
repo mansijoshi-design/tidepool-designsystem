@@ -103,6 +103,7 @@ body{background:var(--page-bg);color:var(--page-fg)}
         <div class="stack">
           <p class="tp-caption">Upload your CSS or tokens file, or paste your CSS. We read it and fill in your brand colour, font and corners for you. It stays in your browser.</p>
           <div class="row"><label class="tp-btn tp-outlined tp-primary" for="impFile">Choose a file</label><input type="file" id="impFile" accept=".css,.json,.txt,.md,.markdown" hidden><span class="tp-caption" id="impName"></span></div>
+          <div class="stack" style="gap:var(--space-2)"><span class="tp-label">Screenshots of your current product (optional, up to 3)</span><div class="row"><label class="tp-btn tp-outlined tp-primary" for="impShots">Choose screenshots</label><input type="file" id="impShots" accept="image/*" multiple hidden><button class="tp-btn tp-primary" id="impShotsBtn" hidden>Read my screenshots</button><span class="tp-caption" id="impShotsName">Used to match how your tabs, cards, buttons and navigation look.</span></div><div id="impShotsOut" aria-live="polite"></div></div>
           <div class="tp-field"><label class="tp-label" for="impText">Or paste it here</label><div class="tp-control tp-textarea"><textarea id="impText" rows="5" spellcheck="false" placeholder=":root{ --brand:#1a73e8; }"></textarea></div></div>
           <div class="row"><button class="tp-btn tp-primary" id="impBtn">Read my design system</button></div>
           <div id="impOut" role="status" aria-live="polite"></div>

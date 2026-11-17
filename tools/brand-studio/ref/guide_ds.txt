@@ -1,0 +1,11 @@
+# Client design system (neutral component layer)
+Build every screen from the ds-* classes below. Their colours, corners, shadows, fonts and spacing come from the client's own repaired tokens, so never write a colour, size or font.
+Look traits (tabs, cards, buttons, nav, tables) are set by the page, not by you.
+Desktop: ds-app ds-desktop > ds-shell > ds-sidebar (ds-brand, ds-brand-mark, ds-nav > li > ds-nav-item with aria-current="page") + ds-main > ds-topbar + ds-content (ds-pagehead with ds-h1 and ds-caption).
+Mobile: ds-app ds-mobile > ds-mtopbar, ds-page > ds-section, ds-actionbar, ds-tabbar > a.
+Buttons: ds-btn plus ds-primary | ds-secondary | ds-outlined | ds-ghost | ds-danger, sizes ds-sm | ds-lg; icon button ds-icon-btn.
+Fields: ds-field > ds-label + ds-control (input) + ds-help; ds-field ds-danger for errors; ds-choice with ds-check | ds-radio | ds-switch.
+Cards: ds-card (ds-raised | ds-subtle | ds-compact); numbers: ds-stat > ds-stat-label + ds-stat-value.
+Tabs: ds-tabs > button.ds-tab with aria-selected="true|false" (the look is set by the page). Segmented: ds-segmented.
+Status: ds-tag plus ds-success | ds-warning | ds-danger | ds-info | ds-primary; always put a word in it. ds-alert plus the same colours, with ds-alert-title; ds-count; ds-progress > span; ds-avatar.
+Tables: ds-table-wrap > ds-table. Lists: ds-list > ds-list-item > ds-list-text (ds-list-title, ds-list-sub), ds-list-trailing. Empty state: ds-empty. Divider: ds-divider. Type: ds-h1 ds-h2 ds-h3 ds-caption ds-label. Icon: ds-icon, ds-icon-24.

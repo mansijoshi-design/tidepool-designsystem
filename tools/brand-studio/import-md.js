@@ -125,6 +125,34 @@ function repairedMd(m,res,after,rp){var L=[],lg=rp.log,man=res.manifest,c=man.co
   L.push("","## Left unchanged","","- Brand colour `brand/default` is never altered.","- Spacing, radii, shadows and type sizes were already consistent, so they are kept as you defined them.","- Each fix above is a suggestion for a designer to confirm. Contrast fixes keep the colour's hue and move it toward black or white only as far as needed.","","## Components (agent-friendly names)","","| Name | Status | Variants to name |","|---|---|---|");
   man.components.forEach(function(x){L.push("| `"+x.name+"` | "+x.status+" | "+(x.reviewValues.length?x.reviewValues.join(", "):"")+" |")});
   return L.join("\n")+"\n"}
+/* ---- bridge: the client's repaired tokens become the neutral layer's --ds-* variables ---- */
+function dsBridge(m,traits){
+  var by={};m.colours.forEach(function(c){by[c.name]=c.hex});var role={};
+  m.colours.forEach(function(c){var r=mapColour(c.name);if(r.tok&&!role[r.tok])role[r.tok]=c.hex});
+  function g(names,fb){for(var i=0;i<names.length;i++){if(by[names[i]])return by[names[i]];if(role[names[i]])return role[names[i]]}return fb}
+  var v={};
+  v["bg-canvas"]=g(["surface/default","background-default"],"#f7f7f8");v["bg"]=g(["surface/pearl-subtle","background-raised","surface/default"],"#ffffff");v["bg-subtle"]=g(["surface/subtle","background-subtle"],"#eeeeef");
+  v["fg"]=g(["text/default","foreground-default"],"#1a1a1a");v["fg-subtle"]=g(["text/subtle","foreground-subtle"],"#555555");v["fg-disabled"]=g(["text/tertiary","foreground-disabled"],"#8a8a8a");
+  v["border"]=g(["border/default","border-default"],"#dcdce0");v["border-strong"]=g(["border/strong","border-emphasis"],"#9a9aa3");
+  v["primary"]=g(["brand/default","background-primary"],"#2a2a8c");v["primary-hover"]=g(["brand/hover","background-primary-hover"],v["primary"]);v["primary-subtle"]=g(["brand/subtle","background-primary-subtle"],v["bg-subtle"]);
+  v["primary-text"]=g(["text/brand","foreground-primary"],v["primary"]);v["on-primary"]=g(["text/inverse","foreground-on-emphasis"],"#ffffff");
+  [["success","success"],["warning","warning"],["danger","error"],["info","info"]].forEach(function(p){var f="feedback/"+p[1]+"/";
+    v[p[0]]=g([f+"bg-strong",f+"icon"],"#888");v[p[0]+"-subtle"]=g([f+"bg-subtle"],v["bg-subtle"]);v[p[0]+"-text"]=g([f+"on-bg-subtle",f+"fg"],v["fg"])});
+  var sp={};m.spacing.forEach(function(s){var n=s.name.replace("space/","");if(/^\d+$/.test(n))sp[n]=s.px});
+  [1,2,3,4,5,6,8,10,12].forEach(function(n){v["space-"+n]=(sp[n]!==undefined?sp[n]:4*n)+"px"});
+  var rd={};m.radius.forEach(function(r){rd[r.name.replace("radius/","")]=r.px});
+  v["radius-sm"]=(rd.sm!==undefined?rd.sm:4)+"px";v["radius-md"]=(rd.md!==undefined?rd.md:8)+"px";v["radius-lg"]=(rd.lg!==undefined?rd.lg:12)+"px";
+  var tr=traits||{},bshape=tr.button||(rd.md>=12?"rounded":"rounded");
+  v["btn-radius"]=bshape==="pill"?"999px":bshape==="square"?(rd.sm||2)+"px":v["radius-md"];v["card-radius"]=v["radius-lg"];v["tag-radius"]=tr.tag==="pill"?"999px":v["radius-sm"];
+  var sh={};m.shadows.forEach(function(s){sh[s.level]="0 "+s.y+"px "+s.blur+"px rgba(0,0,0,"+s.opacity+")"});
+  v["shadow-sm"]=sh.sm||sh.xs||"0 1px 2px rgba(0,0,0,.08)";v["shadow-md"]=sh.md||"0 4px 12px rgba(0,0,0,.1)";v["shadow-lg"]=sh.lg||sh.xl||"0 8px 24px rgba(0,0,0,.12)";
+  var sz={};m.sizes.forEach(function(s){sz[s.name.replace("size/","")]=s.px});
+  v["text-xs"]=(sz.xs||12)+"px";v["text-sm"]=(sz.sm||14)+"px";v["text-base"]=(sz.base||16)+"px";v["text-lg"]=(sz.lg||18)+"px";v["text-2xl"]=(sz["2xl"]||24)+"px";v["text-3xl"]=(sz["3xl"]||30)+"px";
+  var w={};m.weights.forEach(function(x){w[x.name]=x.w});
+  v["weight-medium"]=w.medium||500;v["weight-semibold"]=w.semibold||600;v["weight-bold"]=w.bold||700;
+  var pf=m.typefaces.filter(function(t){return t.role==="primary"})[0];v["font"]='"'+(pf?pf.font:"Inter")+'", system-ui, sans-serif';
+  var css=".ds-app{"+Object.keys(v).map(function(k){return"--ds-"+k+":"+v[k]+";"}).join("")+"}";
+  return{vars:v,css:css}}
 /* ---- mapping rules ---- */
 var STATUS={error:"danger",success:"success",warning:"warning",info:null};
 function mapColour(n){
@@ -150,7 +178,7 @@ function classify(name){
   if(/illustration|logo|icon|picture|mask group|banner images|overlay|^overlay$|bg banner|shield|number plate|car logo|mygig hero/i.test(n))return{kind:"asset",to:"Asset or product-specific graphic"};
   if(/card|quick action|quick-link|article-row|faq-item|contact|roadside|accident|e-card|documents|call support|email|locate branch|why use|feedback banner|resume quotes|new policy|policy|coverage|covers|drivers|domain|asset label|saved quote|active covers|product|marketing|need attention|need help|more actions|safety|v1 - product|desktop - titles|desktop - onboarding|onboarding|emergency|past policy|quick/i.test(n))return{kind:"card",to:"Card (compose from Card, List and Tag)"};
   return{kind:"other",to:"Review"}}
-function analyse(text){var m=parse(text),res=core(m),rp=repairTokens(m);rp.model.merged=true;var after=core(rp.model);res.repair=rp;res.after=after.score;res.afterCats=after.cats;res.repairedCss=repairedCss(rp.model);res.repairedMd=repairedMd(m,res,after,rp);return res}
+function analyse(text){var m=parse(text),res=core(m),rp=repairTokens(m);rp.model.merged=true;var after=core(rp.model);res.repair=rp;res.after=after.score;res.afterCats=after.cats;res.repairedCss=repairedCss(rp.model);res.bridge=function(tr){return dsBridge(rp.model,tr)};res.repairedMd=repairedMd(m,res,after,rp);return res}
 function core(m){
   var R=[],cats={};
   /* brand */
@@ -201,4 +229,4 @@ function core(m){
   var slug=kebab((m.title||"client").split(/\s*[—–:-]\s*/)[0].replace(/\b(saudi|portal|redesign|design|system|documentation)\b/gi,"")).replace(/-/g,"")||"client";var man=manifest(m,slug);
   var out={kind:"md",manifest:man,manifestJson:JSON.stringify(man,null,1),title:m.title,score:score,band:band,cats:cats,issues:issues,brand:brand,covered:4,total:4,md:L.join("\n")+"\n",aliasCss:compat,stats:{tokens:m.colours.length,components:comps.length,dupes:dupNames.length,bad:bad.length,mapped:rows.filter(function(r){return r.tok}).length,unmapped:rows.filter(function(r){return!r.tok}).length,gaps:kinds.gap.map(function(x){return x.name})},model:m};
   return out}
-return{analyse:analyse,parse:parse,manifest:manifest}})();
+return{analyse:analyse,parse:parse,manifest:manifest,bridge:dsBridge}})();
