@@ -3,9 +3,10 @@ var lastReport="";
 function impEsc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function impRun(text,isJson){
   var out=$("impOut"),r;
+  state.manifest=null;state.dsCss=null;state.dsBridge=null;state.traits=null;
   var fix,isMd=!isJson&&/^\s*#\s|\n\|[^\n]*\|\n\|[\s:|-]+\|/.test(text)&&!/[{};]\s*\n[^|]*[{};]/.test(text.slice(0,3000));
   try{if(isMd){r=TPMd.analyse(text);r.colours=r.model.colours;fix={css:"",stats:{}}}else{TPImport.setTokens(TPCSS);fix=TPImport.repair(text,isJson);r=fix.analysis}}catch(e){out.innerHTML='<div class="tp-alert tp-danger">'+ICON.err+'<div><span class="tp-alert-title">We could not read that file</span>Use a CSS file, a tokens JSON file or a markdown design-system file.</div></div>';return}
-  if(!r.colours.length&&!r.brand.primary){out.innerHTML='<div class="tp-alert tp-warning">'+ICON.warn+'<div><span class="tp-alert-title">No colours found</span>Check that the file has colours in it, or paste the CSS instead.</div></div>';return}
+  if(!r.colours.length&&!r.brand.primary){out.innerHTML='<div class="tp-alert tp-warning">'+ICON.warn+'<div><span class="tp-alert-title">No colours found</span>'+(isMd?'This markdown has no colour tables, so nothing was read and nothing was changed. The reader expects tables such as token and value, like a Figma export. A file that lists colours as bullet points is not supported yet. The brand colour, font and corners below were not changed by this file, so they still show whatever you had before.':'Check that the file has colours in it, or paste the CSS instead.')+'</div></div>';return}
   var after=null;try{if(!isMd)after=TPImport.analyse(TPCSS+'\n'+fix.css,false).score}catch(e){}
   lastReport=r.md;state.manifest=isMd?r.manifest:null;if(isMd){state.dsBridge=r.bridge;state.dsCss=r.bridge(state.traits||{}).css}else{state.dsBridge=null;state.dsCss=null;state.traits=null}var b=r.brand,set=[];
   if(b.primary){state.hex=b.primary;set.push((b.sure?"brand colour ":"likely brand colour ")+b.primary.toUpperCase()+(b.sure?" ("+b.primarySource.replace("variable named ","from ")+")":""))}
