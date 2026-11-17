@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Import, type Imported } from './components/Import'
 import { Preview } from './components/Preview'
+import { Design } from './components/Design'
 
 export default function App() {
   const [imported, setImported] = useState<Imported | null>(null)
@@ -17,6 +18,7 @@ export default function App() {
             <Preview varsCss={bridge.css} traits={imported.traits} font={imported.result.brand.font} />
           </section>
         )}
+        {bridge && imported && <Design manifest={imported.result.manifest} varsCss={bridge.css} traits={imported.traits} font={imported.result.brand.font} client={imported.result.manifest.client} />}
       </main>
     </div>
   )
