@@ -1,0 +1,57 @@
+# @tidepool/react
+
+Tidepool as React components. Names, variants and tokens match the Figma library. Styles come from the repo's `css/` folder, so plain HTML pages and React apps share one source.
+
+## Use it
+
+```tsx
+import { TidepoolProvider, TopBar, Page, Button, AddIcon } from '@tidepool/react';
+import '@tidepool/react/styles.css';
+
+<TidepoolProvider theme="system" layout="mobile">
+  <TopBar variant="flat" title="Tasks" />
+  <Page><Button leadingIcon={<AddIcon />}>Add task</Button></Page>
+</TidepoolProvider>
+```
+
+Load the fonts once in the page's `<head>`:
+
+```html
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fraunces:wght@600&family=JetBrains+Mono&display=swap">
+```
+
+The package is not on npm yet. Until it is, build it and install the file:
+
+```sh
+cd packages/react && npm install && npm run build && npm pack
+cd ../../../my-app && npm install ../tidepool-designsystem/packages/react/tidepool-react-0.1.0.tgz
+```
+
+## Conventions
+- `variant`, `color`, `size`, `status` use the Figma values. Figma's `state` is not a prop: hover, focus and pressed happen by themselves, `disabled` and `readOnly` are the HTML attributes.
+- Icon slots are `leadingIcon` and `trailingIcon`. They take Tidepool icons, any `@mui/icons-material` icon or your own svg.
+- Native fields (`Input`, `Textarea`, `DateField`, `Checkbox`, `Switch`) use the normal `onChange(event)`. Components that pick a value (`Select`, `Combobox`, `RadioGroup`, `Tabs`, `SegmentedControl`, `TabBar`, `Sidebar`) use `onValueChange(value)`. Set `value` to control them or `defaultValue` to let them keep their own state.
+- `useToast()` shows a toast: `toast({ message: 'Note deleted', actionLabel: 'Undo', onAction })`.
+- `brand="northlight"` applies `brands/northlight/tokens.css`. Every folder in `brands/` is bundled.
+- `tokens['space-4']` gives a token with autocomplete for layout styles.
+
+## Components
+- Actions: Button, IconButton, Menu, MenuItem
+- Forms: Input, Textarea, Select, Combobox, DateField, Checkbox, RadioGroup, Radio, Switch, SegmentedControl
+- Feedback: Alert, Toast (`useToast`), Dialog, Tooltip, Tag, Progress, EmptyState
+- Content: Card, Surface, List, ListItem, Table, TableFooter, Avatar, Stat, Trend, Days, Message, Rating, Divider, Text
+- Navigation and layout: TopBar, TabBar, Tabs, Sidebar, Breadcrumb, AppShell, PageHead, Toolbar, Grid, Page, Section, ActionBar
+- Charts: LineChart, BarChart, DonutChart, Sparkline, HeatMap, ChartLegend
+
+## Work on it
+| Command | Does |
+|---|---|
+| `npm run dev` | Docs site with live examples |
+| `npm test` | Behavior, accessibility and tokens compared with the Figma values in `test/figma-variables.json` |
+| `npm run build` | `dist/` with ES and CommonJS code, types and one stylesheet |
+| `npm run docs` | Docs site as one HTML file in `docs/dist` |
+
+Change a look in `css/components.css`, not here. To add an icon, add its Material name in `scripts/build-icons.mjs` and run it.
+
+## Not built
+Date ranges, multi-select and file upload. They are not in the Figma library either.
