@@ -31,6 +31,8 @@ jobs:
           cache: npm
           cache-dependency-path: packages/react/package-lock.json
       - run: npm ci
+      - name: Generate docs props (typecheck imports docs/props.json)
+        run: npm run props
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
