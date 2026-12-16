@@ -2,3 +2,5 @@ node_modules
 dist
 docs/dist
 docs/props.json
+storybook-static
+.storybook/generated
