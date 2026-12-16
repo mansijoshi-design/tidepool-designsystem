@@ -1,0 +1,208 @@
+/* Your design system, repaired onto Tidepool.
+   Load after css/tokens.css and your brand file (both come from the Brand Studio).
+   Values in your rules now use Tidepool tokens: colours by role, spacing on the 4px scale, three radii, three shadows.
+   Lines marked CHECK are guesses; confirm them with your designer. Class names are unchanged. */
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--foreground-default);
+  background: var(--background-default);
+}
+h1 {
+  font-size: 24px;
+  color: var(--foreground-default);
+}
+h2 {
+  font-size: 18px;
+}
+h3 {
+  font-size: 16px;
+  color: var(--foreground-default);
+}
+p {
+  font-size: 14px;
+  color: var(--foreground-subtle);
+}
+small {
+  font-size: 12px;
+  color: var(--foreground-subtle);
+}
+.btn {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--background-primary);
+  color: var(--foreground-on-emphasis);
+  border: 0;
+  font-size: 14px;
+}
+.btn:hover {
+  background: var(--background-primary-hover);
+}
+.button {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--background-primary);
+  color: var(--foreground-on-emphasis);
+  font-size: 16px;
+}
+.btn-primary {
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-sm);
+  background: var(--background-primary);
+  color: var(--foreground-on-emphasis);
+}
+.btn-secondary {
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-sm);
+  background: var(--background-recessed);
+  color: var(--foreground-subtle);
+}
+.btn-danger {
+  background: var(--background-danger);
+  color: var(--foreground-on-emphasis);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+}
+.btn-new {
+  background: var(--background-warning); /* CHECK: low-confidence mapping */
+  color: var(--foreground-on-emphasis);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-sm);
+}
+.input {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--foreground-default);
+  background: var(--background-default);
+}
+.form-field {
+  margin-bottom: var(--space-3);
+}
+.select {
+  padding: var(--space-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--background-default);
+}
+.card {
+  padding: var(--space-6);
+  border-radius: var(--radius-sm);
+  background: var(--background-default);
+  box-shadow: var(--shadow-sm);
+}
+.card2 {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--background-subtle);
+  box-shadow: var(--shadow-md);
+}
+.modal {
+  padding: var(--space-8);
+  border-radius: var(--radius-md);
+  background: var(--background-default);
+  box-shadow: var(--shadow-lg);
+}
+.badge {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--background-warning);
+  color: var(--foreground-on-emphasis);
+  font-size: 12px;
+}
+.badge-green {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--background-success);
+  color: var(--foreground-on-emphasis);
+  font-size: 12px;
+}
+.tag {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--background-primary);
+  color: var(--foreground-on-emphasis);
+  font-size: 12px;
+}
+.alert {
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--background-danger-subtle);
+  color: var(--foreground-danger);
+}
+.table {
+  width: 100%;
+  font-size: 14px;
+}
+.table td {
+  padding: var(--space-3) var(--space-3);
+  border-bottom: 1px solid var(--border-default);
+  color: var(--foreground-subtle);
+}
+.nav a {
+  padding: var(--space-3) var(--space-4);
+  color: var(--foreground-subtle);
+  font-size: 14px;
+}
+.nav a.active {
+  color: var(--foreground-primary);
+  background: var(--background-primary-subtle);
+}
+.dropdown {
+  padding: var(--space-2);
+  background: var(--background-default);
+  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-sm);
+}
+.tooltip {
+  padding: var(--space-1) var(--space-2);
+  background: var(--background-neutral);
+  color: var(--foreground-on-emphasis);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+}
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  background: var(--background-neutral);
+  color: var(--foreground-on-emphasis);
+}
+@media (max-width:600px) {
+.card {
+  padding: var(--space-4);
+}
+}
+@media (max-width:600px) {
+.modal {
+  padding: var(--space-5);
+}
+}
+
+/* Legacy variable names, for code outside this file that still uses them. */
+:root,[data-theme]{
+  --blue: var(--background-primary); /* CHECK: also used as fg (foreground-primary) */
+  --blue2: var(--background-primary);
+  --blue-dark: var(--background-primary); /* CHECK: not used in any rule; guessed from hue and lightness */
+  --light-blue: var(--background-primary);
+  --brand: var(--background-primary); /* CHECK: also used as fg (foreground-primary) */
+  --red: var(--background-danger); /* CHECK: not used in any rule; guessed from hue and lightness */
+  --red2: var(--background-danger);
+  --green: var(--background-success);
+  --orange: var(--background-warning); /* CHECK: warning colour used as a button fill */
+  --yellow: var(--background-warning);
+  --grey1: var(--background-subtle);
+  --grey2: var(--background-subtle); /* CHECK: not used in any rule; guessed from hue and lightness */
+  --grey3: var(--background-recessed);
+  --grey4: var(--foreground-subtle); /* CHECK: also used as bg (background-neutral) */
+  --grey5: var(--border-default);
+  --text-grey: var(--foreground-subtle);
+  --dark: var(--foreground-default);
+  --white: var(--foreground-on-emphasis); /* CHECK: also used as bg (background-default) */
+  --offwhite: var(--background-default);
+  --pad-small: var(--space-2); /* 6px becomes 8px */
+  --pad-med: var(--space-3); /* 11px becomes 12px */
+  --pad-large: var(--space-5); /* 18px becomes 20px */
+}
