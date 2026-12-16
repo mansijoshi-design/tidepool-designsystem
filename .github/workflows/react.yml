@@ -1,0 +1,67 @@
+name: React package
+
+# Pull requests that touch the React package or the CSS it is built from are
+# type-checked, tested and built. Pushing a tag named react-v<version> also packs
+# @tidepool/react and attaches the .tgz to a GitHub Release (no registry needed).
+on:
+  pull_request:
+    paths:
+      - "packages/react/**"
+      - "css/**"
+      - "brands/**"
+      - ".github/workflows/react.yml"
+  push:
+    tags:
+      - "react-v*"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/react
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: packages/react/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/react-v')
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: packages/react
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: packages/react/package-lock.json
+      - run: npm ci
+      - name: Tag must match package.json version
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "${GITHUB_REF_NAME}" != "react-v${version}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match package.json version ${version}" >&2
+            exit 1
+          fi
+      - run: npm run build
+      - run: npm pack
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" ./*.tgz --title "@tidepool/react ${GITHUB_REF_NAME#react-v}" --generate-notes
