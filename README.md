@@ -3,6 +3,7 @@
 A calm, contrast-checked design system: teal-led, warm neutrals, soft corners. Light and Dark themes.
 
 - `css/tokens.css` and `css/components.css`: the stylesheets. Start with `css/README.md`.
+- `packages/react`: the same system as React components with TypeScript props. Start with its `README.md`.
 - `AGENTS.md`: rules for AI agents (Claude Code reads this automatically). Read it before writing UI.
 - `components.md`, `patterns.md`, `foundations.md`, `theming.md`: props, patterns, type and spacing, themes.
 - `components/*/README.md`: per-component guidance.
