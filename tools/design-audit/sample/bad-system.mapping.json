@@ -1,0 +1,731 @@
+{
+  "file": "sample/bad-system.css",
+  "colours": [
+    {
+      "color": "#ffffff",
+      "vars": [
+        "--white"
+      ],
+      "uses": {
+        "bg": 5,
+        "fg": 10
+      },
+      "tokens": {
+        "fg": "foreground-on-emphasis",
+        "bg": "background-default"
+      },
+      "confidence": "high",
+      "note": "",
+      "hue_class": "neutral"
+    },
+    {
+      "color": "#1a73e8",
+      "vars": [
+        "--blue",
+        "--brand"
+      ],
+      "uses": {
+        "bg": 2,
+        "fg": 1
+      },
+      "tokens": {
+        "fg": "foreground-primary",
+        "bg": "background-primary"
+      },
+      "confidence": "high",
+      "note": "",
+      "hue_class": "primary"
+    },
+    {
+      "color": "#202124",
+      "vars": [
+        "--dark"
+      ],
+      "uses": {
+        "fg": 2
+      },
+      "tokens": {
+        "fg": "foreground-default"
+      },
+      "confidence": "medium",
+      "note": "",
+      "hue_class": "neutral"
+    },
+    {
+      "color": "#80868b",
+      "vars": [
+        "--text-grey"
+      ],
+      "uses": {
+        "fg": 2
+      },
+      "tokens": {
+        "fg": "foreground-subtle"
+      },
+      "confidence": "medium",
+      "note": "",
+      "hue_class": "neutral"
+    },
+    {
+      "color": "#1b74e9",
+      "vars": [
+        "--blue2"
+      ],
+      "uses": {
+        "bg": 1
+      },
+      "tokens": {
+        "bg": "background-primary"
+      },
+      "confidence": "high",
+      "note": "",
+      "hue_class": "primary",
+      "merged_into": "#1a73e8"
+    },
+    {
+      "color": "#dadce0",
+      "vars": [
+        "--grey3"
+      ],
+      "uses": {
+        "bg": 1
+      },
+      "tokens": {
+        "bg": "background-recessed"
+      },
+      "confidence": "medium",
+      "note": "",
+      "hue_class": "neutral"
+    },
+    {
+      "color": "#9aa0a6",
+      "vars": [
+        "--grey4"
+      ],
+      "uses": {
+        "fg": 1,
+        "bg": 1
+      },
+      "tokens": {
+        "fg": "foreground-subtle",
+        "bg": "background-neutral-active"
+      },
+      "confidence": "medium",
+      "note": "",
+      "hue_class": "neutral"
+    },
+    {
+      "color": "#e0392d",
+      "vars": [
+        "--red2"
+      ],
+      "uses": {
+        "bg": 1
+      },
+      "tokens": {
+        "bg": "background-danger"
+      },
+      "confidence": "high",
+      "note": "",
+      "hue_class": "danger"
+    },
+    {
+      "color": "#f9ab00",
+      "vars": [
+        "--orange"
+      ],
+      "uses": {
+        "bg": 1
+      },
+      "tokens": {
+        "bg": "background-warning"
+      },
+      "confidence": "low",
+      "note": "warning colour used as a button fill; Tidepool keeps warning for alerts and uses one primary button",
+      "hue_class": "warning"
+    },
+    {
+      "color": "#333333",
+      "vars": [],
+      "uses": {
+        "fg": 1
+      },
+      "tokens": {
+        "fg": "foreground-default"
+      },
+      "confidence": "medium",
+      "note": "",
+      "hue_class": "neutral"
+    },
+    {
+      "color": "#9e9e9e",
+      "vars": [],
+      "uses": {
+        "fg": 1
+      },
+      "tokens": {
+        "fg": "foreground-subtle"
+      },
+      "confidence": "medium",
+      "note": "",
+      "hue_class": "neutral",
+      "merged_into": "#9aa0a6"
+    },
+    {
+      "color": "#1765cc",
+      "vars": [],
+      "uses": {
+        "hover": 1
+      },
+      "tokens": {
+        "hover": "background-primary-hover"
+      },
+      "confidence": "medium",
+      "note": "",
+      "hue_class": "primary"
+    },
+    {
+      "color": "#cccccc",
+      "vars": [],
+      "uses": {
+        "bd": 1
+      },
+      "tokens": {
+        "bd": "border-default"
+      },
+      "confidence": "medium",
+      "note": "",
+      "hue_class": "neutral"
+    },
+    {
+      "color": "#555555",
+      "vars": [],
+      "uses": {
+        "fg": 1
+      },
+      "tokens": {
+        "fg": "foreground-default"
+      },
+      "confidence": "medium",
+      "note": "",
+      "hue_class": "neutral"
+    },
+    {
+      "color": "#bdc1c6",
+      "vars": [
+        "--grey5"
+      ],
+      "uses": {
+        "bd": 1
+      },
+      "tokens": {
+        "bd": "border-default"
+      },
+      "confidence": "medium",
+      "note": "",
+      "hue_class": "neutral"
+    },
+    {
+      "color": "#fafafa",
+      "vars": [
+        "--offwhite"
+      ],
+      "uses": {
+        "bg": 1
+      },
+      "tokens": {
+        "bg": "background-default"
+      },
+      "confidence": "high",
+      "note": "",
+      "hue_class": "neutral",
+      "merged_into": "#ffffff"
+    },
+    {
+      "color": "#f1f3f4",
+      "vars": [
+        "--grey1"
+      ],
+      "uses": {
+        "bg": 1
+      },
+      "tokens": {
+        "bg": "background-subtle"
+      },
+      "confidence": "high",
+      "note": "",
+      "hue_class": "neutral"
+    },
+    {
+      "color": "#fbbc04",
+      "vars": [
+        "--yellow"
+      ],
+      "uses": {
+        "bg": 1
+      },
+      "tokens": {
+        "bg": "background-warning"
+      },
+      "confidence": "high",
+      "note": "",
+      "hue_class": "warning"
+    },
+    {
+      "color": "#1e8e3e",
+      "vars": [
+        "--green"
+      ],
+      "uses": {
+        "bg": 1
+      },
+      "tokens": {
+        "bg": "background-success"
+      },
+      "confidence": "high",
+      "note": "",
+      "hue_class": "success"
+    },
+    {
+      "color": "#8ab4f8",
+      "vars": [
+        "--light-blue"
+      ],
+      "uses": {
+        "bg": 1
+      },
+      "tokens": {
+        "bg": "background-primary"
+      },
+      "confidence": "medium",
+      "note": "",
+      "hue_class": "primary"
+    },
+    {
+      "color": "#fdecea",
+      "vars": [],
+      "uses": {
+        "bg": 1
+      },
+      "tokens": {
+        "bg": "background-danger-subtle"
+      },
+      "confidence": "medium",
+      "note": "",
+      "hue_class": "danger"
+    },
+    {
+      "color": "#f44336",
+      "vars": [],
+      "uses": {
+        "fg": 1
+      },
+      "tokens": {
+        "fg": "foreground-danger"
+      },
+      "confidence": "high",
+      "note": "",
+      "hue_class": "danger"
+    },
+    {
+      "color": "#e0e0e0",
+      "vars": [],
+      "uses": {
+        "bd": 1
+      },
+      "tokens": {
+        "bd": "border-default"
+      },
+      "confidence": "medium",
+      "note": "",
+      "hue_class": "neutral"
+    },
+    {
+      "color": "#5f6368",
+      "vars": [],
+      "uses": {
+        "fg": 1
+      },
+      "tokens": {
+        "fg": "foreground-subtle"
+      },
+      "confidence": "medium",
+      "note": "",
+      "hue_class": "neutral"
+    },
+    {
+      "color": "#e8f0fe",
+      "vars": [],
+      "uses": {
+        "bg": 1
+      },
+      "tokens": {
+        "bg": "background-primary-subtle"
+      },
+      "confidence": "medium",
+      "note": "",
+      "hue_class": "primary"
+    },
+    {
+      "color": "#616161",
+      "vars": [],
+      "uses": {
+        "bg": 1
+      },
+      "tokens": {
+        "bg": "background-neutral-active"
+      },
+      "confidence": "medium",
+      "note": "",
+      "hue_class": "neutral"
+    }
+  ],
+  "spacing": [
+    {
+      "client": "2px",
+      "tidepool": "space-1",
+      "px": 4,
+      "shift": "+2px",
+      "count": 1
+    },
+    {
+      "client": "3px",
+      "tidepool": "space-1",
+      "px": 4,
+      "shift": "+1px",
+      "count": 1
+    },
+    {
+      "client": "4px",
+      "tidepool": "space-1",
+      "px": 4,
+      "shift": "+0px",
+      "count": 1
+    },
+    {
+      "client": "5px",
+      "tidepool": "space-1",
+      "px": 4,
+      "shift": "-1px",
+      "count": 1
+    },
+    {
+      "client": "7px",
+      "tidepool": "space-2",
+      "px": 8,
+      "shift": "+1px",
+      "count": 2
+    },
+    {
+      "client": "8px",
+      "tidepool": "space-2",
+      "px": 8,
+      "shift": "+0px",
+      "count": 4
+    },
+    {
+      "client": "9px",
+      "tidepool": "space-2",
+      "px": 8,
+      "shift": "-1px",
+      "count": 4
+    },
+    {
+      "client": "10px",
+      "tidepool": "space-2",
+      "px": 8,
+      "shift": "-2px",
+      "count": 5
+    },
+    {
+      "client": "12px",
+      "tidepool": "space-3",
+      "px": 12,
+      "shift": "+0px",
+      "count": 2
+    },
+    {
+      "client": "13px",
+      "tidepool": "space-3",
+      "px": 12,
+      "shift": "-1px",
+      "count": 1
+    },
+    {
+      "client": "14px",
+      "tidepool": "space-3",
+      "px": 12,
+      "shift": "-2px",
+      "count": 3
+    },
+    {
+      "client": "15px",
+      "tidepool": "space-4",
+      "px": 16,
+      "shift": "+1px",
+      "count": 2
+    },
+    {
+      "client": "16px",
+      "tidepool": "space-4",
+      "px": 16,
+      "shift": "+0px",
+      "count": 1
+    },
+    {
+      "client": "17px",
+      "tidepool": "space-4",
+      "px": 16,
+      "shift": "-1px",
+      "count": 1
+    },
+    {
+      "client": "19px",
+      "tidepool": "space-5",
+      "px": 20,
+      "shift": "+1px",
+      "count": 1
+    },
+    {
+      "client": "20px",
+      "tidepool": "space-5",
+      "px": 20,
+      "shift": "+0px",
+      "count": 2
+    },
+    {
+      "client": "22px",
+      "tidepool": "space-5",
+      "px": 20,
+      "shift": "-2px",
+      "count": 2
+    },
+    {
+      "client": "30px",
+      "tidepool": "space-8",
+      "px": 32,
+      "shift": "+2px",
+      "count": 1
+    }
+  ],
+  "radius": [
+    {
+      "client": "2px",
+      "tidepool": "radius-sm",
+      "count": 2
+    },
+    {
+      "client": "3px",
+      "tidepool": "radius-sm",
+      "count": 3
+    },
+    {
+      "client": "4px",
+      "tidepool": "radius-sm",
+      "count": 5
+    },
+    {
+      "client": "5px",
+      "tidepool": "radius-sm",
+      "count": 1
+    },
+    {
+      "client": "6px",
+      "tidepool": "radius-sm",
+      "count": 1
+    },
+    {
+      "client": "8px",
+      "tidepool": "radius-sm",
+      "count": 1
+    },
+    {
+      "client": "10px",
+      "tidepool": "radius-md",
+      "count": 2
+    },
+    {
+      "client": "12px",
+      "tidepool": "radius-md",
+      "count": 2
+    },
+    {
+      "client": "999px",
+      "tidepool": "radius-pill",
+      "count": 1
+    }
+  ],
+  "type": [
+    {
+      "client": "11px",
+      "tidepool": "12px step",
+      "count": 2
+    },
+    {
+      "client": "12px",
+      "tidepool": "12px step",
+      "count": 3
+    },
+    {
+      "client": "13px",
+      "tidepool": "12px step",
+      "count": 2
+    },
+    {
+      "client": "14px",
+      "tidepool": "14px step",
+      "count": 4
+    },
+    {
+      "client": "15px",
+      "tidepool": "14px step",
+      "count": 1
+    },
+    {
+      "client": "19px",
+      "tidepool": "18px step",
+      "count": 1
+    },
+    {
+      "client": "23px",
+      "tidepool": "24px step",
+      "count": 1
+    },
+    {
+      "client": "28px",
+      "tidepool": "24px step",
+      "count": 1
+    }
+  ],
+  "shadows": [
+    {
+      "client": "0 1px 3px rgba(0,0,0,.2)",
+      "tidepool": "shadow-sm",
+      "count": 1
+    },
+    {
+      "client": "0 2px 8px rgba(0,0,0,.25)",
+      "tidepool": "shadow-md",
+      "count": 1
+    },
+    {
+      "client": "0 10px 40px rgba(0,0,0,.4)",
+      "tidepool": "shadow-lg",
+      "count": 1
+    },
+    {
+      "client": "0 4px 12px rgba(0,0,0,.3)",
+      "tidepool": "shadow-md",
+      "count": 1
+    }
+  ],
+  "components": [
+    {
+      "client": ".btn",
+      "tidepool": "Button variant=primary (same job as the other plain buttons; one primary per view)"
+    },
+    {
+      "client": ".btn-danger",
+      "tidepool": "Button variant=primary color=danger (final destructive step only)"
+    },
+    {
+      "client": ".btn-new",
+      "tidepool": "Button variant=primary (same job as the other plain buttons; one primary per view)"
+    },
+    {
+      "client": ".btn-primary",
+      "tidepool": "Button variant=primary"
+    },
+    {
+      "client": ".btn-secondary",
+      "tidepool": "Button variant=outlined"
+    },
+    {
+      "client": ".button",
+      "tidepool": "Button variant=primary (same job as the other plain buttons; one primary per view)"
+    },
+    {
+      "client": ".card",
+      "tidepool": "Card (one component; use the raised variant)"
+    },
+    {
+      "client": ".card2",
+      "tidepool": "Card (one component; use the raised variant)"
+    },
+    {
+      "client": ".badge",
+      "tidepool": "Tag (status tags use status colour plus a word or icon)"
+    },
+    {
+      "client": ".badge-green",
+      "tidepool": "Tag (status tags use status colour plus a word or icon)"
+    },
+    {
+      "client": ".tag",
+      "tidepool": "Tag (status tags use status colour plus a word or icon)"
+    },
+    {
+      "client": ".form-field",
+      "tidepool": "Input"
+    },
+    {
+      "client": ".input",
+      "tidepool": "Input"
+    },
+    {
+      "client": ".select",
+      "tidepool": "Select"
+    },
+    {
+      "client": ".modal",
+      "tidepool": "Dialog"
+    },
+    {
+      "client": ".alert",
+      "tidepool": "Alert"
+    },
+    {
+      "client": ".table",
+      "tidepool": "Table"
+    },
+    {
+      "client": ".dropdown",
+      "tidepool": "Menu"
+    },
+    {
+      "client": ".tooltip",
+      "tidepool": "Tooltip"
+    },
+    {
+      "client": ".avatar",
+      "tidepool": "Avatar"
+    }
+  ],
+  "missing_components": [
+    "Checkbox",
+    "Radio",
+    "Switch",
+    "Tabs",
+    "Toast",
+    "Progress",
+    "Breadcrumb",
+    "Sidebar",
+    "Empty state",
+    "Pagination",
+    "Top bar",
+    "Divider"
+  ],
+  "brand_inputs": {
+    "primary": "#1a73e8",
+    "primary_source": "variable named --brand",
+    "secondary": null,
+    "font_sans": null,
+    "font_note": "Client body font is Arial, Helvetica, sans-serif",
+    "radius": {
+      "sm": 2.0,
+      "md": 6.0,
+      "lg": 12.0
+    },
+    "note": "Enter these in the Brand Studio; it derives hover, active and subtle shades and checks contrast in Light and Dark."
+  }
+}
