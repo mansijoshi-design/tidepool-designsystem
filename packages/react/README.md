@@ -51,6 +51,12 @@ cd ../../../my-app && npm install ../tidepool-designsystem/packages/react/tidepo
 - Navigation and layout: TopBar, TabBar, Tabs, Sidebar, Breadcrumb, AppShell, PageHead, Toolbar, Grid, Page, Section, ActionBar
 - Charts: LineChart, BarChart, DonutChart, Sparkline, HeatMap, ChartLegend
 
+## Storybook
+```sh
+cd packages/react && npm install && npm run storybook
+```
+Opens on http://localhost:6006. The toolbar switches Light/Dark and the Tidepool/Northlight brand. Every example in `docs/examples.tsx` is a story, grouped like the docs, with the source to copy and a props table. Stories are generated from that file by `scripts/build-stories.mjs`, so they cannot drift from the docs: add an example there and it appears. The **Playground** group has hand-written stories with live controls (`stories/Playground.stories.tsx`). `npm run build-storybook` makes a static site in `storybook-static`.
+
 ## Work on it
 | Command | Does |
 |---|---|
@@ -58,6 +64,8 @@ cd ../../../my-app && npm install ../tidepool-designsystem/packages/react/tidepo
 | `npm test` | Behavior, accessibility and tokens compared with the Figma values in `test/figma-variables.json` |
 | `npm run build` | `dist/` with ES and CommonJS code, types and one stylesheet |
 | `npm run docs` | Docs site as one HTML file in `docs/dist` |
+| `npm run storybook` | Storybook on port 6006 |
+| `npm run build-storybook` | Static Storybook in `storybook-static` |
 
 Change a look in `css/components.css`, not here. To add an icon, add its Material name in `scripts/build-icons.mjs` and run it.
 
