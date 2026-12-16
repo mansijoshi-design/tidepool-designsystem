@@ -8,6 +8,11 @@ Read this before writing UI. Tokens live in `tokens.light.dtcg.json` / `tokens.d
 - No pixel values outside the `space-*` and `radius-*` scales. No one-off shadows; use `shadow-sm|md|lg`.
 - Secondary hues (violet, magenta, coral, olive, cobalt) are for tags and charts only, never buttons or alerts.
 
+## Build with React
+- In a React app, use the components in `packages/react` (`@tidepool/react`), not the raw classes. Setup and the component list are in `packages/react/README.md`; exact props are the TypeScript types in `packages/react/src/components`.
+- Wrap the app once in `TidepoolProvider` (`theme`, `brand`, `layout`) and import `@tidepool/react/styles.css`. Do not add `className` or `style` to change how a component looks; `style` is for placement only.
+- React components render the same `tp-*` classes, so a style change belongs in `css/components.css`, once, for both.
+
 ## Build with the CSS
 - Link `css/tokens.css` and `css/components.css`, set `data-theme` on `<body>`, and wrap the app in `class="tp-app"`. Use the `tp-*` classes from `css/README.md`; never copy CSS out of previews and never write one-off component styles.
 - If the design needs something the library lacks, say so in your answer instead of improvising silently.
