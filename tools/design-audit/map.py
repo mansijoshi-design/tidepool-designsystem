@@ -65,12 +65,34 @@ def map_all(path):
             rgb=A.parse_color(lit)
             if rgb: var_by_rgb[rgb].add(k)
     # --- brand primary: role-named variable first, else most-used chromatic button fill ---
-    primary=None; why=""
+    cands=[]
+    def add(rgb,score,reason):
+        for c in cands:
+            if A.dE(c[0],rgb)<0.02:
+                if score>c[1]: c[1],c[2]=score,reason
+                return
+        cands.append([rgb,score,reason])
     for rgb,vs in var_by_rgb.items():
-        if any(re.search(r"brand|primary",k) for k in vs) and hue_class(rgb)[0]!="neutral": primary=rgb;why="variable named "+sorted(k for k in vs if re.search(r"brand|primary",k))[0];break
-    if not primary:
-        cands=[(c["button"],r) for r,c in use.items() if c["button"] and hue_class(r)[0] not in("neutral",)]
-        if cands: primary=max(cands)[1];why="most-used button fill"
+        L,_,_,_=0,0,0,0
+        cls,L,C,h=hue_class(rgb)
+        if cls=="neutral": continue
+        for k in vs:
+            w=re.split(r"[-_]",k[2:].lower()); sc=0
+            if any(x in("primary","brand") for x in w): sc+=3
+            elif any(x in("accent","main") for x in w): sc+=1
+            else: continue
+            if any(re.fullmatch(r"hover|active|focus|disabled|light|lighter|dark|darker|subtle|tint|shade|on|text|contrast|border|outline|container|fixed|variant",x) for x in w): sc-=4
+            nums=[int(x) for x in w if x.isdigit()]
+            if nums and not (400<=nums[0]<=600): sc-=3
+            if L>0.92 or L<0.2: sc-=3
+            u=use.get(rgb)
+            if u and u["button"]: sc+=1
+            if u and u["bg"]: sc+=1
+            add(rgb,sc,"variable named "+k)
+    for rgb,c in use.items():
+        if c["button"] and hue_class(rgb)[0]!="neutral": add(rgb,c["button"],"most-used button fill")
+    cands.sort(key=lambda c:-c[1])
+    primary=cands[0][0] if cands else None; why=cands[0][2] if cands else ""
     colours=[]
     prim_hue=hue_class(primary)[3] if primary else None
     SLOTS={"violet":300,"magenta":350,"cobalt":262,"coral":45,"olive":115}
@@ -158,7 +180,7 @@ def map_all(path):
     if fam:
         first=fam.split(",")[0].strip().strip("'\"")
         fontsans=None if first.lower() in("arial","helvetica","sans-serif","system-ui","inherit") else first
-    brand=dict(primary=hexs(primary) if primary else None,primary_source=why,
+    brand=dict(primary=hexs(primary) if primary else None,primary_source=why,candidates=[dict(hex=hexs(c[0]),reason=c[2]) for c in cands[:4]],
                secondary=hexs(secondary) if secondary else None,
                font_sans=fontsans,font_note=("Client body font is "+fam) if fam else "No body font found",
                radius=dict(zip(("sm","md","lg"),r3)) if r3 else None,
