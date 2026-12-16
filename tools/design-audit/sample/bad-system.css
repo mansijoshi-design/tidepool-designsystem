@@ -1,0 +1,34 @@
+/* "Acme" design system, v3 (final) (copy) -- deliberately messy sample for testing the audit */
+:root{
+  --blue:#1a73e8; --blue2:#1b74e9; --blue-dark:#0d47a1; --light-blue:#8ab4f8; --brand:#1a73e8;
+  --red:#d93025; --red2:#e0392d; --green:#1e8e3e; --orange:#f9ab00; --yellow:#fbbc04;
+  --grey1:#f1f3f4; --grey2:#f2f4f5; --grey3:#dadce0; --grey4:#9aa0a6; --grey5:#bdc1c6; --text-grey:#80868b;
+  --dark:#202124; --white:#fff; --offwhite:#fafafa;
+  --pad-small:6px; --pad-med:11px; --pad-large:18px;
+}
+body{font-family:Arial, Helvetica, sans-serif;font-size:14px;color:#202124;background:#fff}
+h1{font-size:28px;color:var(--dark)} h2{font-size:23px} h3{font-size:19px;color:#333}
+p{font-size:13px;color:var(--text-grey)} small{font-size:11px;color:#9e9e9e}
+.btn{padding:9px 17px;border-radius:3px;background:var(--blue);color:#fff;border:0;font-size:14px}
+.btn:hover{background:#1765cc}
+.button{padding:8px 15px;border-radius:5px;background:#1a73e8;color:#ffffff;font-size:15px}
+.btn-primary{padding:10px 20px;border-radius:4px;background:var(--blue2);color:var(--white)}
+.btn-secondary{padding:10px 20px;border-radius:4px;background:var(--grey3);color:var(--grey4)}
+.btn-danger{background:var(--red2);color:#fff;padding:7px 14px;border-radius:2px}
+.btn-new{background:var(--orange);color:#fff;padding:12px 22px;border-radius:8px}
+.input{padding:8px 10px;border:1px solid #ccc;border-radius:3px;font-size:14px;color:#555;background:#fff}
+.form-field{margin-bottom:13px}
+.select{padding:9px;border:1px solid var(--grey5);border-radius:4px;background:var(--offwhite)}
+.card{padding:22px;border-radius:6px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.card2{padding:15px;border-radius:10px;background:var(--grey1);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.modal{padding:30px;border-radius:12px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.badge{padding:2px 7px;border-radius:10px;background:var(--yellow);color:#fff;font-size:11px}
+.badge-green{padding:3px 8px;border-radius:12px;background:var(--green);color:#fff;font-size:12px}
+.tag{padding:4px 9px;border-radius:3px;background:var(--light-blue);color:var(--white);font-size:12px}
+.alert{padding:14px;border-radius:4px;background:#fdecea;color:#f44336}
+.table{width:100%;font-size:13px} .table td{padding:10px 12px;border-bottom:1px solid #e0e0e0;color:var(--text-grey)}
+.nav a{padding:10px 16px;color:#5f6368;font-size:14px} .nav a.active{color:var(--blue);background:#e8f0fe}
+.dropdown{padding:8px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3);border-radius:4px}
+.tooltip{padding:5px 9px;background:#616161;color:#fff;border-radius:2px;font-size:12px}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--grey4);color:#fff}
+@media (max-width:600px){.card{padding:14px}.modal{padding:19px}}

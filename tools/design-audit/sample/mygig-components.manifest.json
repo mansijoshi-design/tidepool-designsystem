@@ -1,0 +1,4650 @@
+{
+ "client": "mygig",
+ "note": "Use only components with status mapped or composed. review, gap and mapped-no-class need a designer first. Props are lowercase camelCase; a variant prop lists its allowed values.",
+ "counts": {
+  "composed": 44,
+  "asset": 16,
+  "review": 8,
+  "mapped": 25,
+  "mapped-no-class": 6,
+  "gap": 6,
+  "excluded": 5
+ },
+ "components": [
+  {
+   "name": "mygig-quick-actions",
+   "status": "composed",
+   "mixedVariants": [
+    "variant"
+   ],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "title": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Title"
+     ]
+    },
+    "subTitle": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Sub title"
+     ]
+    },
+    "showSubText": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Sub text"
+     ]
+    },
+    "icon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Instance"
+     ]
+    },
+    "variant": {
+     "type": "variant",
+     "values": [
+      "md-vertical",
+      "sm-vertical",
+      "horizontal",
+      "lg-vertical",
+      "lg-desktop",
+      "on-hover",
+      "mobile",
+      "motor",
+      "default",
+      "hover"
+     ],
+     "def": "md-vertical",
+     "from": [
+      "Type",
+      "Property 1"
+     ]
+    },
+    "description": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Description"
+     ]
+    },
+    "showDescription": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Description"
+     ]
+    },
+    "state": {
+     "type": "variant",
+     "values": [
+      "default",
+      "on-hover",
+      "hover"
+     ],
+     "def": "default",
+     "from": [
+      "State"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop",
+      "mobile",
+      "default"
+     ],
+     "def": "desktop",
+     "from": [
+      "Form"
+     ]
+    },
+    "showTitle": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Title"
+     ]
+    },
+    "showLabel": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Label"
+     ]
+    },
+    "label": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Label"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Quick Actions",
+    "Quick actions"
+   ],
+   "mergedFrom": 4,
+   "reviewValues": [],
+   "note": "Merged from 4 duplicate definitions; the variant list may mix different concerns (for example size and state). Split it before relying on it."
+  },
+  {
+   "name": "mygig-coverage",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "fill",
+      "empty"
+     ],
+     "def": "fill",
+     "from": [
+      "Property 1"
+     ]
+    }
+   },
+   "sourceNames": [
+    "coverage"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-saved-quote-card",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "unselected",
+      "selected",
+      "renewal-selected",
+      "renewal-unselected"
+     ],
+     "def": "selected",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Saved quote card"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-icon",
+   "status": "asset",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "size": {
+     "type": "variant",
+     "values": [
+      "md-24",
+      "md-32",
+      "md-16"
+     ],
+     "def": null,
+     "from": [
+      "Size"
+     ]
+    }
+   },
+   "sourceNames": [
+    "icon"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [
+    "24",
+    "32",
+    "16"
+   ],
+   "note": "Variant values with no meaning in the source (24, 32, 16) were left out. A designer names them, then this becomes usable."
+  },
+  {
+   "name": "mygig-drivers",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "male",
+      "female",
+      "lg-men",
+      "lg-women"
+     ],
+     "def": "male",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Drivers"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-policy-detail-header",
+   "status": "review",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "policy-header-plate"
+     ],
+     "def": "default",
+     "from": [
+      "Property 1"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Policy detail header"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [
+    "Variant3",
+    "Variant4"
+   ],
+   "note": "Variant values with no meaning in the source (Variant3, Variant4) were left out. A designer names them, then this becomes usable."
+  },
+  {
+   "name": "mygig-cat-claims",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Tabs",
+   "tidepoolClass": "tp-tabs",
+   "props": {
+    "icon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Instance"
+     ]
+    },
+    "text": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Text"
+     ]
+    },
+    "variant": {
+     "type": "variant",
+     "values": [
+      "selected",
+      "unselected"
+     ],
+     "def": "selected",
+     "from": [
+      "Property 1"
+     ]
+    }
+   },
+   "sourceNames": [
+    "cat-claims"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-progress-container",
+   "status": "review",
+   "mixedVariants": [],
+   "tidepool": "Progress",
+   "tidepoolClass": "tp-progress",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default"
+     ],
+     "def": "default",
+     "from": [
+      "Property 1"
+     ]
+    }
+   },
+   "sourceNames": [
+    "progress-container"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [
+    "Variant2",
+    "Variant3"
+   ],
+   "note": "Variant values with no meaning in the source (Variant2, Variant3) were left out. A designer names them, then this becomes usable."
+  },
+  {
+   "name": "mygig-covers",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "showLeadingIcon": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Leading Icon"
+     ]
+    },
+    "showTrailingIcon": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Trailing Icon"
+     ]
+    },
+    "showTitle": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Title"
+     ]
+    },
+    "showSubTitle": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Sub title"
+     ]
+    },
+    "title": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Title"
+     ]
+    },
+    "subTitle": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Sub Title"
+     ]
+    },
+    "showAmount": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Amount"
+     ]
+    },
+    "amount": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Amount"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Covers"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-domain-label",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "label": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Label"
+     ]
+    },
+    "showDomainIcon": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Domain Icon"
+     ]
+    },
+    "showLabel": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Label"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Domain Label"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-domain-label-badge",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "showBadge": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Badge"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Domain Label + Badge"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-asset-label-logo",
+   "status": "asset",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "assetName": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Asset Name"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Asset Label + Logo"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Asset or product graphic. Not generated from tokens."
+  },
+  {
+   "name": "mygig-domain-icon",
+   "status": "asset",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "motor",
+      "travel",
+      "health",
+      "home",
+      "pet"
+     ],
+     "def": "motor",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Domain Icon"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Asset or product graphic. Not generated from tokens."
+  },
+  {
+   "name": "mygig-illustrations",
+   "status": "asset",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "airplane",
+      "motor",
+      "e-card",
+      "accident",
+      "document",
+      "cancel-policy"
+     ],
+     "def": "motor",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "illustrations"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [
+    "Type7"
+   ],
+   "note": "Variant values with no meaning in the source (Type7) were left out. A designer names them, then this becomes usable."
+  },
+  {
+   "name": "mygig-menu-item",
+   "status": "mapped-no-class",
+   "mixedVariants": [],
+   "tidepool": "Menu item",
+   "tidepoolClass": null,
+   "props": {
+    "chechbox": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Chechbox"
+     ]
+    },
+    "state": {
+     "type": "variant",
+     "values": [
+      "on-hover",
+      "selected",
+      "default",
+      "on-hover-lg",
+      "selected-lg"
+     ],
+     "def": "on-hover",
+     "from": [
+      "State"
+     ]
+    },
+    "size": {
+     "type": "variant",
+     "values": [
+      "md",
+      "lg"
+     ],
+     "def": "md",
+     "from": [
+      "Size"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Menu Item"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Tidepool has this component but css/README.md lists no class for it yet."
+  },
+  {
+   "name": "mygig-lob-tabs",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Tabs",
+   "tidepoolClass": "tp-tabs",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "motor",
+      "travel",
+      "health"
+     ],
+     "def": "motor",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "LOB Tabs"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-policy-tabs",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Tabs",
+   "tidepoolClass": "tp-tabs",
+   "props": {
+    "selected": {
+     "type": "variant",
+     "values": [
+      "tab-1",
+      "tab-2",
+      "tab-3",
+      "tab-4"
+     ],
+     "def": "tab-1",
+     "from": [
+      "Selected"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Policy Tabs"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-profile-picture",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Avatar",
+   "tidepoolClass": "tp-avatar",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "customer",
+      "non-existing-customer",
+      "guest"
+     ],
+     "def": "customer",
+     "from": [
+      "Type"
+     ]
+    },
+    "size": {
+     "type": "variant",
+     "values": [
+      "md",
+      "lg",
+      "sm"
+     ],
+     "def": "md",
+     "from": [
+      "Size"
+     ]
+    }
+   },
+   "sourceNames": [
+    "profile picture"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-faq-item",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "title": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Title"
+     ]
+    },
+    "icon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Instance"
+     ]
+    },
+    "description": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Description"
+     ]
+    },
+    "variant": {
+     "type": "variant",
+     "values": [
+      "collapsed",
+      "expanded"
+     ],
+     "def": "collapsed",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "mobile",
+      "desktop"
+     ],
+     "def": "mobile",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "faq-item"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-stepper",
+   "status": "gap",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "text": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Text"
+     ]
+    },
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "unselected"
+     ],
+     "def": "default",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Stepper"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "No Tidepool equivalent. Add a Tidepool variant before generating with it."
+  },
+  {
+   "name": "mygig-checkbox",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Checkbox",
+   "tidepoolClass": "tp-choice tp-check",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "unchecked",
+      "checked"
+     ],
+     "def": "unchecked",
+     "from": [
+      "Type"
+     ]
+    },
+    "size": {
+     "type": "variant",
+     "values": [
+      "sm",
+      "md"
+     ],
+     "def": "md",
+     "from": [
+      "Size"
+     ]
+    },
+    "check": {
+     "type": "variant",
+     "values": [
+      "unchecked",
+      "checked",
+      "indeterminate"
+     ],
+     "def": "unchecked",
+     "from": [
+      "Check"
+     ]
+    },
+    "state": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover",
+      "disabled"
+     ],
+     "def": "default",
+     "from": [
+      "State"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Checkbox"
+   ],
+   "mergedFrom": 2,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-article-row",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "title": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Title"
+     ]
+    },
+    "description": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Description"
+     ]
+    },
+    "showDescription": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Description"
+     ]
+    },
+    "icon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Instance"
+     ]
+    },
+    "showTrailingIcon": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Trailing Icon"
+     ]
+    },
+    "showLeadingIcon": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Leading Icon"
+     ]
+    },
+    "leadingIcon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Leading Icon"
+     ]
+    }
+   },
+   "sourceNames": [
+    "article-row"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-toggle",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Switch",
+   "tidepoolClass": "tp-choice tp-switch",
+   "props": {
+    "toggle": {
+     "type": "variant",
+     "values": [
+      "off",
+      "on"
+     ],
+     "def": "on",
+     "from": [
+      "Toggle"
+     ]
+    },
+    "state": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover",
+      "disabled"
+     ],
+     "def": "default",
+     "from": [
+      "State"
+     ]
+    },
+    "size": {
+     "type": "variant",
+     "values": [
+      "sm",
+      "md"
+     ],
+     "def": "sm",
+     "from": [
+      "Size"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Toggle"
+   ],
+   "mergedFrom": 2,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-language-toggle",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Segmented control",
+   "tidepoolClass": "tp-segmented",
+   "props": {
+    "toggle": {
+     "type": "variant",
+     "values": [
+      "english",
+      "arabic"
+     ],
+     "def": "english",
+     "from": [
+      "Toggle"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Language toggle"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-filter-chips",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Segmented control",
+   "tidepoolClass": "tp-segmented",
+   "props": {
+    "leadingIcon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Leading Icon"
+     ]
+    },
+    "title": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Title"
+     ]
+    },
+    "showTitle": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Title"
+     ]
+    },
+    "showLeadingIcon": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Leading Icon"
+     ]
+    },
+    "showTrailingIcon": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Trailing Icon"
+     ]
+    },
+    "trailingIcon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Trailing Icon"
+     ]
+    },
+    "variant": {
+     "type": "variant",
+     "values": [
+      "unselected",
+      "selected"
+     ],
+     "def": "selected",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "filter-chips"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-progress-bar",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Progress",
+   "tidepoolClass": "tp-progress",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "expiring",
+      "expired"
+     ],
+     "def": "expiring",
+     "from": [
+      "Type"
+     ]
+    },
+    "lob": {
+     "type": "variant",
+     "values": [
+      "motor",
+      "travel"
+     ],
+     "def": "motor",
+     "from": [
+      "LOB"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop",
+      "mobile"
+     ],
+     "def": "mobile",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Progress bar"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-car-logo",
+   "status": "asset",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "24-with-bg",
+      "32-bg"
+     ],
+     "def": null,
+     "from": [
+      "type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "car logo"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [
+    "24",
+    "16",
+    "32"
+   ],
+   "note": "Variant values with no meaning in the source (24, 16, 32) were left out. A designer names them, then this becomes usable."
+  },
+  {
+   "name": "mygig-search-bar",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Input",
+   "tidepoolClass": "tp-field",
+   "props": {
+    "leadingIcon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Leading Icon"
+     ]
+    },
+    "showLeadingIcon": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Leading Icon"
+     ]
+    },
+    "trailingIcon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Trailing Icon"
+     ]
+    },
+    "showTrailingIcon": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Trailing Icon"
+     ]
+    },
+    "variant": {
+     "type": "variant",
+     "values": [
+      "md",
+      "lg"
+     ],
+     "def": "md",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Search Bar"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-pagination-label",
+   "status": "mapped-no-class",
+   "mixedVariants": [],
+   "tidepool": "Table footer",
+   "tidepoolClass": null,
+   "props": {
+    "pageNo": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Page no."
+     ]
+    },
+    "showPageNumber": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Page number"
+     ]
+    },
+    "variant": {
+     "type": "variant",
+     "values": [
+      "selected",
+      "unselected"
+     ],
+     "def": "selected",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "pagination label"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Tidepool has this component but css/README.md lists no class for it yet."
+  },
+  {
+   "name": "mygig-step-type",
+   "status": "gap",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "label": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Label"
+     ]
+    },
+    "variant": {
+     "type": "variant",
+     "values": [
+      "completed",
+      "pending"
+     ],
+     "def": "completed",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "step-type"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "No Tidepool equivalent. Add a Tidepool variant before generating with it."
+  },
+  {
+   "name": "mygig-status",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Tag",
+   "tidepoolClass": "tp-tag",
+   "props": {
+    "icon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Instance"
+     ]
+    },
+    "label": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Label"
+     ]
+    },
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "lg"
+     ],
+     "def": "default",
+     "from": [
+      "Property 1"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Status"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-tabs",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Tabs",
+   "tidepoolClass": "tp-tabs",
+   "props": {
+    "state": {
+     "type": "variant",
+     "values": [
+      "unselected",
+      "selected",
+      "pressed",
+      "on-hover"
+     ],
+     "def": "unselected",
+     "from": [
+      "State"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "mobile",
+      "desktop"
+     ],
+     "def": "mobile",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "tabs"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-component-3",
+   "status": "gap",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "pin",
+      "pin-highighted",
+      "cluster"
+     ],
+     "def": "pin",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Component 3"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "No Tidepool equivalent. Add a Tidepool variant before generating with it."
+  },
+  {
+   "name": "mygig-emergency-provider-s-detail",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "frame",
+      "provider-detail"
+     ],
+     "def": "frame",
+     "from": [
+      "Property 1"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Emergency - Provider's Detail"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-more-actions",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "text": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Text"
+     ]
+    },
+    "icon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Instance"
+     ]
+    },
+    "state": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover"
+     ],
+     "def": "default",
+     "from": [
+      "State"
+     ]
+    }
+   },
+   "sourceNames": [
+    "more actions"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-number-plate",
+   "status": "asset",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "b-w",
+      "colored",
+      "outline",
+      "no-bg"
+     ],
+     "def": "b-w",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Number Plate"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Asset or product graphic. Not generated from tokens."
+  },
+  {
+   "name": "mygig-shield",
+   "status": "asset",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "lg"
+     ],
+     "def": "default",
+     "from": [
+      "Property 1"
+     ]
+    }
+   },
+   "sourceNames": [
+    "shield"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Asset or product graphic. Not generated from tokens."
+  },
+  {
+   "name": "mygig-radio",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Radio",
+   "tidepoolClass": "tp-choice tp-radio",
+   "props": {
+    "value": {
+     "type": "variant",
+     "values": [
+      "default",
+      "checked"
+     ],
+     "def": "checked",
+     "from": [
+      "Value"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Radio"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-radio-field",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Radio",
+   "tidepoolClass": "tp-choice tp-radio",
+   "props": {
+    "showDescription": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Description"
+     ]
+    },
+    "label": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Label"
+     ]
+    },
+    "description": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Description"
+     ]
+    },
+    "showLabel": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Label"
+     ]
+    },
+    "state": {
+     "type": "variant",
+     "values": [
+      "default",
+      "disabled"
+     ],
+     "def": "default",
+     "from": [
+      "State"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Radio Field"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-past-policy",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "expanded",
+      "v2-collapsed"
+     ],
+     "def": "expanded",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "past policy"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-safety-instructions",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "expanded",
+      "collapsed"
+     ],
+     "def": "expanded",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop",
+      "mobile"
+     ],
+     "def": null,
+     "from": [
+      "name"
+     ]
+    }
+   },
+   "sourceNames": [
+    "safety-instructions - Desktop",
+    "safety-instructions - Mobile"
+   ],
+   "mergedFrom": 2,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-active-covers",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "collapsed",
+      "more",
+      "expanded"
+     ],
+     "def": "default",
+     "from": [
+      "Type"
+     ]
+    },
+    "showMainCover": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Main Cover"
+     ]
+    },
+    "coverName": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Cover Name"
+     ]
+    },
+    "showDropdownArrow": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Dropdown Arrow"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop",
+      "mobile"
+     ],
+     "def": "desktop",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Active Covers"
+   ],
+   "mergedFrom": 2,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-driver-cards",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "d1-collapsed",
+      "d1-expanded",
+      "d1-collapsable-cancel-policy",
+      "d1-expandable-cancel-policy",
+      "d2-collapsed",
+      "d2-expanded",
+      "d2-collapsable-cancel-policy",
+      "d2-expandable-cancel-policy"
+     ],
+     "def": "d1-collapsed",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "mobile"
+     ],
+     "def": null,
+     "from": [
+      "name"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Driver Cards - Mobile"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-driver-card",
+   "status": "review",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "state": {
+     "type": "variant",
+     "values": [
+      "expanded",
+      "collapsed"
+     ],
+     "def": "collapsed",
+     "from": [
+      "State"
+     ]
+    },
+    "variant": {
+     "type": "variant",
+     "values": [
+      "expired",
+      "active"
+     ],
+     "def": "active",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop"
+     ],
+     "def": null,
+     "from": [
+      "name"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Driver Card. - Desktop"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [
+    "D1",
+    "D2"
+   ],
+   "note": "Variant values with no meaning in the source (D1, D2) were left out. A designer names them, then this becomes usable."
+  },
+  {
+   "name": "mygig-card-dependent",
+   "status": "review",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "collapsed",
+      "expanded"
+     ],
+     "def": "collapsed",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop",
+      "mobile"
+     ],
+     "def": "desktop",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Card / Dependent"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [
+    "D1",
+    "D2"
+   ],
+   "note": "Variant values with no meaning in the source (D1, D2) were left out. A designer names them, then this becomes usable."
+  },
+  {
+   "name": "mygig-need-attention",
+   "status": "review",
+   "mixedVariants": [
+    "variant"
+   ],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "desktop",
+      "mobile",
+      "v1-hover",
+      "v2-hover"
+     ],
+     "def": "desktop",
+     "from": [
+      "Type",
+      "Property 1"
+     ]
+    },
+    "state": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover",
+      "pressed"
+     ],
+     "def": "default",
+     "from": [
+      "State"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Need attention"
+   ],
+   "mergedFrom": 2,
+   "reviewValues": [
+    "Variant4"
+   ],
+   "note": "Variant values with no meaning in the source (Variant4) were left out. A designer names them, then this becomes usable."
+  },
+  {
+   "name": "mygig-lob-illustration",
+   "status": "asset",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "health",
+      "home",
+      "travel"
+     ],
+     "def": "home",
+     "from": [
+      "Property 1"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "mobile"
+     ],
+     "def": null,
+     "from": [
+      "name"
+     ]
+    }
+   },
+   "sourceNames": [
+    "LOB illustration",
+    "LOB illustration - mobile"
+   ],
+   "mergedFrom": 2,
+   "reviewValues": [],
+   "note": "Asset or product graphic. Not generated from tokens."
+  },
+  {
+   "name": "mygig-why-use-my-gig",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover"
+     ],
+     "def": "default",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Why Use MyGIG"
+   ],
+   "mergedFrom": 2,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-portal-feedback-banner",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover"
+     ],
+     "def": "default",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Portal feedback Banner"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-resume-quotes",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover"
+     ],
+     "def": "default",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "resume quotes"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-annotation-card-header",
+   "status": "excluded",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "label": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Label"
+     ]
+    }
+   },
+   "sourceNames": [
+    "annotation / card / header"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Documentation artefact. Not generated."
+  },
+  {
+   "name": "mygig-annotation-flow-heading",
+   "status": "excluded",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "title": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Title"
+     ]
+    },
+    "inline": {
+     "type": "variant",
+     "values": [
+      "false",
+      "true"
+     ],
+     "def": "false",
+     "from": [
+      "Inline"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop"
+     ],
+     "def": "desktop",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "annotation / flow heading"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Documentation artefact. Not generated."
+  },
+  {
+   "name": "mygig-annotation-flow-badge",
+   "status": "excluded",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "label": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "--"
+     ]
+    },
+    "abc": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "abc"
+     ]
+    },
+    "variant": {
+     "type": "variant",
+     "values": [
+      "number",
+      "text"
+     ],
+     "def": "number",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "annotation / flow badge"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Documentation artefact. Not generated."
+  },
+  {
+   "name": "mygig-onboarding",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "health",
+      "motor",
+      "family"
+     ],
+     "def": "motor",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop"
+     ],
+     "def": null,
+     "from": [
+      "name"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Desktop - Onboarding",
+    "Onboarding"
+   ],
+   "mergedFrom": 2,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-onboarding-content",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "family-policy-content",
+      "health-policy-content",
+      "motor-policy-content"
+     ],
+     "def": "motor-policy-content",
+     "from": [
+      "Property 1"
+     ]
+    }
+   },
+   "sourceNames": [
+    "onboarding content"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-overlay",
+   "status": "asset",
+   "mixedVariants": [
+    "variant"
+   ],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "pattern",
+      "logo-pattern",
+      "bg-plain",
+      "one-logo-bg",
+      "mobile"
+     ],
+     "def": "default",
+     "from": [
+      "Property 1",
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Overlay",
+    "overlay"
+   ],
+   "mergedFrom": 2,
+   "reviewValues": [
+    "Variant2"
+   ],
+   "note": "Variant values with no meaning in the source (Variant2) were left out. A designer names them, then this becomes usable."
+  },
+  {
+   "name": "mygig-mygig-hero-section",
+   "status": "asset",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {},
+   "sourceNames": [
+    "mygig hero section"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [
+    "Group 781",
+    "Group 782",
+    "Group 783"
+   ],
+   "note": "Variant values with no meaning in the source (Group 781, Group 782, Group 783) were left out. A designer names them, then this becomes usable."
+  },
+  {
+   "name": "mygig-claim-card-rejected",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover",
+      "pressed"
+     ],
+     "def": "default",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "default",
+      "desktop",
+      "mobile"
+     ],
+     "def": "desktop",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "claim card-Rejected"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-claim-card-open",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover",
+      "pressed"
+     ],
+     "def": "default",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop",
+      "mobile"
+     ],
+     "def": "desktop",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "claim card-open"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-claim-card-resolved",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover",
+      "pressed"
+     ],
+     "def": "default",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop",
+      "mobile"
+     ],
+     "def": "desktop",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "claim card-resolved"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-new-policy",
+   "status": "review",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover",
+      "pressed"
+     ],
+     "def": "default",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop",
+      "mobile"
+     ],
+     "def": "desktop",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "new policy"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [
+    "v3"
+   ],
+   "note": "Variant values with no meaning in the source (v3) were left out. A designer names them, then this becomes usable."
+  },
+  {
+   "name": "mygig-policy-card",
+   "status": "composed",
+   "mixedVariants": [
+    "variant"
+   ],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover",
+      "expired",
+      "active"
+     ],
+     "def": "default",
+     "from": [
+      "Property 1",
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "default",
+      "desktop",
+      "mobile",
+      "mobile-2"
+     ],
+     "def": "desktop",
+     "from": [
+      "Form"
+     ]
+    },
+    "showNumberPlatw": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Number Platw"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Policy Card",
+    "Policy card",
+    "Policy Card - Mobile",
+    "Policy Card - Desktop"
+   ],
+   "mergedFrom": 5,
+   "reviewValues": [],
+   "note": "Merged from 5 duplicate definitions; the variant list may mix different concerns (for example size and state). Split it before relying on it."
+  },
+  {
+   "name": "mygig-quote-card-open",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "quoteType": {
+     "type": "variant",
+     "values": [
+      "active",
+      "expired"
+     ],
+     "def": "active",
+     "from": [
+      "Quote Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop",
+      "mobile"
+     ],
+     "def": "mobile",
+     "from": [
+      "Form"
+     ]
+    },
+    "animationType": {
+     "type": "variant",
+     "values": [
+      "default",
+      "pressed",
+      "hover"
+     ],
+     "def": "default",
+     "from": [
+      "Animation Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "quote card-open"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-marketing-card",
+   "status": "review",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "showBadge": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Badge"
+     ]
+    },
+    "variant": {
+     "type": "variant",
+     "values": [
+      "offers",
+      "motor-product-cards",
+      "health-product-card",
+      "family-porduct-card",
+      "travel-porduct-card",
+      "sm",
+      "bg",
+      "md",
+      "motor",
+      "health",
+      "family"
+     ],
+     "def": "offers",
+     "from": [
+      "Type"
+     ]
+    },
+    "description": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Description"
+     ]
+    },
+    "heading": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Heading"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "mobile"
+     ],
+     "def": null,
+     "from": [
+      "name"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Marketing Card - Mobile",
+    "Marketing Card"
+   ],
+   "mergedFrom": 3,
+   "reviewValues": [
+    "Type4"
+   ],
+   "note": "Variant values with no meaning in the source (Type4) were left out. A designer names them, then this becomes usable."
+  },
+  {
+   "name": "mygig-product-motor",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "showInsuranceType": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Insurance Type"
+     ]
+    },
+    "variant": {
+     "type": "variant",
+     "values": [
+      "motor",
+      "family",
+      "health"
+     ],
+     "def": "family",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Product-motor"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-card-products",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "showBadges": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Badges"
+     ]
+    },
+    "title": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Title"
+     ]
+    },
+    "subtitle": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Subtitle"
+     ]
+    },
+    "variant": {
+     "type": "variant",
+     "values": [
+      "hover",
+      "default",
+      "pressed"
+     ],
+     "def": "default",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop",
+      "mobile"
+     ],
+     "def": "desktop",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Card / Products"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-card-contact-card",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "contact-cta-banner",
+      "contact-details",
+      "quick-actions",
+      "support-channels"
+     ],
+     "def": "contact-details",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "mobile",
+      "desktop"
+     ],
+     "def": "mobile",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Cards/ Contact Card"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-right-sidebar",
+   "status": "mapped-no-class",
+   "mixedVariants": [],
+   "tidepool": "Sidebar",
+   "tidepoolClass": null,
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "motor",
+      "travel"
+     ],
+     "def": "motor",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop"
+     ],
+     "def": null,
+     "from": [
+      "name"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Desktop - Right Sidebar"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Tidepool has this component but css/README.md lists no class for it yet."
+  },
+  {
+   "name": "mygig-sidebar",
+   "status": "mapped-no-class",
+   "mixedVariants": [],
+   "tidepool": "Sidebar",
+   "tidepoolClass": null,
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "existing-user",
+      "guest",
+      "non-existing"
+     ],
+     "def": "existing-user",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "mobile"
+     ],
+     "def": null,
+     "from": [
+      "name"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Sidebar - Mobile"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Tidepool has this component but css/README.md lists no class for it yet."
+  },
+  {
+   "name": "mygig-header",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Top bar",
+   "tidepoolClass": "tp-topbar",
+   "props": {
+    "title": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Title"
+     ]
+    },
+    "showNotification": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Notification"
+     ]
+    },
+    "showHamburger": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Hamburger"
+     ]
+    },
+    "showCall": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Call"
+     ]
+    },
+    "showLanguage": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Language"
+     ]
+    },
+    "showLogo": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Logo"
+     ]
+    },
+    "showLeadingIcon": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Leading Icon"
+     ]
+    },
+    "showTrailingIcon": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Trailing Icon"
+     ]
+    },
+    "showTitle": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Title"
+     ]
+    },
+    "showLeadingIcon2": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Leading Icon2"
+     ]
+    },
+    "variant": {
+     "type": "variant",
+     "values": [
+      "logo-header",
+      "title-header",
+      "logo-only",
+      "dm",
+      "guest",
+      "hamburger-open"
+     ],
+     "def": "logo-header",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "mobile"
+     ],
+     "def": null,
+     "from": [
+      "name"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Mobile - Header"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-titles",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "title": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Title"
+     ]
+    },
+    "showTitle": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Title"
+     ]
+    },
+    "subTitle": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Sub Title"
+     ]
+    },
+    "showSubTitle": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Sub Title"
+     ]
+    },
+    "showButton": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Button"
+     ]
+    },
+    "leadingIcon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Leading Icon"
+     ]
+    },
+    "showTrailingIcon": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Trailing Icon"
+     ]
+    },
+    "showLeadingIcon": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Leading Icon"
+     ]
+    },
+    "trailingIcon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Trailing Icon"
+     ]
+    },
+    "showBadge": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Badge"
+     ]
+    },
+    "variant": {
+     "type": "variant",
+     "values": [
+      "lg",
+      "md",
+      "x-l"
+     ],
+     "def": "lg",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop"
+     ],
+     "def": null,
+     "from": [
+      "name"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Desktop - Titles"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-breadcrumb",
+   "status": "mapped-no-class",
+   "mixedVariants": [],
+   "tidepool": "Breadcrumb",
+   "tidepoolClass": null,
+   "props": {
+    "text": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Text"
+     ]
+    },
+    "showHome": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Home"
+     ]
+    },
+    "showMyPolicies": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show My Policies"
+     ]
+    },
+    "showToyotaCamry": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Toyota Camry"
+     ]
+    },
+    "showLink1": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show link 1"
+     ]
+    },
+    "showLink2": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show link 2"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop"
+     ],
+     "def": null,
+     "from": [
+      "name"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Desktop - Breadcrumb"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Tidepool has this component but css/README.md lists no class for it yet."
+  },
+  {
+   "name": "mygig-nav-menu-desktop",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Top bar",
+   "tidepoolClass": "tp-topbar",
+   "props": {
+    "label": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Label"
+     ]
+    },
+    "showIcons": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Icons"
+     ]
+    },
+    "showLabel": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Label"
+     ]
+    },
+    "showTrailingIcon": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Trailing Icon"
+     ]
+    },
+    "icon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Instance",
+      "Icons"
+     ]
+    },
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "no-icon",
+      "with-icon",
+      "selected",
+      "vertical-selected",
+      "vertical-unselected",
+      "on-hover",
+      "sm-submenu",
+      "sm-hover",
+      "unselected",
+      "hover"
+     ],
+     "def": "default",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Nav - Menu Desktop"
+   ],
+   "mergedFrom": 3,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-bottom-nav",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Tab bar",
+   "tidepoolClass": "tp-tabbar",
+   "props": {
+    "icon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Instance"
+     ]
+    },
+    "tab": {
+     "type": "variant",
+     "values": [
+      "home",
+      "policies",
+      "products",
+      "claims",
+      "emergency"
+     ],
+     "def": "home",
+     "from": [
+      "Tab"
+     ]
+    },
+    "state": {
+     "type": "variant",
+     "values": [
+      "non-existing-customer",
+      "existing-customer"
+     ],
+     "def": "existing-customer",
+     "from": [
+      "State"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Bottom nav"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-footer",
+   "status": "gap",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default"
+     ],
+     "def": "default",
+     "from": [
+      "Property 1"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Footer"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [
+    "2"
+   ],
+   "note": "Variant values with no meaning in the source (2) were left out. A designer names them, then this becomes usable."
+  },
+  {
+   "name": "mygig-navbar-icons",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Top bar",
+   "tidepoolClass": "tp-topbar",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "alerts-and-feedback",
+      "files",
+      "finance-and-e-commerce",
+      "general",
+      "security",
+      "shopping-cart"
+     ],
+     "def": "general",
+     "from": [
+      "Type"
+     ]
+    },
+    "state": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover",
+      "pressed"
+     ],
+     "def": "default",
+     "from": [
+      "State"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "mobile",
+      "desktop"
+     ],
+     "def": "desktop",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Navbar / Icons"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-illustrations-color",
+   "status": "asset",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "claims",
+      "documents",
+      "policy-management",
+      "renewal",
+      "get-quotes",
+      "customer-support"
+     ],
+     "def": "policy-management",
+     "from": [
+      "Type"
+     ]
+    },
+    "state": {
+     "type": "variant",
+     "values": [
+      "default",
+      "on-hover"
+     ],
+     "def": "default",
+     "from": [
+      "State"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop",
+      "mobile"
+     ],
+     "def": "desktop",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Illustrations - Color"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Asset or product graphic. Not generated from tokens."
+  },
+  {
+   "name": "mygig-quick-actions-illustrations",
+   "status": "asset",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "motor",
+      "location",
+      "policy",
+      "surplus-request",
+      "quotes",
+      "notifications",
+      "login",
+      "medical-provider",
+      "contact",
+      "customer-support",
+      "accident",
+      "secure-purchase",
+      "col-customer-suport",
+      "col-claims",
+      "driver"
+     ],
+     "def": "motor",
+     "from": [
+      "Type"
+     ]
+    },
+    "state": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover"
+     ],
+     "def": "default",
+     "from": [
+      "State"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop",
+      "mobile"
+     ],
+     "def": "desktop",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Quick actions Illustrations"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Asset or product graphic. Not generated from tokens."
+  },
+  {
+   "name": "mygig-roadside-hotline",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover"
+     ],
+     "def": "default",
+     "from": [
+      "Property 1"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Roadside hotline"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-contact-police",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover"
+     ],
+     "def": "default",
+     "from": [
+      "Property 1"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Contact Police"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-contact-najm",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover"
+     ],
+     "def": "default",
+     "from": [
+      "Property 1"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Contact Najm"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-accident-hotline",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover"
+     ],
+     "def": "default",
+     "from": [
+      "Property 1"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Accident Hotline"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-quick-link-card",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "branch-locator-hover",
+      "medical-providers",
+      "medical-providers-hover",
+      "claims",
+      "claims-hover",
+      "branch-locator"
+     ],
+     "def": "medical-providers",
+     "from": [
+      "Property 1"
+     ]
+    }
+   },
+   "sourceNames": [
+    "quick-link-card"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-call-support",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover"
+     ],
+     "def": "default",
+     "from": [
+      "Property 1"
+     ]
+    }
+   },
+   "sourceNames": [
+    "call support"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-email",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "email",
+      "email-hover"
+     ],
+     "def": "email",
+     "from": [
+      "Property 1"
+     ]
+    }
+   },
+   "sourceNames": [
+    "email"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-locate-branch",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "locate-branch",
+      "locate-branch-hover"
+     ],
+     "def": "locate-branch",
+     "from": [
+      "Property 1"
+     ]
+    }
+   },
+   "sourceNames": [
+    "locate branch"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-roadside",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover"
+     ],
+     "def": "default",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop",
+      "mobile"
+     ],
+     "def": "desktop",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Roadside"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-accident",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "quick-actions"
+     ],
+     "def": "default",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop",
+      "mobile"
+     ],
+     "def": "desktop",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Accident"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-e-card",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "hover",
+      "default"
+     ],
+     "def": "default",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop",
+      "mobile"
+     ],
+     "def": "desktop",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "E-card"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-documents",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover"
+     ],
+     "def": "default",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop",
+      "mobile"
+     ],
+     "def": "desktop",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Documents"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-pictures",
+   "status": "asset",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "family",
+      "motor",
+      "health"
+     ],
+     "def": "family",
+     "from": [
+      "Type"
+     ]
+    },
+    "state": {
+     "type": "variant",
+     "values": [
+      "default",
+      "on-hover"
+     ],
+     "def": "default",
+     "from": [
+      "State"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Pictures"
+   ],
+   "mergedFrom": 2,
+   "reviewValues": [],
+   "note": "Asset or product graphic. Not generated from tokens."
+  },
+  {
+   "name": "mygig-v1-product-section",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "title": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Title"
+     ]
+    },
+    "description": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Description"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "mobile",
+      "desktop"
+     ],
+     "def": "desktop",
+     "from": [
+      "Form"
+     ]
+    },
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover"
+     ],
+     "def": "default",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "V1 - product section"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-banner-images",
+   "status": "asset",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "dashboard-family",
+      "family-lg",
+      "family-sm",
+      "health-lg",
+      "motor-lg",
+      "sm-motor",
+      "dashboard-health"
+     ],
+     "def": null,
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Banner Images"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [
+    "1",
+    "2",
+    "3",
+    "Variant6",
+    "Type12"
+   ],
+   "note": "Variant values with no meaning in the source (1, 2, 3, Variant6, Type12) were left out. A designer names them, then this becomes usable."
+  },
+  {
+   "name": "mygig-mask-group",
+   "status": "asset",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "national-dat",
+      "motor"
+     ],
+     "def": "motor",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop",
+      "mobile"
+     ],
+     "def": "desktop",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Mask group"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Asset or product graphic. Not generated from tokens."
+  },
+  {
+   "name": "mygig-provider-map",
+   "status": "gap",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "state": {
+     "type": "variant",
+     "values": [
+      "zoomed-in",
+      "zoomed-out"
+     ],
+     "def": "zoomed-out",
+     "from": [
+      "State"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Provider Map"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "No Tidepool equivalent. Add a Tidepool variant before generating with it."
+  },
+  {
+   "name": "mygig-quote-card",
+   "status": "composed",
+   "mixedVariants": [
+    "variant"
+   ],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "default",
+      "expired",
+      "expiring",
+      "on-hover"
+     ],
+     "def": "default",
+     "from": [
+      "Type",
+      "Property 1"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "mobile",
+      "desktop"
+     ],
+     "def": null,
+     "from": [
+      "name"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Quote Card - Mobile",
+    "Quote Card - Desktop"
+   ],
+   "mergedFrom": 2,
+   "reviewValues": [],
+   "note": "Merged from 2 duplicate definitions; the variant list may mix different concerns (for example size and state). Split it before relying on it."
+  },
+  {
+   "name": "mygig-claim-card",
+   "status": "review",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "in-progress",
+      "resolved",
+      "rejected"
+     ],
+     "def": "in-progress",
+     "from": [
+      "Type"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "mobile",
+      "desktop"
+     ],
+     "def": null,
+     "from": [
+      "name"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Claim Card - Mobile",
+    "Claim Card - Desktop"
+   ],
+   "mergedFrom": 2,
+   "reviewValues": [
+    "Type3"
+   ],
+   "note": "Variant values with no meaning in the source (Type3) were left out. A designer names them, then this becomes usable."
+  },
+  {
+   "name": "mygig-status-check",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Tag",
+   "tidepoolClass": "tp-tag",
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "sm-done",
+      "md-done",
+      "sm-in-progress",
+      "md-in-progress",
+      "sm-in-complete",
+      "md-in-complete",
+      "sm-rejected",
+      "md-rejected"
+     ],
+     "def": "md-done",
+     "from": [
+      "Type"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Status check"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-carousel",
+   "status": "gap",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "variant": {
+     "type": "variant",
+     "values": [
+      "travel",
+      "home",
+      "health"
+     ],
+     "def": "home",
+     "from": [
+      "Property 1"
+     ]
+    }
+   },
+   "sourceNames": [
+    "carousel"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "No Tidepool equivalent. Add a Tidepool variant before generating with it."
+  },
+  {
+   "name": "mygig-bg-banner",
+   "status": "asset",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {
+    "size": {
+     "type": "variant",
+     "values": [
+      "lg",
+      "md",
+      "sm"
+     ],
+     "def": "lg",
+     "from": [
+      "Size"
+     ]
+    },
+    "form": {
+     "type": "variant",
+     "values": [
+      "desktop",
+      "mobile"
+     ],
+     "def": "desktop",
+     "from": [
+      "Form"
+     ]
+    }
+   },
+   "sourceNames": [
+    "bg banner"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Asset or product graphic. Not generated from tokens."
+  },
+  {
+   "name": "mygig-button",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Button",
+   "tidepoolClass": "tp-btn",
+   "props": {
+    "label": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Label"
+     ]
+    },
+    "leadingIcon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Leading Icon"
+     ]
+    },
+    "trailingIcon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Trailing Icon"
+     ]
+    },
+    "showLeadingIcon": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Leading Icon"
+     ]
+    },
+    "showTrailingIcon": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Trailing Icon"
+     ]
+    },
+    "style": {
+     "type": "variant",
+     "values": [
+      "primary",
+      "secondary",
+      "outline",
+      "ghost",
+      "outline-icon-only",
+      "secondary-icon-only",
+      "primary-icon-only",
+      "primary-hover-icon-only",
+      "secondary-hover-icon-only",
+      "outline-hover-icon-only",
+      "outline-disabled-icon-only",
+      "secondary-disabled-icon-only",
+      "primary-disabled-icon-only",
+      "lg-outline-icon-only",
+      "ghost-dm"
+     ],
+     "def": "primary",
+     "from": [
+      "Style"
+     ]
+    },
+    "size": {
+     "type": "variant",
+     "values": [
+      "sm",
+      "md",
+      "lg",
+      "xs"
+     ],
+     "def": "sm",
+     "from": [
+      "Size"
+     ]
+    },
+    "state": {
+     "type": "variant",
+     "values": [
+      "default",
+      "hover",
+      "disabled",
+      "pressed",
+      "default-gold",
+      "hover-gold"
+     ],
+     "def": "default",
+     "from": [
+      "State"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Button"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-input",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Input",
+   "tidepoolClass": "tp-field",
+   "props": {
+    "title": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Title"
+     ]
+    },
+    "placeholder": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Placeholder"
+     ]
+    },
+    "helperText": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Helper text"
+     ]
+    },
+    "showHelperText": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Helper Text"
+     ]
+    },
+    "showLeadingIcon": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Leading Icon"
+     ]
+    },
+    "showTrailingIcon": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Trailing Icon"
+     ]
+    },
+    "icon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Instance"
+     ]
+    },
+    "leadingIcon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Leading Icon"
+     ]
+    },
+    "size": {
+     "type": "variant",
+     "values": [
+      "md",
+      "lg"
+     ],
+     "def": "md",
+     "from": [
+      "Size"
+     ]
+    },
+    "state": {
+     "type": "variant",
+     "values": [
+      "default",
+      "focus",
+      "filled",
+      "disabled",
+      "error"
+     ],
+     "def": "default",
+     "from": [
+      "State"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Input"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-select",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Select",
+   "tidepoolClass": "tp-field",
+   "props": {
+    "trailingIcon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Trailing Icon"
+     ]
+    },
+    "showTrailingIcon": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Trailing Icon"
+     ]
+    },
+    "size": {
+     "type": "variant",
+     "values": [
+      "md",
+      "lg"
+     ],
+     "def": "md",
+     "from": [
+      "Size"
+     ]
+    },
+    "state": {
+     "type": "variant",
+     "values": [
+      "default",
+      "open",
+      "selected",
+      "disabled",
+      "error",
+      "hover"
+     ],
+     "def": "default",
+     "from": [
+      "State"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Select"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-badge",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Tag",
+   "tidepoolClass": "tp-tag",
+   "props": {
+    "label": {
+     "type": "text",
+     "values": [],
+     "def": null,
+     "from": [
+      "Label"
+     ]
+    },
+    "color": {
+     "type": "variant",
+     "values": [
+      "brand-primary",
+      "success",
+      "error",
+      "warning",
+      "info",
+      "neutral",
+      "brand-secondary"
+     ],
+     "def": "brand-primary",
+     "from": [
+      "Color"
+     ]
+    },
+    "style": {
+     "type": "variant",
+     "values": [
+      "solid",
+      "subtle",
+      "outline"
+     ],
+     "def": "solid",
+     "from": [
+      "Style"
+     ]
+    },
+    "size": {
+     "type": "variant",
+     "values": [
+      "sm",
+      "md",
+      "lg"
+     ],
+     "def": "sm",
+     "from": [
+      "Size"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Badge"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-alert",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Alert",
+   "tidepoolClass": "tp-alert",
+   "props": {
+    "icon": {
+     "type": "icon",
+     "values": [],
+     "def": null,
+     "from": [
+      "Icon"
+     ]
+    },
+    "showTitle": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Title"
+     ]
+    },
+    "showIcon": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show Icon"
+     ]
+    },
+    "showDivider": {
+     "type": "boolean",
+     "values": [],
+     "def": null,
+     "from": [
+      "Show divider"
+     ]
+    },
+    "color": {
+     "type": "variant",
+     "values": [
+      "success",
+      "error",
+      "warning",
+      "info"
+     ],
+     "def": "success",
+     "from": [
+      "Color"
+     ]
+    },
+    "style": {
+     "type": "variant",
+     "values": [
+      "subtle",
+      "solid",
+      "outline"
+     ],
+     "def": "subtle",
+     "from": [
+      "Style"
+     ]
+    }
+   },
+   "sourceNames": [
+    "Alert"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  },
+  {
+   "name": "mygig-policy-footer-cta",
+   "status": "composed",
+   "mixedVariants": [],
+   "tidepool": "Card",
+   "tidepoolClass": "tp-card",
+   "props": {},
+   "sourceNames": [
+    "Policy Footer CTA"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Compose from tp-card, tp-list and tp-tag."
+  },
+  {
+   "name": "mygig-pagination-inner",
+   "status": "mapped-no-class",
+   "mixedVariants": [],
+   "tidepool": "Table footer",
+   "tidepoolClass": null,
+   "props": {},
+   "sourceNames": [
+    "Pagination Inner"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Tidepool has this component but css/README.md lists no class for it yet."
+  },
+  {
+   "name": "mygig-annotation-section-flag",
+   "status": "excluded",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {},
+   "sourceNames": [
+    "annotation / section / flag"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Documentation artefact. Not generated."
+  },
+  {
+   "name": "mygig-dev-note",
+   "status": "excluded",
+   "mixedVariants": [],
+   "tidepool": null,
+   "tidepoolClass": null,
+   "props": {},
+   "sourceNames": [
+    "Dev Note"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": "Documentation artefact. Not generated."
+  },
+  {
+   "name": "mygig-navbar-default",
+   "status": "mapped",
+   "mixedVariants": [],
+   "tidepool": "Top bar",
+   "tidepoolClass": "tp-topbar",
+   "props": {},
+   "sourceNames": [
+    "navbar/Default"
+   ],
+   "mergedFrom": 1,
+   "reviewValues": [],
+   "note": ""
+  }
+ ]
+}
