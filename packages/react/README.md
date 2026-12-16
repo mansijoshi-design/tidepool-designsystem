@@ -20,7 +20,15 @@ Load the fonts once in the page's `<head>`:
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fraunces:wght@600&family=JetBrains+Mono&display=swap">
 ```
 
-The package is not on npm yet. Until it is, build it and install the file:
+The package is not on npm yet. Two ways to install it:
+
+**From a release.** Pushing a tag `react-v<version>` (it must match `version` in `package.json`) runs the checks in `.github/workflows/react.yml` and attaches the packed file to a GitHub Release. Download the `.tgz` from the release page, then:
+
+```sh
+npm install ./tidepool-react-0.1.0.tgz
+```
+
+**From the source.** Build it and install the file:
 
 ```sh
 cd packages/react && npm install && npm run build && npm pack
