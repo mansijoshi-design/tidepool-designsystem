@@ -5,7 +5,7 @@ Repairs a client's design system, then draws and designs with it. React + TypeSc
 ```
 npm install
 npm run dev      # local
-npm test         # reader and repair, against the MyGIG sample
+npm test         # reader and repair, against a fictional client sample
 npm run build    # dist/index.html, one self-contained file
 npm run pack     # build, then dist/artifact.html: page content only, for the Artifact tool
 ```
@@ -22,7 +22,7 @@ npm run pack     # build, then dist/artifact.html: page content only, for the Ar
 | Bullet-style markdown (colours as lists) | Not supported in either version. Needs a real example file |
 
 ## How it works
-1. `analyseMarkdown(text)` parses token and component tables (built against the MyGIG Figma export), audits, repairs the client's own tokens in place (contrast, ramp order, same-role duplicates) and builds an agent-friendly component manifest (`<client>-<name>`).
+1. `analyseMarkdown(text)` parses token and component tables (built against a Figma-style markdown export), audits, repairs the client's own tokens in place (contrast, ramp order, same-role duplicates) and builds an agent-friendly component manifest (`<client>-<name>`).
 2. `result.bridge(traits)` turns the repaired tokens into `--ds-*` variables. `neutral.css` has no look of its own; tabs, cards, buttons, nav and tables follow `data-*` traits read from screenshots (or defaults).
 3. Tidepool's own CSS is used only for the Studio's chrome, never for the client's screens.
 
