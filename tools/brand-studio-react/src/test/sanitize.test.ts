@@ -25,11 +25,11 @@ describe('cleanHtml', () => {
   })
 })
 describe('client components', () => {
-  const r = analyseMarkdown(readFileSync(join(process.cwd(), '../design-audit/sample/mygig-design-system.md'), 'utf8'))
+  const r = analyseMarkdown(readFileSync(join(process.cwd(), '../design-audit/sample/harborline-design-system.md'), 'utf8'))
   it('lists only mapped and composed components with ds classes', () => {
-    const p = manifestPrompt(r.manifest); expect(p).toContain('mygig-button | ds-btn'); expect(p).not.toContain('tp-'); expect(p).not.toContain('mygig-stepper')
+    const p = manifestPrompt(r.manifest); expect(p).toContain('harborline-button | ds-btn'); expect(p).not.toContain('tp-'); expect(p).not.toContain('harborline-stepper')
   })
   it('flags components that are not in the client library', () => {
-    expect(badComponents('<i data-component="mygig-button"></i><i data-component="mygig-stepper"></i><i data-component="nope"></i>', r.manifest).sort()).toEqual(['mygig-stepper', 'nope'])
+    expect(badComponents('<i data-component="harborline-button"></i><i data-component="harborline-stepper"></i><i data-component="nope"></i>', r.manifest).sort()).toEqual(['harborline-stepper', 'nope'])
   })
 })
