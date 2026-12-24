@@ -32,9 +32,13 @@ react(),
       figmaLinkedPackageSourcemaps(),
     ],
     resolve: {
-      alias: {
-        '@': path.resolve(__dirname, './src'),
-      },
+      dedupe: ['react', 'react-dom'],
+      alias: [
+        // Load Tidepool from source. packages/react/dist is not in Git, so a fresh clone does not have it.
+        { find: /^@tidepool\/react\/styles\.css$/, replacement: path.resolve(__dirname, './src/tidepool.css') },
+        { find: /^@tidepool\/react$/, replacement: path.resolve(__dirname, './packages/react/src/index.ts') },
+        { find: '@', replacement: path.resolve(__dirname, './src') },
+      ],
     },
     server: {
       host: process.env.FIGMA_DEV_SERVER_HOST || '0.0.0.0',

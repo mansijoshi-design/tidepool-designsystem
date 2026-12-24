@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import '@tidepool/react/styles.css';
 
 @layer base {
   html {
