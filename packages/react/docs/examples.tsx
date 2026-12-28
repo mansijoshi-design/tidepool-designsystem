@@ -207,6 +207,47 @@ export function Card_anatomy() {
   );
 }
 
+export function Card_variants() {
+  return (
+    <Grid columns={2} style={{ width: '100%' }}>
+      <Card title="Outlined" description="The default. Use it for most cards." />
+      <Card variant="raised" title="Raised" description="Floats above the page. Never inside another raised card." />
+      <Card variant="subtle" title="Subtle" description="Quiet content that supports the main cards." />
+      <Card variant="tinted" title="Tinted" description="A tip or a key idea." />
+    </Grid>
+  );
+}
+
+export function Card_hero_with_buttons() {
+  return (
+    <Card
+      variant="hero"
+      title="Your plan is ready"
+      description="Use one hero card per screen, for the thing people should notice first."
+      actions={<><Button>Open plan</Button><Button variant="outlined" color="neutral">Share</Button><Button variant="text">Not now</Button></>}
+    />
+  );
+}
+
+export function Card_status() {
+  return (
+    <Grid columns={2} style={{ width: '100%' }}>
+      <Card status="success"><Tag color="success" leadingIcon={<CheckCircleIcon />}>Correct</Tag><Text>Saving first makes a budget easier to keep.</Text></Card>
+      <Card status="danger"><Tag color="danger" leadingIcon={<WarningIcon />}>Not quite</Tag><Text>Try again: which cost comes every month?</Text></Card>
+    </Grid>
+  );
+}
+
+export function Card_padding() {
+  return (
+    <Grid columns={3} style={{ width: '100%' }}>
+      <Card padding="compact" title="Compact" description="Dense lists and small screens." />
+      <Card title="Default" description="Most layouts." />
+      <Card padding="comfortable" title="Comfortable" description="A single card with room around it." />
+    </Grid>
+  );
+}
+
 export function Surface_elevations() {
   return <>{(['recessed', 'subtle', 'default', 'sm', 'md', 'lg'] as const).map((e) => <Surface key={e} elevation={e} style={{ width: 136 }}><Text variant="label">{e}</Text></Surface>)}</>;
 }

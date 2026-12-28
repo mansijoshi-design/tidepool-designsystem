@@ -35,7 +35,7 @@ Every class starts with `tp-`. A component is a base class plus modifiers: `tp-b
 <div class="tp-alert tp-success"><svg class="tp-icon">...</svg><div><span class="tp-alert-title">Saved</span>Message</div></div>
 <span class="tp-tag tp-violet">Work</span>   <button class="tp-tag tp-selected">All</button>
 
-<article class="tp-card"> ... </article>   <!-- .tp-raised .tp-subtle .tp-compact .tp-comfortable -->
+<article class="tp-card"> ... </article>   <!-- .tp-raised .tp-subtle .tp-tinted .tp-hero .tp-compact .tp-comfortable .tp-success .tp-danger -->
 <div class="tp-scrim tp-sheet"><div class="tp-dialog" role="alertdialog">
   <div class="tp-dialog-head"><h2 class="tp-h2">Title</h2></div><div class="tp-dialog-body">...</div>
   <div class="tp-dialog-foot"><button class="tp-btn tp-danger">Delete</button></div></div></div>

@@ -179,3 +179,12 @@ test('a full screen has no accessibility errors', async () => {
   const { violations } = await axe.run(container, { rules: { 'color-contrast': { enabled: false }, region: { enabled: false } } });
   expect(violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([]);
 });
+
+test('Card: variant and status classes', () => {
+  const { container, rerender } = render(<T.Card title="Plan" />);
+  expect(container.firstElementChild!.className).toBe('tp-card');
+  rerender(<T.Card title="Plan" variant="hero" />);
+  expect(container.firstElementChild!.className).toBe('tp-card tp-hero');
+  rerender(<T.Card title="Plan" status="success" />);
+  expect(container.firstElementChild!.className).toBe('tp-card tp-success');
+});
