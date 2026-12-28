@@ -1,0 +1,664 @@
+{
+ "source": "Component properties of Tidepool Design System in Figma, read 2026-12-28",
+ "fileKey": "crhbUByF4I9PtVyTpAL5yW",
+ "components": {
+  "Button": {
+   "id": "10:812",
+   "options": {
+    "Variant": [
+     "contained",
+     "outlined",
+     "text"
+    ],
+    "Color": [
+     "primary",
+     "neutral",
+     "danger"
+    ],
+    "Size": [
+     "small",
+     "medium",
+     "large"
+    ],
+    "State": [
+     "default",
+     "hover",
+     "pressed",
+     "focused",
+     "disabled"
+    ]
+   }
+  },
+  "Icon button": {
+   "id": "38:4300",
+   "options": {
+    "Variant": [
+     "contained",
+     "outlined",
+     "text"
+    ],
+    "Color": [
+     "primary",
+     "neutral",
+     "danger"
+    ],
+    "Size": [
+     "small",
+     "medium",
+     "large"
+    ],
+    "State": [
+     "default",
+     "hover",
+     "pressed",
+     "focused",
+     "disabled"
+    ]
+   }
+  },
+  "Input": {
+   "id": "16:1111",
+   "options": {
+    "Variant": [
+     "outlined",
+     "filled"
+    ],
+    "Size": [
+     "small",
+     "medium",
+     "large"
+    ],
+    "Status": [
+     "default",
+     "danger",
+     "success"
+    ],
+    "State": [
+     "default",
+     "hover",
+     "focused",
+     "filled",
+     "disabled",
+     "readonly"
+    ]
+   }
+  },
+  "Select": {
+   "id": "38:5464",
+   "options": {
+    "Variant": [
+     "outlined",
+     "filled"
+    ],
+    "Size": [
+     "small",
+     "medium",
+     "large"
+    ],
+    "Status": [
+     "default",
+     "danger",
+     "success"
+    ],
+    "State": [
+     "default",
+     "hover",
+     "focused",
+     "filled",
+     "disabled",
+     "open"
+    ]
+   }
+  },
+  "Textarea": {
+   "id": "46:463",
+   "options": {
+    "Status": [
+     "default",
+     "danger",
+     "success"
+    ],
+    "State": [
+     "default",
+     "hover",
+     "focused",
+     "filled",
+     "disabled"
+    ]
+   }
+  },
+  "Date field": {
+   "id": "49:257",
+   "options": {
+    "Status": [
+     "default",
+     "danger",
+     "success"
+    ],
+    "State": [
+     "default",
+     "hover",
+     "focused",
+     "filled",
+     "disabled"
+    ]
+   }
+  },
+  "Top bar": {
+   "id": "47:24",
+   "options": {
+    "Variant": [
+     "default",
+     "flat"
+    ]
+   }
+  },
+  "Tab item": {
+   "id": "47:33",
+   "options": {
+    "Selected": [
+     "false",
+     "true"
+    ]
+   }
+  },
+  "Tab bar": {
+   "id": "47:34",
+   "options": {}
+  },
+  "Tab": {
+   "id": "47:53",
+   "options": {
+    "Selected": [
+     "false",
+     "true"
+    ]
+   }
+  },
+  "Tabs": {
+   "id": "47:54",
+   "options": {}
+  },
+  "Empty state": {
+   "id": "47:61",
+   "options": {}
+  },
+  "Avatar": {
+   "id": "49:41",
+   "options": {
+    "Size": [
+     "small",
+     "default",
+     "large"
+    ],
+    "Tone": [
+     "neutral",
+     "violet",
+     "magenta",
+     "coral",
+     "olive",
+     "cobalt"
+    ]
+   }
+  },
+  "Stat": {
+   "id": "49:50",
+   "options": {
+    "Size": [
+     "default",
+     "small"
+    ]
+   }
+  },
+  "List item": {
+   "id": "49:68",
+   "options": {
+    "Variant": [
+     "default",
+     "interactive"
+    ]
+   }
+  },
+  "Toast": {
+   "id": "49:102",
+   "options": {
+    "Status": [
+     "info",
+     "success",
+     "warning",
+     "danger"
+    ]
+   }
+  },
+  "Combobox": {
+   "id": "44:4678",
+   "options": {
+    "Size": [
+     "small",
+     "medium",
+     "large"
+    ],
+    "Status": [
+     "default",
+     "danger",
+     "success"
+    ],
+    "State": [
+     "default",
+     "hover",
+     "focused",
+     "filled",
+     "disabled",
+     "open"
+    ]
+   }
+  },
+  "Checkbox": {
+   "id": "33:2496",
+   "options": {
+    "Checked": [
+     "unchecked",
+     "checked",
+     "indeterminate"
+    ],
+    "State": [
+     "default",
+     "hover",
+     "focused",
+     "disabled"
+    ],
+    "Size": [
+     "small",
+     "medium"
+    ]
+   }
+  },
+  "Radio": {
+   "id": "40:124",
+   "options": {
+    "Checked": [
+     "unchecked",
+     "checked"
+    ],
+    "State": [
+     "default",
+     "hover",
+     "focused",
+     "disabled"
+    ],
+    "Size": [
+     "small",
+     "medium"
+    ]
+   }
+  },
+  "Switch": {
+   "id": "40:4513",
+   "options": {
+    "Checked": [
+     "unchecked",
+     "checked"
+    ],
+    "State": [
+     "default",
+     "hover",
+     "focused",
+     "disabled"
+    ],
+    "Size": [
+     "small",
+     "medium"
+    ]
+   }
+  },
+  "Alert": {
+   "id": "18:187",
+   "options": {
+    "Variant": [
+     "subtle",
+     "outlined",
+     "filled"
+    ],
+    "Color": [
+     "neutral",
+     "primary",
+     "success",
+     "warning",
+     "danger"
+    ]
+   }
+  },
+  "Tag": {
+   "id": "21:1679",
+   "options": {
+    "Variant": [
+     "subtle",
+     "outlined",
+     "filled"
+    ],
+    "Color": [
+     "neutral",
+     "primary",
+     "success",
+     "warning",
+     "danger",
+     "violet",
+     "magenta",
+     "coral",
+     "olive",
+     "cobalt"
+    ],
+    "Size": [
+     "small",
+     "medium",
+     "large"
+    ],
+    "Shape": [
+     "rounded",
+     "pill"
+    ]
+   }
+  },
+  "Surface": {
+   "id": "27:20",
+   "options": {
+    "Elevation": [
+     "recessed",
+     "default",
+     "subtle",
+     "sm",
+     "md",
+     "lg"
+    ]
+   }
+  },
+  "Card": {
+   "id": "27:147",
+   "options": {
+    "Variant": [
+     "outlined",
+     "raised",
+     "subtle"
+    ],
+    "Padding": [
+     "compact",
+     "default",
+     "comfortable"
+    ]
+   }
+  },
+  "Divider": {
+   "id": "27:150",
+   "options": {
+    "Orientation": [
+     "horizontal",
+     "vertical"
+    ]
+   }
+  },
+  "Menu item": {
+   "id": "27:199",
+   "options": {
+    "Color": [
+     "default",
+     "danger"
+    ],
+    "State": [
+     "default",
+     "hover",
+     "selected",
+     "disabled"
+    ]
+   }
+  },
+  "Menu": {
+   "id": "27:200",
+   "options": {}
+  },
+  "Tooltip": {
+   "id": "27:228",
+   "options": {
+    "Title": [
+     "false",
+     "true"
+    ],
+    "Placement": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ]
+   }
+  },
+  "Dialog": {
+   "id": "27:325",
+   "options": {
+    "Size": [
+     "small",
+     "medium",
+     "large"
+    ],
+    "Status": [
+     "default",
+     "danger"
+    ]
+   }
+  },
+  "Table cell": {
+   "id": "32:1425",
+   "options": {
+    "Type": [
+     "header",
+     "body"
+    ],
+    "Align": [
+     "start",
+     "end"
+    ],
+    "State": [
+     "default",
+     "hover",
+     "selected",
+     "sorted"
+    ],
+    "Density": [
+     "compact",
+     "default",
+     "comfortable"
+    ]
+   }
+  },
+  "Table row": {
+   "id": "32:2164",
+   "options": {
+    "Type": [
+     "header",
+     "body"
+    ],
+    "State": [
+     "default",
+     "hover",
+     "selected"
+    ],
+    "Density": [
+     "compact",
+     "default",
+     "comfortable"
+    ]
+   }
+  },
+  "Table": {
+   "id": "32:2775",
+   "options": {
+    "Density": [
+     "compact",
+     "default",
+     "comfortable"
+    ],
+    "Selectable": [
+     "false",
+     "true"
+    ]
+   }
+  },
+  "Table footer": {
+   "id": "35:3823",
+   "options": {}
+  },
+  "Segment": {
+   "id": "2006:7",
+   "options": {
+    "Selected": [
+     "false",
+     "true"
+    ]
+   }
+  },
+  "Segmented control": {
+   "id": "2006:29",
+   "options": {
+    "Selected": [
+     "1",
+     "2",
+     "3"
+    ]
+   }
+  },
+  "Progress": {
+   "id": "2006:105",
+   "options": {
+    "Color": [
+     "primary",
+     "success",
+     "warning",
+     "danger"
+    ],
+    "Value": [
+     "25",
+     "50",
+     "75",
+     "100"
+    ]
+   }
+  },
+  "Day": {
+   "id": "2007:16",
+   "options": {
+    "State": [
+     "upcoming",
+     "today",
+     "done"
+    ]
+   }
+  },
+  "Days": {
+   "id": "2007:17",
+   "options": {}
+  },
+  "Breadcrumb item": {
+   "id": "2008:9",
+   "options": {
+    "Current": [
+     "false",
+     "true"
+    ]
+   }
+  },
+  "Breadcrumb": {
+   "id": "2008:10",
+   "options": {}
+  },
+  "Nav item": {
+   "id": "2010:15",
+   "options": {
+    "Current": [
+     "false",
+     "true"
+    ]
+   }
+  },
+  "Sidebar": {
+   "id": "2010:16",
+   "options": {}
+  },
+  "Message": {
+   "id": "2011:27",
+   "options": {
+    "Direction": [
+     "in",
+     "out",
+     "note"
+    ]
+   }
+  },
+  "Rating": {
+   "id": "2011:163",
+   "options": {
+    "Stars": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   }
+  },
+  "Bar chart": {
+   "id": "2013:3",
+   "options": {}
+  },
+  "Donut chart": {
+   "id": "2013:48",
+   "options": {
+    "Size": [
+     "default",
+     "small"
+    ]
+   }
+  },
+  "Line chart": {
+   "id": "2013:49",
+   "options": {}
+  },
+  "Sparkline": {
+   "id": "2013:68",
+   "options": {}
+  },
+  "Heat map": {
+   "id": "2013:71",
+   "options": {}
+  },
+  "Chart legend": {
+   "id": "2013:150",
+   "options": {}
+  }
+ },
+ "knownGaps": {
+  "Date field": [
+   "variant: Figma missing; code filled | outlined",
+   "size: Figma missing; code large | medium | small"
+  ],
+  "Stat": [
+   "noteStatus: Figma missing; code danger | default | success"
+  ],
+  "List item": [
+   "variant: Figma default | interactive; code missing",
+   "trailingStatus: Figma missing; code danger | default | success"
+  ],
+  "Card": [
+   "variant: Figma outlined | raised | subtle; code hero | outlined | raised | subtle | tinted",
+   "status: Figma missing; code danger | success"
+  ],
+  "Menu": [
+   "align: Figma missing; code end | start"
+  ],
+  "Dialog": [
+   "placement: Figma missing; code bottom | center"
+  ],
+  "Message": [
+   "direction: Figma in | note | out; code missing",
+   "kind: Figma missing; code in | note | out"
+  ]
+ }
+}
