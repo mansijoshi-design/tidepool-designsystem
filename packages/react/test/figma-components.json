@@ -378,12 +378,19 @@
     "Variant": [
      "outlined",
      "raised",
-     "subtle"
+     "subtle",
+     "tinted",
+     "hero"
     ],
     "Padding": [
      "compact",
      "default",
      "comfortable"
+    ],
+    "Status": [
+     "default",
+     "success",
+     "danger"
     ]
    }
   },
@@ -645,10 +652,6 @@
   "List item": [
    "variant: Figma default | interactive; code missing",
    "trailingStatus: Figma missing; code danger | default | success"
-  ],
-  "Card": [
-   "variant: Figma outlined | raised | subtle; code hero | outlined | raised | subtle | tinted",
-   "status: Figma missing; code danger | success"
   ],
   "Menu": [
    "align: Figma missing; code end | start"

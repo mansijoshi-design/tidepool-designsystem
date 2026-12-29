@@ -16,7 +16,7 @@ Props are lowercase and typed, and match the Figma properties one to one. See ea
 | Alert | variant subtle|outlined|filled; color neutral|primary|success|warning|danger; title, message, action, dismiss, leadingIcon |
 | Tag | variant; color (status and five category hues); size; shape; leadingIcon, trailingIcon, dismiss |
 | Surface | elevation recessed|default|subtle|raised; shadow sm|md|lg on raised only |
-| Card | variant outlined|raised|subtle; padding compact|comfortable; media, title, description, actions (primary, secondary nested buttons) |
+| Card | variant outlined|raised|subtle|tinted|hero; padding compact|default|comfortable; status default|success|danger (outlined only); media, title, description, actions (primary, secondary nested buttons) |
 | Dialog | size small|medium|large; status; title, message, close, footer (nested buttons) |
 | Menu / Menu item | item color default|danger; state default|hover|selected|disabled; leadingIcon, trailingIcon |
 | Tooltip | placement top|bottom|left|right; title; text; leadingIcon, trailingIcon |

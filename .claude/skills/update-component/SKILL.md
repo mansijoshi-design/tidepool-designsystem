@@ -21,7 +21,10 @@ Read the component in Figma and in code. Reply with a short plan: the Figma prop
 1. Save a named version of the file with `save_file_version`.
 2. Edit the existing component in place. Never replace it, detach instances, or touch prototype links or text on screens.
 3. Use Semantic, Spacing and Radius variables only. Check Light and Dark.
-4. Update the component description. Take one screenshot.
+4. A cloned variant loses its links to the component properties. Set `componentPropertyReferences` again, and check with a test instance.
+5. Set `figma.skipInvisibleInstanceChildren = false` before recoloring parts inside a hidden layer, such as Card's buttons.
+6. List the instances before and after. Existing ones must keep the same variant and size.
+7. Update the component description and its documentation frame. Take one screenshot in Light and Dark.
 
 ## 3. Code, on a new branch
 
@@ -30,6 +33,8 @@ Read the component in Figma and in code. Reply with a short plan: the Figma prop
 3. Docs: `components/<Name>/README.md`, `components.md`, and an example in `packages/react/docs/examples.tsx` (Storybook stories are generated from it). Say when to use it and when not to.
 4. Refresh the Figma snapshot: run `read-figma.js` with `use_figma` and put the result in `components` in `packages/react/test/figma-components.json`. Copy real Figma values; never edit the snapshot to make a test pass. Remove entries from `knownGaps` that are now fixed.
 5. In `packages/react`: `npm ci`, `npm run typecheck`, `npm test`, `npm run build`, `npm run build-storybook`.
+6. Rebuild Brand Studio: `python3 tools/brand-studio/build.py`.
+7. The check compares option names only. Compare text size, spacing and color with Figma by eye, and report any difference.
 
 ## 4. GitHub
 
