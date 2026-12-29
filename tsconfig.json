@@ -8,7 +8,8 @@
     "moduleResolution": "bundler",
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@tidepool/react": ["./packages/react/src/index.ts"]
     },
     "allowImportingTsExtensions": true,
     "resolveJsonModule": true,

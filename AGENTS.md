@@ -13,6 +13,11 @@ Read this before writing UI. Tokens live in `tokens.light.dtcg.json` / `tokens.d
 - Wrap the app once in `TidepoolProvider` (`theme`, `brand`, `layout`) and import `@tidepool/react/styles.css`. Do not add `className` or `style` to change how a component looks; `style` is for placement only.
 - React components render the same `tp-*` classes, so a style change belongs in `css/components.css`, once, for both.
 
+### In the app at the repo root (Figma Code Layers and Figma Make)
+- `import { … } from '@tidepool/react'` already works. `vite.config.ts` points it at `packages/react/src`, and `src/index.css` already loads the styles and `index.html` the fonts.
+- Do not add `@tidepool/react` to the root `package.json` (`link:`, `file:` or npm) and do not import from `packages/react/dist`. `dist` is not in Git, so the build fails with "Can't resolve '@tidepool/react/styles.css'".
+- Build screens in `src/`. Do not edit `packages/react` or `css/` to make one screen work.
+
 ## Build with the CSS
 - Link `css/tokens.css` and `css/components.css`, set `data-theme` on `<body>`, and wrap the app in `class="tp-app"`. Use the `tp-*` classes from `css/README.md`; never copy CSS out of previews and never write one-off component styles.
 - If the design needs something the library lacks, say so in your answer instead of improvising silently.
