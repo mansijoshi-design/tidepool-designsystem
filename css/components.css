@@ -452,3 +452,14 @@ html:has(dialog.tp-dialog[open]){overflow:hidden}
 
 /* Contrast: text on the neutral fill was 4.1:1 in Light, below the 4.5:1 rule */
 .tp-segmented>button{color:var(--foreground-default)}.tp-day:not(.tp-done,.tp-today) .tp-day-mark{color:var(--foreground-default)}
+
+/* Buttons on a hero card. The card uses the primary colour, so buttons switch to colours that read on it. */
+.tp-hero .tp-btn:focus-visible{outline-color:var(--foreground-on-emphasis)}
+.tp-hero .tp-btn.tp-btn:not(.tp-outlined,.tp-text,.tp-danger,:disabled){background:var(--background-default);border-color:var(--background-default);color:var(--foreground-primary)}
+.tp-hero .tp-btn.tp-btn:not(.tp-outlined,.tp-text,.tp-danger,:disabled):hover{background:var(--background-primary-subtle);border-color:var(--background-primary-subtle);color:var(--foreground-primary-hover)}
+.tp-hero .tp-btn.tp-btn:not(.tp-outlined,.tp-text,.tp-danger,:disabled):active{background:var(--background-primary-subtle-active);border-color:var(--background-primary-subtle-active);color:var(--foreground-primary-active)}
+.tp-hero .tp-btn.tp-btn.tp-btn:is(.tp-outlined,.tp-text){color:var(--foreground-on-emphasis)}
+.tp-hero .tp-btn.tp-btn.tp-btn.tp-outlined{border-color:var(--foreground-on-emphasis)}
+.tp-hero .tp-btn.tp-btn.tp-btn:is(.tp-outlined,.tp-text):hover{background:var(--background-primary-hover);color:var(--foreground-on-emphasis)}
+.tp-hero .tp-btn.tp-btn.tp-btn:is(.tp-outlined,.tp-text):active{background:var(--background-primary-active);color:var(--foreground-on-emphasis)}
+.tp-hero .tp-btn.tp-btn.tp-btn.tp-btn:is(.tp-outlined,.tp-text):disabled{background:none;color:var(--foreground-on-emphasis);opacity:.6}

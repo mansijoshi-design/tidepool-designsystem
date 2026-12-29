@@ -16,11 +16,11 @@ export const Surface = forwardRef<HTMLDivElement, SurfaceProps>(({ elevation = '
 Surface.displayName = 'Surface';
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
-  /** `hero` is the one emphasized card on a screen. `tinted` is for a tip or a key idea. */
+  /** `outlined` for most cards, `raised` when it floats above the page, `subtle` for quiet content, `tinted` for a tip or a key idea, `hero` for the one emphasized card on a screen. */
   variant?: 'outlined' | 'raised' | 'subtle' | 'tinted' | 'hero';
   padding?: 'compact' | 'default' | 'comfortable';
-  /** A result shown on the card. Add a word and an icon as well. */
-  status?: 'success' | 'danger';
+  /** A result, such as a quiz answer. Use it on `outlined` cards only, and add a word and an icon as well. */
+  status?: 'default' | 'success' | 'danger';
   /** For a card that holds one Radio or Checkbox: the whole card is clickable and shows the choice. */
   selectable?: boolean;
   /** Image or other media at the top, edge to edge. */
@@ -31,10 +31,14 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   actions?: ReactNode;
 }
 
-/** Groups one piece of content. Pass `title` and `description`, your own children, or both. */
+/**
+ * Groups one piece of content that can stand on its own, such as a summary, a plan or a tip. Pass `title` and `description`, your own children, or both.
+ *
+ * Use Surface for a plain area without a title, and Alert for a message about something that happened. Show one hero card per screen, and never put a raised card inside a raised card.
+ */
 export const Card = forwardRef<HTMLElement, CardProps>(
-  ({ variant = 'outlined', padding = 'default', status, selectable, media, title, description, actions, className, children, ...rest }, ref) => {
-    const classes = cx('tp-card', variant !== 'outlined' && `tp-${variant}`, padding !== 'default' && `tp-${padding}`, status && `tp-${status}`, selectable && 'tp-selectable', className);
+  ({ variant = 'outlined', padding = 'default', status = 'default', selectable, media, title, description, actions, className, children, ...rest }, ref) => {
+    const classes = cx('tp-card', variant !== 'outlined' && `tp-${variant}`, padding !== 'default' && `tp-${padding}`, status !== 'default' && `tp-${status}`, selectable && 'tp-selectable', className);
     const body = (
       <>
         {media && <div className="tp-card-media">{media}</div>}

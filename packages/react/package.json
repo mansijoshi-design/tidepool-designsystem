@@ -27,6 +27,7 @@
     "props": "node scripts/build-props.mjs",
     "docs": "npm run props && vite build docs",
     "typecheck": "tsc --noEmit",
+    "pretest": "npm run props",
     "test": "vitest run",
     "storybook": "node scripts/build-stories.mjs && storybook dev -p 6006",
     "build-storybook": "node scripts/build-stories.mjs && storybook build -o storybook-static"
