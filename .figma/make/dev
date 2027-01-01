@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
-pnpm run dev
+cd "$(dirname "$0")/../../packages/react"
+npm run props
+exec npx vite docs --port "$PORT" --host

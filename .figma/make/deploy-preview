@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# Build in development mode to emit sourcemaps.
-pnpm run build --mode development
-figma make deploy-preview --build-dir dist
+cd "$(dirname "$0")/../.."
+(cd packages/react && npm run docs)
+[[ -d packages/react/docs/dist ]] || { echo "Expected build output" >&2; exit 1; }
+figma make deploy-preview --build-dir packages/react/docs/dist
